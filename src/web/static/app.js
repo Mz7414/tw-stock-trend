@@ -1,3 +1,5 @@
+async function loadScreener() { return; }
+async function loadMonthlyPool() { return; }
 /* TW-4D-Momentum-Tracker 前端控制邏輯 */
 
 const state = {
@@ -27,12 +29,10 @@ const state = {
 const TAB_TITLES = {
   dashboard: ["大盤趨勢", "加權位階燈號、聯準會利率、類股資金流向與題材共振"],
   hunter: ["趨勢獵人", "冷門甦醒族群共振 × 美股領先對標 × Gemini 聯網查證 × PTT 生命週期溫度計"],
-  portfolio: ["持股監控", "趨勢獵人週線 20MA / Top 5 前 8 緩衝 / 甲軌寬鬆棘輪出場與五大紅燈"],
-  screener: ["選股與換股", "Top 5 月換股黃金版（進 5 出 8）＋ 甲軌寬鬆大波段四維候選"],
+  portfolio: ["持股監控", "趨勢獵人 H3 兩日確認防洗盤出場與五大高檔紅燈"],
   sentiment: ["新聞與論壇", "鉅亨網新聞、MOPS 重大訊息與 PTT 股板熱議"],
-  reports: ["歷史報告", "直接瀏覽所有 hunter / daily / weekly / monthly Markdown 報告"],
-  backtest: ["回測", "單支股票趨勢獵人甦醒點 ＋ 甲軌寬鬆大波段棘輪實戰回測"],
-  guide: ["策略說明", "三大核心策略、買賣時機、名詞解釋與圖表顏色標記手冊"],
+  reports: ["歷史報告", "直接瀏覽所有趨勢獵人與盤後監控 Markdown 報告"],
+  guide: ["策略說明", "趨勢股獵人五關檢定、H3 出場紀律、名詞解釋與圖表說明"],
   settings: ["設定", "自由切換 AI 後端與模型、紅燈手動旗標與題材族群表"],
 };
 
@@ -145,10 +145,10 @@ function switchTab(tab) {
   if (tab === "dashboard") loadDashboard();
   else if (tab === "hunter") loadHunter(false);
   else if (tab === "portfolio") { loadPortfolio(); loadJournal(); }
-  else if (tab === "screener") { loadMonthlyPool(); loadScreener(); loadWatchlist(); }
+  else if (false) { loadMonthlyPool(); loadScreener(); loadWatchlist(); }
   else if (tab === "sentiment") loadSentiment();
   else if (tab === "reports") loadReportsList();
-  else if (tab === "backtest") {
+  else if (false) {
     if (state.backtest) setTimeout(() => rerenderBacktestChart(), 60);
   }
   else if (tab === "guide") renderGlossary();
@@ -446,7 +446,7 @@ function renderSectorBars(elId, rows) {
 function renderResonantThemes(elId, themes) {
   const el = document.getElementById(elId);
   if (!themes.length) {
-    el.innerHTML = `<div class="empty-state">今日無題材族群觸發乙軌共振（>= 3 檔漲 >= 5% 且 >= 15%）。</div>`;
+    el.innerHTML = `<div class="empty-state">今日無題材族群觸發共振（>= 3 檔漲 >= 5% 且 >= 15%）。</div>`;
     return;
   }
   el.innerHTML = themes
@@ -767,7 +767,7 @@ async function loadJournal() {
 
 // ==================== 3. 雙軌選股與禁區 ====================
 
-async function loadScreener(force = false) {
+async function _legacyLoadScreener(force = false) {
   if (state.screener && !force) return;
   try {
     const data = await apiFetch("/api/screener");
@@ -949,7 +949,7 @@ function renderForbiddenTable(elId, rows) {
     </div>`;
 }
 
-async function loadMonthlyPool() {
+async function _legacyLoadMonthlyPool() {
   try {
     const data = await apiFetch("/api/monthly-pool");
     state.monthlyPool = data;
@@ -1204,7 +1204,7 @@ function simpleMarkdownToHtml(md) {
     // 支援 Markdown 超連結 [文字](https://...)，安全限定 http/https
     out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1 ↗</a>');
     // 報告中 `4576` 四碼股票代號自動轉成可點擊按鈕（彈出個股體檢＋詢問是否加入持股／自選）
-    out = out.replace(/`([1-9]\d{3})`/g, '<button class="ticker-link" title="點擊看 K 線、四維體檢與加入持股" onclick="openStockQuickModal(\'$1\')">$1</button>');
+    out = out.replace(/`([1-9]\d{3})`/g, '<button class="ticker-link" title="點擊看 K 線、趨勢體檢與加入持股" onclick="openStockQuickModal(\'$1\')">$1</button>');
     out = out.replace(/`([^`]+)`/g, "<code>$1</code>");
     out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     return out;
@@ -1663,7 +1663,7 @@ async function refreshAfterTaskDone(task) {
   let targetTab = curTab;
   if (mode === "monthly") {
     if (curTab !== "screener" && curTab !== "reports") {
-      targetTab = "screener";
+      targetTab = "hunter";
     }
   } else if (mode === "weekly") {
     if (reportFile && curTab !== "settings" && curTab !== "backtest") {
@@ -1675,7 +1675,7 @@ async function refreshAfterTaskDone(task) {
     }
   } else if (mode === "daily") {
     if (curTab === "settings" || curTab === "guide") {
-      targetTab = "screener";
+      targetTab = "hunter";
     }
   } else if (mode === "monitor") {
     if (curTab !== "portfolio" && curTab !== "dashboard") {

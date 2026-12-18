@@ -31,16 +31,9 @@ from src.portfolio.watchlist import WatchlistManager
 from src.sentiment.news_analyzer import NewsAnalyzer, format_ptt_push
 from src.sentiment.news_fetcher import SentimentFetcher
 from src.storage.db import CacheDB
-from src.strategy.backtester import SingleStockBacktester
+from src.strategy.market_flow import get_top_sectors
 from src.strategy.market_regime import compute_sma, evaluate_market_regime
 from src.strategy.position_monitor import monitor_portfolio
-from src.strategy.screener import (
-    _evaluate_candidate_core,
-    detect_resonant_themes,
-    get_top_sectors,
-    run_daily_screener,
-    screen_monthly_revenue_pool,
-)
 from src.strategy.trend_hunter import (
     build_hunter_snapshot,
     load_hunter_snapshot,
@@ -846,64 +839,7 @@ def get_stock_checkup(ticker: str, fetch_if_missing: bool = False) -> str:
         return _err(f"查詢 {ticker} 詳情失敗", exc)
 
 
-def get_screener() -> str:
-    """回傳 Top 5 月換股清單 ＋ 甲軌／乙軌選股候選。"""
-    try:
-        cfg, db, _, themes = _open_ctx()
-        try:
-            monthly = screen_monthly_revenue_pool(db, cfg, max_candidates=60, no_sync=True)
-            daily = run_daily_screener(db, cfg, themes, max_pool_size=45, no_sync=True)
-            top5_gold = monthly.get("top5_gold") or {}
-            ranked = top5_gold.get("ranked") or []
-            return _ok(
-                {
-                    "monthly_top": ranked[:15],
-                    "monthly_meta": {
-                        "latest_ym": monthly.get("latest_year_month") or "N/A",
-                        "total_passed": len(ranked),
-                        "cash_defense": bool(top5_gold.get("cash_defense")),
-                        "status_label": top5_gold.get("status_label") or "",
-                        "rule_summary": top5_gold.get("rule_summary") or "",
-                    },
-                    "track_a": (daily.get("track_a") or [])[:15],
-                    "track_b": (daily.get("track_b") or [])[:10],
-                    "early_watch": (daily.get("early_watch") or [])[:12],
-                    "forbidden": (daily.get("forbidden") or [])[:10],
-                }
-            )
-        finally:
-            db.close()
-    except Exception as exc:
-        return _err("執行雙引擎選股失敗", exc)
 
-
-def run_single_backtest(
-    ticker: str,
-    start_date: str = "2023-01-01",
-    end_date: str = "",
-    force_refresh: bool = False,
-) -> str:
-    """單股快速歷史回測（直接複用桌面版 SingleStockBacktester）。"""
-    try:
-        cfg, db, _, _ = _open_ctx()
-        try:
-            code = normalize_ticker(ticker)
-            if not code:
-                return _err("請輸入有效的股票代號")
-            end_d = end_date.strip() or datetime.date.today().isoformat()
-            bt = SingleStockBacktester(db=db, cfg=cfg)
-            res = bt.run(
-                ticker=code,
-                start_date=start_date.strip() or "2023-01-01",
-                end_date=end_d,
-                cooldown_days=15,
-                force_refresh=bool(force_refresh),
-            )
-            return _ok(res)
-        finally:
-            db.close()
-    except Exception as exc:
-        return _err(f"回測 {ticker} 失敗", exc)
 
 
 def search_stocks(query: str, limit: int = 25) -> str:

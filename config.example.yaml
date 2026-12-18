@@ -1,20 +1,19 @@
-# 趨勢股挑選工具（TW-4D-Momentum-Tracker）設定檔範本
-# 請複製此檔為 `config.yaml` 並填入您個人的金鑰與偏好參數（`config.yaml` 已被 .gitignore 排除，不會上傳至 GitHub）
+# 台股趨勢股獵人（TW Trend Hunter）設定檔範本
+# 請複製此檔為 `config.yaml` 並填入您個人的金鑰與偏好參數（`config.yaml` 已被 .gitignore 排除）
 
 api:
-  finmind_api_token: ""  # 請填入個人 FinMind API Token（留空則讀取環境變數 FINMIND_API_TOKEN，仍無則使用免費匿名額度）
+  finmind_api_token: ""  # 選填：FinMind API Token（留空則讀取環境變數 FINMIND_API_TOKEN 或走免費匿名額度）
   request_timeout: 15
   retry_times: 2
 
 ai:
   provider: "gemini"     # 支援：gemini / ollama / llama_cpp / none
-  skip_when_no_candidates: true
   gemini:
-    auth_mode: "adc"     # adc（推薦，走 Vertex AI 應用程式預設憑證）或 api_key
+    auth_mode: "adc"     # adc（推薦，Vertex AI 應用程式預設憑證）或 api_key
     model: "gemini-4-neon"
     location: "global"
-    project_id: ""       # 請填入您的 Google Cloud 專案 ID（使用 adc 時必填）
-    api_key: ""          # 若改用 api_key 模式，請填入 AI Studio API Key
+    project_id: ""       # 使用 adc 時請填入 Google Cloud 專案 ID
+    api_key: ""          # 若改用 api_key 模式請填入 AI Studio API Key
   ollama:
     base_url: "http://127.0.0.1:11434"
     model: "qwen2.5:14b"
@@ -23,23 +22,8 @@ ai:
     model: "local-model"
 
 strategy:
-  # 流動性門檻
-  track_a_min_avg_vol_lots: 500        # 甲軌 20 日均量（張）
-  track_a_min_avg_val_twd: 100000000   # 甲軌 20 日均成交值（1 億元）
-  track_b_min_avg_vol_lots: 300        # 乙軌 20 日均量（張）
-  track_b_min_avg_val_twd: 50000000    # 乙軌 20 日均成交值（5,000 萬元）
-  # 營收與籌碼門檻
-  track_a_min_rev_yoy: 15.0            # 甲軌最新月營收年增率（%）
-  max_margin_usage_pct: 40.0           # 融資使用率上限（%）
-  # 出場與禁區參數
-  track_a_hard_stop_pct: -8.0          # 甲軌初始收盤停損（%）
-  track_b_hard_stop_pct: -6.0          # 乙軌初始收盤停損（%）
-  cloud_emergency_stop_pct: -10.0      # 雲端保命單參考跌幅（%）
   max_open_chase_pct: 4.0              # 次日開盤不追高警戒線（%）
-  # 回測交易成本費率（僅計算單筆淨報酬率用，不涉本金規模）
-  commission_discount: 0.28            # 電子手續費折數（2.8 折）
-  tax_rate: 0.003                      # 證交稅 0.3%
-  slippage_rate: 0.004                 # 預估滑價 0.4%
+  cloud_emergency_stop_pct: -10.0      # 雲端保命單參考跌幅（%）
 
 database:
   path: "data/tw4d_cache.db"

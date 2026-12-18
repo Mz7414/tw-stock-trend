@@ -101,14 +101,6 @@ class PythonBridge(
     suspend fun getStockCheckup(ticker: String, fetchIfMissing: Boolean = false): JSONObject =
         callJson("get_stock_checkup", ticker, fetchIfMissing)
 
-    suspend fun getScreener(): JSONObject = callJson("get_screener")
-    suspend fun runSingleBacktest(
-        ticker: String,
-        startDate: String = "2023-01-01",
-        endDate: String = "",
-        forceRefresh: Boolean = false
-    ): JSONObject = callJson("run_single_backtest", ticker, startDate, endDate, forceRefresh)
-
     suspend fun searchStocks(query: String): JSONObject = callJson("search_stocks", query, 25)
     suspend fun quickRefreshLiveQuotes(): JSONObject = callJson("quick_refresh_live_quotes")
     suspend fun testGeminiConnection(adcJson: String, model: String): JSONObject =

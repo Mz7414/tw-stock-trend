@@ -28,18 +28,9 @@ from src.scheduler.win_scheduler import (
 )
 from src.sentiment.news_analyzer import NewsAnalyzer
 from src.storage.db import CacheDB
-from src.strategy.backtester import SingleStockBacktester
+from src.strategy.market_flow import detect_resonant_themes, get_top_sectors
 from src.strategy.market_regime import compute_sma, evaluate_market_regime
 from src.strategy.position_monitor import monitor_portfolio
-from src.strategy.screener import (
-    _eval_preflight,
-    _evaluate_candidate_core,
-    check_forbidden_zone,
-    detect_resonant_themes,
-    get_top_sectors,
-    run_daily_screener,
-    screen_monthly_revenue_pool,
-)
 from src.strategy.trend_hunter import (
     build_hunter_snapshot,
     load_hunter_snapshot,
@@ -55,7 +46,7 @@ from src.web.task_runner import TaskRunner
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 CONFIG_PATH = "config.yaml"
 
-app = FastAPI(title="TW-4D-Momentum-Tracker API", version="1.0.0")
+app = FastAPI(title="TW Trend Hunter API", version="2.0.0")
 app.include_router(mobile_sync_router)
 task_runner = TaskRunner(config_path=CONFIG_PATH)
 fed_client = FedRateClient()
@@ -180,14 +171,6 @@ class WatchlistAddReq(BaseModel):
     note: str = ""
     name: str = ""
     sector: str = ""
-
-
-class BacktestRunReq(BaseModel):
-    ticker: str
-    start_date: str = "2023-01-01"
-    end_date: Optional[str] = None
-    cooldown_days: int = 15
-    force_refresh: bool = False
 
 
 class HunterAIReq(BaseModel):
@@ -566,20 +549,8 @@ def api_stock_checkup(
             for t in rt["all_tickers"]:
                 res_map.setdefault(t, []).append(rt["theme_name"])
 
-        ev = _evaluate_candidate_core(
-            ticker=code,
-            info=info,
-            prices=valid,
-            revs=revs,
-            insts=insts,
-            margin=margins[-1] if margins else None,
-            tdcc=tdcc,
-            top_sector_norms=top_sector_norms,
-            resonant_ticker_themes=res_map,
-            sentiment=sentiment,
-            ann_map=ann_map,
-            cfg=cfg,
-        )
+        # 趨勢獵人位階與均線快速判定（純趨勢獵人專版）
+        ev: Dict[str, Any] = {}
 
         # 組合逐項白話四維體檢表
         st_cfg = cfg.get("strategy") or {}
@@ -676,26 +647,32 @@ def api_stock_checkup(
             },
         ]
 
-        forbidden_reasons = ev.get("forbidden_reasons") or check_forbidden_zone(valid, cfg)
-        suggested_track = "A"
-        if ev.get("status") == "forbidden":
-            verdict = "🚫 觸犯絕對禁區（不建議買進）"
-        elif ev.get("track_a"):
-            verdict = "✅ 通過甲軌四維（主流趨勢波段）"
-            suggested_track = "A"
-        elif ev.get("track_b"):
-            verdict = f"⚡ 通過乙軌（{ev['track_b'].get('b_mode', '短波')}）"
-            suggested_track = "B"
-        elif ev.get("early_radar"):
-            verdict = f"🔭 符合早鳥起漲觀察（{ev['early_radar']['pattern']}）"
-            suggested_track = "A"
-        elif len(valid) < 60:
+        forbidden_reasons: List[str] = []
+        suggested_track = "H"
+        anchor_ma = compute_sma(closes, 240) or compute_sma(closes, 120)
+        dist_anchor = ((latest_close / anchor_ma - 1.0) * 100.0) if (latest_close and anchor_ma and anchor_ma > 0) else None
+        ret_20d = ((closes[-1] / closes[-21] - 1.0) * 100.0) if len(closes) >= 21 and closes[-21] > 0 else None
+        is_golden_zone = bool(
+            dist_anchor is not None and 0.0 <= dist_anchor <= 25.0 and (ret_20d is None or ret_20d <= 25.0)
+        )
+        if len(valid) < 60:
             verdict = "⏳ 本地歷史日 K 不足（請點「補抓完整歷史」進行完整體檢）"
+        elif is_golden_zone and ma60_v and latest_close and latest_close >= ma60_v:
+            verdict = "🎯 趨勢獵人：站穩均線且位於黃金起漲區"
+        elif dist_anchor is not None and dist_anchor > 25.0:
+            verdict = "⚠️ 趨勢獵人：多頭趨勢中，但距年線乖離偏大（慎防追高）"
         else:
-            verdict = "📋 尚未完全通過四維買進條件（請參閱下方逐項明細）"
+            verdict = "📋 尚未站穩長期趨勢起漲位階（請參閱下方逐項明細）"
 
+        chase_pct = float(st_cfg.get("max_open_chase_pct", 4.0))
         preflight = (
-            _eval_preflight(code, latest_close, latest_low or latest_close, suggested_track, ann_map, cfg)
+            {
+                "max_open_chase_price": round(latest_close * (1.0 + chase_pct / 100.0), 2),
+                "initial_stop_price": round(latest_close * 0.90, 2),
+                "cloud_emergency_price": round(latest_close * 0.87, 2),
+                "track": "H",
+                "is_golden_zone": is_golden_zone,
+            }
             if latest_close
             else {}
         )
@@ -918,41 +895,7 @@ def api_watchlist_remove(ticker: str):
         db.close()
 
 
-# ==================== 3. 雙軌選股與月營收池 ====================
-
-@app.get("/api/screener")
-def api_screener(pool_size: int = Query(45, ge=5, le=120)):
-    cfg, db, _, themes = _open_context()
-    try:
-        return run_daily_screener(
-            db=db,
-            cfg=cfg,
-            themes=themes,
-            sync_mgr=None,
-            max_pool_size=pool_size,
-            no_sync=True,
-        )
-    finally:
-        db.close()
-
-
-@app.get("/api/monthly-pool")
-def api_monthly_pool(pool_size: int = Query(60, ge=5, le=120)):
-    cfg, db, pm, _ = _open_context()
-    try:
-        return screen_monthly_revenue_pool(
-            db=db,
-            cfg=cfg,
-            sync_mgr=None,
-            max_candidates=pool_size,
-            no_sync=True,
-            current_holdings=pm.load_positions(),
-        )
-    finally:
-        db.close()
-
-
-# ==================== 3.5 超級趨勢股獵人（Mega-Trend Hunter） ====================
+# ==================== 3. 超級趨勢股獵人（Mega-Trend Hunter） ====================
 
 @app.get("/api/hunter")
 def api_hunter(force_us: bool = Query(False)):
@@ -1078,7 +1021,7 @@ def api_sentiment(
 
 @app.post("/api/tasks/run")
 def api_run_task(req: RunTaskReq):
-    if req.mode not in ("sync", "daily", "weekly", "monthly", "monitor", "news", "hunter"):
+    if req.mode not in ("sync", "hunter", "monitor", "news", "daily"):
         raise HTTPException(status_code=400, detail=f"不支援的任務模式：{req.mode}")
     try:
         return task_runner.start_task(
@@ -1417,23 +1360,4 @@ def api_read_report(filename: str):
     return {"name": target.name, "content": target.read_text(encoding="utf-8")}
 
 
-# ==================== 單支股票歷史訊號回測 ====================
 
-@app.post("/api/backtest/run")
-def api_run_backtest(req: BacktestRunReq):
-    cfg, db, _, _ = _open_context()
-    try:
-        bt = SingleStockBacktester(db=db, cfg=cfg)
-        return bt.run(
-            ticker=req.ticker,
-            start_date=req.start_date,
-            end_date=req.end_date,
-            cooldown_days=max(1, min(int(req.cooldown_days or 15), 60)),
-            force_refresh=bool(req.force_refresh),
-        )
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc))
-    except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"回測執行失敗：{exc}")
-    finally:
-        db.close()

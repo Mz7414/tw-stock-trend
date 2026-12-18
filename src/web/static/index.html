@@ -23,11 +23,11 @@
       <div class="brand">
         <div class="brand-logo">
           <span class="logo-ring"></span>
-          <span class="logo-text">4D</span>
+          <span class="logo-text">TH</span>
         </div>
         <div>
-          <div class="brand-title">TW-4D Tracker</div>
-          <div class="brand-sub">台股四維分析</div>
+          <div class="brand-title">TW Trend Hunter</div>
+          <div class="brand-sub">台股趨勢股獵人</div>
         </div>
       </div>
 
@@ -45,10 +45,6 @@
           <span>持股監控</span>
           <span class="nav-badge" id="navAlertBadge" hidden>0</span>
         </button>
-        <button class="nav-item" data-tab="screener">
-          <span class="nav-icon">◎</span>
-          <span>選股與換股</span>
-        </button>
         <button class="nav-item" data-tab="sentiment">
           <span class="nav-icon">✦</span>
           <span>新聞與論壇</span>
@@ -56,10 +52,6 @@
         <button class="nav-item" data-tab="reports">
           <span class="nav-icon">▤</span>
           <span>歷史報告</span>
-        </button>
-        <button class="nav-item" data-tab="backtest">
-          <span class="nav-icon">◷</span>
-          <span>回測</span>
         </button>
         <button class="nav-item" data-tab="guide">
           <span class="nav-icon">📖</span>
@@ -121,13 +113,11 @@
             </label>
           </label>
 
-          <button class="uiverse-btn-cyber" onclick="runTask('daily')">
+          <button class="uiverse-btn-cyber" onclick="runTask('hunter')">
             <span class="btn-shine"></span>
-            <span>⚡ 每日盤後</span>
+            <span>⚡ 更新趨勢獵人</span>
           </button>
           <button class="uiverse-btn-ghost" onclick="switchTab('hunter')">🎯 趨勢獵人</button>
-          <button class="uiverse-btn-ghost" onclick="runTask('monthly')">Top 5 月換股</button>
-          <button class="uiverse-btn-ghost" onclick="runTask('weekly')">週體檢</button>
           <button class="uiverse-btn-ghost" onclick="runTask('sync')">同步全市場</button>
         </div>
       </header>
@@ -150,11 +140,11 @@
 
       <!-- ==================== TAB 1: 盤勢戰情室 ==================== -->
       <section class="tab-panel active" id="tab-dashboard">
-        <!-- 單股即時四維體檢搜尋列 -->
+        <!-- 單股即時體檢搜尋列 -->
         <div class="glass-panel checkup-bar">
           <div class="checkup-bar-left">
-            <span class="badge cyan">🔍 單股即時四維體檢</span>
-            <span class="muted">輸入任意台股代號（含報告外個股），秒看 K 線、四維過關／卡關明細、新聞與一鍵加持股／自選</span>
+            <span class="badge cyan">🔍 單股即時體檢</span>
+            <span class="muted">輸入任意台股代號（含報告外個股），秒看 K 線、黃金起漲區與 H3 防守明細、新聞與一鍵加持股／自選</span>
           </div>
           <div class="checkup-bar-right">
             <input id="quickCheckupInput" class="text-input mono" style="width:170px;" type="text" placeholder="輸入代號（如 2382）" />
@@ -253,10 +243,10 @@
           <div class="glass-panel">
             <div class="panel-header">
               <div>
-                <h3>乙軌強勢題材共振</h3>
+                <h3>強勢題材族群共振</h3>
                 <span class="muted">同族群 >= 3 檔漲幅 >= 5% 且佔比 >= 15%</span>
               </div>
-              <button class="uiverse-btn-mini" onclick="switchTab('screener')">看選股 →</button>
+              <button class="uiverse-btn-mini" onclick="switchTab('hunter')">看趨勢獵人 →</button>
             </div>
             <div id="dashResonantList" class="theme-cards"></div>
           </div>
@@ -503,61 +493,6 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 3: 選股與換股（Top 5 黃金版 ＋ 甲軌寬鬆大波段） ==================== -->
-      <section class="tab-panel" id="tab-screener">
-        <div class="panel-toolbar">
-          <div class="segmented-control" id="screenerSubTabs">
-            <button class="seg-btn active" data-sub="monthlyPool">🏆 Top 5 月換股黃金版 (<span id="cntTop5">0</span>)</button>
-            <button class="seg-btn" data-sub="trackA">🔴 甲軌寬鬆大波段 (<span id="cntTrackA">0</span>)</button>
-            <button class="seg-btn" data-sub="earlyRadar">🔭 早鳥雷達 (<span id="cntEarlyRadar">0</span>)</button>
-            <button class="seg-btn" data-sub="watchlist">⭐ 我的自選 (<span id="cntWatchlist">0</span>)</button>
-            <button class="seg-btn" data-sub="trackB">🟠 乙軌短波 (<span id="cntTrackB">0</span>)</button>
-            <button class="seg-btn" data-sub="forbidden">🚫 禁區股 (<span id="cntForbidden">0</span>)</button>
-          </div>
-          <div class="toolbar-right">
-            <button class="uiverse-btn-ghost" onclick="loadScreener(true); loadWatchlist(); loadMonthlyPool();">🔄 重算快取選股</button>
-            <button class="uiverse-btn-cyber" onclick="runTask('monthly')">
-              <span class="btn-shine"></span>
-              <span>🏆 同步並產出 Top 5 月換股</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="sc-monthlyPool" class="glass-panel">
-          <div id="monthlyPoolContent"></div>
-        </div>
-        <div id="sc-trackA" class="glass-panel" hidden>
-          <div class="notice-box" style="margin-bottom:12px;">
-            🔴 <strong>甲軌寬鬆大波段黃金版出場紀律：</strong>初始 <code>-8%</code> 收盤停損／<code>-10%</code> 盤中保命單 → 曾漲 <code>+7%</code> 移至 <code>+1.2%</code> 提早保本 → 獲利 <code>≥ +15%</code> 改守 <strong>60MA 季線／高點回檔 15%</strong> → 獲利 <code>≥ +80%</code> 收緊至 <strong>高點回檔 10%</strong>。
-          </div>
-          <div id="trackAContent"></div>
-        </div>
-        <div id="sc-trackB" class="glass-panel" hidden>
-          <div id="trackBContent"></div>
-        </div>
-        <div id="sc-earlyRadar" class="glass-panel" hidden>
-          <div id="earlyRadarContent"></div>
-        </div>
-        <div id="sc-watchlist" class="glass-panel" hidden>
-          <div class="panel-header">
-            <div>
-              <h3>⭐ 我的自選突破追蹤清單（`watchlist.json`）</h3>
-              <span class="muted">從趨勢獵人、早鳥雷達或手動加入觀察標的，系統每日盤後自動檢查是否放量突破觀察價</span>
-            </div>
-            <div class="search-group">
-              <input id="wlAddTicker" class="compact-input mono" style="width:105px;" type="text" placeholder="代號如 3017" />
-              <input id="wlAddPrice" class="compact-input mono" style="width:115px;" type="number" step="0.01" placeholder="突破觀察價" />
-              <input id="wlAddNote" class="compact-input" style="width:160px;" type="text" placeholder="備註（選填）" />
-              <button class="uiverse-btn-ghost" onclick="addWatchlistManual()">＋ 加入自選</button>
-            </div>
-          </div>
-          <div id="watchlistContent"></div>
-        </div>
-        <div id="sc-forbidden" class="glass-panel" hidden>
-          <div id="forbiddenContent"></div>
-        </div>
-      </section>
-
       <!-- ==================== TAB 4: 輿情與 PTT 中心 ==================== -->
       <section class="tab-panel" id="tab-sentiment">
         <div class="panel-toolbar">
@@ -633,536 +568,26 @@
       </section>
 
       <!-- ==================== TAB 6: 單支股票歷史訊號回測 ==================== -->
-      <section class="tab-panel" id="tab-backtest">
-        <div class="glass-panel">
-          <div class="panel-header">
-            <div>
-              <h3>單支股票策略訊號回測（v2 現行規則逐日重播）</h3>
-              <span class="muted">純訊號與價位績效檢核（無本金計算、無下單）；月營收次月 11 日生效嚴格防前視偏差</span>
-            </div>
-            <span class="muted mono" id="btCacheHint">首次查詢自動抓 FinMind 並快取，複查秒出</span>
-          </div>
-
-          <div class="bt-control-bar">
-            <label class="field bt-field-ticker">
-              <span>股票代碼</span>
-              <input id="btTicker" class="text-input mono" type="text" placeholder="例如 6446 / 2408 / 2603" value="6446" onkeydown="if(event.key==='Enter') runSingleBacktest()" />
-            </label>
-            <label class="field">
-              <span>起始日期</span>
-              <input id="btStartDate" class="text-input mono" type="date" value="2023-01-01" />
-            </label>
-            <label class="field">
-              <span>結束日期（留空＝最新）</span>
-              <input id="btEndDate" class="text-input mono" type="date" value="" />
-            </label>
-            <label class="field bt-field-small">
-              <span>波段冷卻（日）</span>
-              <input id="btCooldown" class="text-input mono" type="number" min="1" max="60" value="15" />
-            </label>
-            <label class="bt-check-inline" title="勾選後忽略本地快取重新向 FinMind 抓取">
-              <input type="checkbox" id="btForceRefresh" />
-              <span>強制重抓</span>
-            </label>
-            <button id="btRunBtn" class="uiverse-btn-cyber" onclick="runSingleBacktest()">
-              <span class="btn-shine"></span>
-              <span>▶ 執行回測</span>
-            </button>
-          </div>
-
-          <div class="bt-quick-row">
-            <span class="muted" style="font-size:0.78rem;">快速測試：</span>
-            <button class="buzz-chip" onclick="quickRunBacktest('2603','2020-07-01','2022-09-06')">2603 長榮(20-22)</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('2603','2023-07-03','')">2603 長榮(23-26)</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('2408','2023-01-01','')">2408 南亞科</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('6446','2022-01-01','')">6446 藥華藥</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('7765','2024-11-01','')">7765 中華資安</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('3450','2023-01-01','')">3450 聯鈞</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('3661','2022-01-01','')">3661 世芯-KY</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('2498','2022-01-01','')">2498 宏達電(空頭)</button>
-            <button class="buzz-chip" onclick="quickRunBacktest('2330','2022-01-01','')">2330 台積電(熊市)</button>
-          </div>
-
-          <div id="btLoadingBar" class="notice-box" hidden style="margin-top:12px;">
-            ⏳ 正在抓取歷史價量、月營收、法人、融資與大盤位階並逐日重播現行策略，請稍候...
-          </div>
-          <div id="btErrorBox" class="notice-box error" hidden style="margin-top:12px;"></div>
-        </div>
-
-        <div id="btResultArea" hidden style="display:flex;flex-direction:column;gap:16px;margin-top:16px;">
-          <!-- 標的表頭與資料口徑提醒 -->
-          <div class="glass-panel">
-            <div class="bt-meta-header">
-              <div>
-                <h2 id="btResultTitle" style="margin:0;font-size:1.25rem;">-</h2>
-                <div class="muted mono" id="btResultSub" style="margin-top:4px;font-size:0.82rem;">-</div>
-              </div>
-              <div id="btCorpNotes" class="bt-corp-notes"></div>
-            </div>
-            <div id="btMissingBox" class="bt-missing-note"></div>
-          </div>
-
-          <!-- 4 張 KPI 卡片 -->
-          <div class="kpi-grid-4">
-            <div class="glass-card kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-label">區間買進持有（B&amp;H）</span>
-                <span class="badge cyan">區間參考</span>
-              </div>
-              <div class="kpi-value mono" id="btKpiBh">-</div>
-              <div class="kpi-meta mono" id="btKpiRange">-</div>
-            </div>
-
-            <div class="glass-card kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-label">🔵 早鳥觀察（Stage 0）</span>
-                <span class="badge cyan mono" id="btKpiEarlyCnt">0 波</span>
-              </div>
-              <div class="kpi-value mono" id="btKpiEarlyMed">-</div>
-              <div class="kpi-meta" id="btKpiEarlyMeta">-</div>
-            </div>
-
-            <div class="glass-card kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-label">🔴 甲軌候選（主流趨勢）</span>
-                <span class="badge up mono" id="btKpiACnt">0 波</span>
-              </div>
-              <div class="kpi-value mono" id="btKpiAMed">-</div>
-              <div class="kpi-meta" id="btKpiAMeta">-</div>
-            </div>
-
-            <div class="glass-card kpi-card">
-              <div class="kpi-head">
-                <span class="kpi-label">🟠 乙軌候選（單兵突圍）</span>
-                <span class="badge warn mono" id="btKpiBCnt">0 波</span>
-              </div>
-              <div class="kpi-value mono" id="btKpiBMed">-</div>
-              <div class="kpi-meta" id="btKpiBMeta">-</div>
-            </div>
-          </div>
-
-          <!-- 互動式股價＋訊號標記圖 -->
-          <div class="glass-panel">
-            <div class="panel-header bt-chart-toolbar">
-              <div class="bt-chart-title-wrap">
-                <h3>股價走勢與策略觸發點位圖</h3>
-                <div class="bt-legend-inline">
-                  <span class="bt-leg-dot" style="color:#facc15;">─ 20MA</span>
-                  <span class="bt-leg-dot" style="color:#a78bfa;">─ 60MA</span>
-                  <span class="bt-leg-dot" style="color:#64748b;">─ 120MA</span>
-                  <span class="bt-leg-dot" style="color:#fb923c;">─ 240MA</span>
-                  <label class="bt-filter-chk"><input type="checkbox" id="btShowAwake" checked onchange="rerenderBacktestChart()" /><span style="color:#22c55e;">★ 獵人甦醒</span></label>
-                  <label class="bt-filter-chk"><input type="checkbox" id="btShowEarly" checked onchange="rerenderBacktestChart()" /><span style="color:#38bdf8;">● 早鳥</span></label>
-                  <label class="bt-filter-chk"><input type="checkbox" id="btShowA" checked onchange="rerenderBacktestChart()" /><span style="color:#f43f5e;">▲ 甲軌</span></label>
-                  <label class="bt-filter-chk"><input type="checkbox" id="btShowB" checked onchange="rerenderBacktestChart()" /><span style="color:#f59e0b;">■ 乙軌</span></label>
-                </div>
-              </div>
-              <div class="btn-row" style="gap:6px;">
-                <button class="uiverse-btn-mini" id="btToggleScaleBtn" onclick="toggleBacktestScale()">座標：自動</button>
-                <button class="uiverse-btn-mini" id="btToggleStyleBtn" onclick="toggleBacktestChartStyle()">圖型：收盤線</button>
-                <button class="uiverse-btn-mini" onclick="fitBacktestChart()">重置縮放</button>
-              </div>
-            </div>
-            <div id="btHoverReadout" class="bt-hover-readout mono">移動滑鼠至圖表檢視每日價量與均線；滾輪縮放、拖曳平移；點擊下方明細列可直接聚焦至該訊號日</div>
-            <div id="btChartContainer" class="bt-chart-box"></div>
-          </div>
-
-          <!-- 甲軌寬鬆大波段黃金版實戰進出模擬 ＋ 趨勢獵人年線甦醒點 -->
-          <div class="glass-panel" id="btWideSimPanel">
-            <div class="panel-header">
-              <div>
-                <h3>🏆 甲軌寬鬆大波段黃金版（棘輪出場實戰模擬・扣 0.78% 成本）</h3>
-                <span class="muted">嚴格依 T+1 開盤進場（跳空≤4%）、-8%/-10% → +7%保本+1.2% → ≥15% 守60MA/回檔15% → ≥80% 回檔10% 計算</span>
-              </div>
-              <div class="mono" id="btWideSimSummary" style="font-size:0.86rem;">-</div>
-            </div>
-            <div id="btWideSimTable"></div>
-          </div>
-
-          <!-- 大盤紅綠燈環境對照 + 過濾阻擋原因診斷 -->
-          <div class="grid-2">
-            <div class="glass-panel">
-              <div class="panel-header">
-                <h3>大盤位階燈號下之訊號表現</h3>
-                <span class="muted">觀察多頭綠燈 vs 空頭紅燈差異</span>
-              </div>
-              <div id="btRegimeTable"></div>
-            </div>
-
-            <div class="glass-panel">
-              <div class="panel-header">
-                <h3>未觸發日阻擋主因統計</h3>
-                <span class="muted">診斷為何某段期間未選到（空頭休眠／門檻過濾）</span>
-              </div>
-              <div id="btBlockBars" class="sector-bars"></div>
-            </div>
-          </div>
-
-          <!-- 歷次關鍵訊號明細表 -->
-          <div class="glass-panel">
-            <div class="panel-header">
-              <div>
-                <h3>歷次代表性訊號明細（點擊列可聚焦圖表）</h3>
-                <span class="muted" id="btSignalTableSub">-</span>
-              </div>
-              <div class="btn-row" style="gap:6px;">
-                <button class="uiverse-btn-mini bt-type-filter active" data-btype="all" onclick="setBacktestTableFilter('all')">全部</button>
-                <button class="uiverse-btn-mini bt-type-filter" data-btype="early_radar" onclick="setBacktestTableFilter('early_radar')">🔵 早鳥</button>
-                <button class="uiverse-btn-mini bt-type-filter" data-btype="track_a" onclick="setBacktestTableFilter('track_a')">🔴 甲軌</button>
-                <button class="uiverse-btn-mini bt-type-filter" data-btype="track_b" onclick="setBacktestTableFilter('track_b')">🟠 乙軌</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>日期</th>
-                    <th>大盤燈號</th>
-                    <th>訊號</th>
-                    <th class="num">收盤（日漲跌）</th>
-                    <th class="num">月營收 YoY</th>
-                    <th class="num">融資使用率</th>
-                    <th>型態與風險標記</th>
-                    <th class="num">後20日最高</th>
-                    <th class="num">後60日最高</th>
-                    <th class="num">後60日收盤</th>
-                  </tr>
-                </thead>
-                <tbody id="btSignalsTbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- ==================== TAB 6.5: 策略說明與名詞圖表手冊 ==================== -->
       <section class="tab-panel" id="tab-guide">
-        <div class="glass-panel hunter-hero">
-          <div class="hunter-hero-left">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span class="badge cyan">📖 策略說明與實戰手冊</span>
-              <span class="muted">純分析紀錄工具（無下單 API・無資金部位計算・紅漲綠跌）</span>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2>📖 趨勢股獵人策略說明</h2>
+              <p class="muted">由下而上族群共振 × 由上而下 AI 聯網查證 × H3 兩日確認移動停利</p>
             </div>
-            <div class="muted" style="font-size:0.84rem;margin-top:6px;">
-              快速掌握本網站三大核心引擎（<strong>趨勢獵人</strong>、<strong>Top 5 月換股黃金版</strong>、<strong>甲軌寬鬆大波段</strong>）的選股邏輯、進出場時機、關鍵量化名詞與圖表顏色標記。
-            </div>
-          </div>
-          <div class="hunter-hero-actions">
             <button class="uiverse-btn-mini" onclick="switchTab('hunter')">前往趨勢獵人 →</button>
-            <button class="uiverse-btn-mini" onclick="switchTab('screener')">前往 Top 5 換股 →</button>
-            <button class="uiverse-btn-mini" onclick="switchTab('backtest')">前往回測驗證 →</button>
           </div>
-        </div>
-
-        <div class="panel-toolbar" style="margin-top:14px;">
-          <div class="segmented-control" id="guideSubTabs">
-            <button class="seg-btn active" data-sub="overview">🎯 三大策略總覽</button>
-            <button class="seg-btn" data-sub="timing">⚡ 買賣時機與出場紀律</button>
-            <button class="seg-btn" data-sub="glossary">📚 名詞解釋字典</button>
-            <button class="seg-btn" data-sub="charts">📊 圖表線條與標記說明</button>
-          </div>
-        </div>
-
-        <!-- 子頁 1：三大策略總覽 -->
-        <div id="gd-overview">
-          <div class="guide-grid-3">
-            <div class="guide-card accent-gold">
-              <div class="guide-card-head">
-                <span class="badge warn">引擎一・H 軌</span>
-                <h3>🎯 超級趨勢股獵人（Mega-Trend Hunter）</h3>
-              </div>
-              <p class="muted">專抓像<strong>航運、AI 伺服器、重電、CoWoS、CPO、南亞科／記憶體</strong>那種跨年度 3～20 倍超級主線，極低頻交易、一年只精選 2～4 個核心主線。</p>
-              <ul class="guide-list">
-                <li><strong>為何不用月營收卡死：</strong>歷史實測 76% 超級大飆股起漲時月營收 YoY 還沒到 +15%（多數甚至為負），因此改由「年線剛甦醒＋量能放大」搭配「AI 聯網查報價／法說」提前 2～6 個月捕捉。</li>
-                <li><strong>由下而上（資金不會說謊）：</strong>剛站上 240MA 年線（距年線 0%–40% 內）＋破 60 日高點＋5日/60日成交值放大 ≥ 1.8x（≥ 5,000 萬）＋20 日法人買超。</li>
-                <li><strong>由上而下（情報防假題材）：</strong>美股領先對標池（NVDA/MU/AVGO/COHR/GEV/ZIM…）＋ Gemini Google Search 查證上游報價與純度＋ PTT 生命週期溫度計。</li>
-                <li><strong>五關真偽檢定（滿分 100）：</strong>達 <strong>≥ 75 分</strong> 才晉升「年度核心主線」，徹底殺掉外資倒貨的假題材。</li>
-              </ul>
-              <div class="guide-foot">建議節奏：<strong>每週末 15 分鐘</strong>（點一次「AI 聯網深度查證」或「產出週報」）</div>
-            </div>
-
-            <div class="guide-card accent-cyan">
-              <div class="guide-card-head">
-                <span class="badge cyan">引擎二・TOP5 軌</span>
-                <h3>🏆 Top 5 月換股黃金版</h3>
-              </div>
-              <p class="muted">全自動、高紀律、低維護成本的波段主引擎（160 檔 7 年回測月勝率 71.2%、盈虧比 PF 3.91、2022 空頭年僅小回撤 -7.6%）。</p>
-              <ul class="guide-list">
-                <li><strong>大盤總開關：</strong>大盤站穩 60MA 季線（綠燈）才持股；一旦跌破 60MA（黃／紅燈），次日開盤<strong>全數轉現金空手防守</strong>。</li>
-                <li><strong>硬篩選門檻：</strong>20 日均成交值 ≥ 1 億、月營收 YoY ≥ 20%、近 3 月均營收 &gt; 近 12 月均營收、收盤 ≥ 60MA、RS60 &gt; 0、20 日外資＋投信合計買超。</li>
-                <li><strong>黃金計分公式：</strong><code>min(YoY, 150) × 0.4 ＋ 創12月新高(+30) ＋ min(RS60, 60) × 0.8</code>（RS60 封頂防追高）。</li>
-                <li><strong>進 5 出 8 緩衝帶：</strong>每月 11 日盤後計分、次日開盤換股；空缺由前 5 名遞補，已持有者只要還在前 8 名內就<strong>續抱省換手費</strong>。</li>
-              </ul>
-              <div class="guide-foot">建議節奏：<strong>每月 11 日盤後執行一次</strong>（搭配「月換股」按鈕）</div>
-            </div>
-
-            <div class="guide-card accent-red">
-              <div class="guide-card-head">
-                <span class="badge up">引擎三・A 軌（輔：B 軌）</span>
-                <h3>🔴 甲軌寬鬆大波段黃金版</h3>
-              </div>
-              <p class="muted">針對營收已確認爆發、均線多頭排列的主流強勢股，趁回測支撐買進並以「單向棘輪防守線」吃滿整個右肩主升段。</p>
-              <ul class="guide-list">
-                <li><strong>進場條件：</strong>大盤綠燈＋均額 ≥ 1 億＋月營收 YoY ≥ 15% 且 3M &gt; 12M＋投信或外資投信 10 日買超＋站穩 20/60/120MA 多頭排列＋距年高 ≥ 88%＋融資使用率 &lt; 40%。</li>
-                <li><strong>觸發型態：</strong>放量突破整理高點，或縮量回測 5MA／10MA 止穩收紅（高檔位階時強制近 5 日法人續買）。</li>
-                <li><strong>四階單向棘輪：</strong>解決傳統停損太早洗出、又怕坐電梯吐回獲利的痛點，大賺 ≥ 80% 自動收緊至高點回檔 10% 鎖利。</li>
-                <li><strong>輔助乙軌（B 軌）：</strong>短線 5–20 日強勢題材族群共振或單兵突圍，採嚴格 10MA 移動停利與急漲鎖利。</li>
-              </ul>
-              <div class="guide-foot">建議節奏：<strong>平日盤後 5 分鐘</strong>（檢查持股監控警示與新候選股）</div>
-            </div>
-          </div>
-
-          <div class="glass-panel" style="margin-top:16px;">
-            <div class="panel-header">
-              <div>
-                <h3>🚦 大盤位階三色燈號總開關（TAIEX vs 60MA / 120MA）</h3>
-                <span class="muted">先看大盤環境再決定積極度，空頭年保護本金才是長期大賺的關鍵</span>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>燈號狀態</th>
-                    <th>判定公式</th>
-                    <th>趨勢獵人（H 軌）</th>
-                    <th>Top 5 月換股（TOP5 軌）</th>
-                    <th>甲軌寬鬆大波段（A 軌）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><span class="badge down">🟢 綠燈（多頭常態）</span></td>
-                    <td class="mono">加權收盤 ≥ 60MA（季線）</td>
-                    <td>正常尋找年線甦醒＋高分主線分批試單與加碼</td>
-                    <td>正常持有前 5 名並執行進 5 出 8 月換股</td>
-                    <td>正常篩選與進場，依四階棘輪抱波段</td>
-                  </tr>
-                  <tr>
-                    <td><span class="badge warn">🟡 黃燈（破季線警戒）</span></td>
-                    <td class="mono">120MA ≤ 加權收盤 &lt; 60MA</td>
-                    <td>暫緩新開倉，既有部位嚴守週線 20MA 與紅燈</td>
-                    <td><strong>觸發空手防守：</strong>換股日全數切現金等待重返季線</td>
-                    <td>縮手觀望、緊縮防守，觸發紅燈第 5 項警示</td>
-                  </tr>
-                  <tr>
-                    <td><span class="badge up">🔴 紅燈（空頭防禦）</span></td>
-                    <td class="mono">加權收盤 &lt; 120MA（半年線）</td>
-                    <td>僅累積觀察名單，絕不逆勢接刀</td>
-                    <td><strong>100% 現金空手</strong>（歷史實測避開 2022 熊市大跌）</td>
-                    <td>停止新進場，只留未破線的最強龍頭或出清</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <!-- 子頁 2：買賣時機與出場紀律 -->
-        <div id="gd-timing" hidden>
-          <div class="grid-2">
-            <div class="glass-panel">
-              <div class="panel-header">
-                <h3>🟢 買進時機與下單前防呆（進場 4 鐵律）</h3>
-              </div>
-              <ul class="guide-list">
-                <li><strong>1. 兩段式建倉（H 軌／A 軌）：</strong>
-                  <ul>
-                    <li><strong>Stage 1 試單：</strong>剛符合主線檢定／年線點火或甲軌突破時先建立基礎觀察部位，並記下突破日低點（<code>breakout_low</code>）。</li>
-                    <li><strong>Stage 2 確認加碼：</strong>未實現獲利達 <code>+6%～+10%</code>、收盤守穩 10MA 且籌碼未鬆動時才允許加碼。<strong>帳面虧損時系統強制顯示「🚫 禁止攤平」</strong>。</li>
-                  </ul>
-                </li>
-                <li><strong>2. 次日開盤不追高警戒（+4% 防呆）：</strong>盤後出現訊號後，若次日開盤跳空超過昨收 <strong>+4%</strong>，寧可錯過或等拉回，絕不在早盤追高。</li>
-                <li><strong>3. 嚴守「絕對禁區」4 條紅線（自動排除）：</strong>
-                  <ul>
-                    <li>跌停股或季線負乖離抄底標的（不接下墜的刀）。</li>
-                    <li>連 2 日以上一字漲停後首次打開。</li>
-                    <li>當日爆天量（≥ 20 日均量 2.5 倍）收長黑 K。</li>
-                    <li>近 20 日已急漲超過 60%（短線乖離過大）。</li>
-                  </ul>
-                </li>
-                <li><strong>4. 處置股與雲端單提醒：</strong>買進前確認處置等級；設定雲端智慧保命單後填入到期日，系統提前 7 天與除權息前一日提醒撤單重設。</li>
-              </ul>
-            </div>
-
-            <div class="glass-panel">
-              <div class="panel-header">
-                <h3>🔴 賣出時機：四軌出場與棘輪階梯對照</h3>
-              </div>
-              <div class="guide-ladder">
-                <div class="ladder-step">
-                  <div class="ladder-tag up">甲軌寬鬆（A 軌）四階單向棘輪（防守價只升不降）</div>
-                  <div class="ladder-body">
-                    <div>① <strong>最高浮盈 &lt; +7%：</strong>收盤 <code>-8%</code>（或突破低點 -2%）硬停損；盤中 <code>-10%</code> 雲端保命單。</div>
-                    <div>② <strong>曾漲 +7%～+15%：</strong>防守線自動上移至 <code>+1.2%</code>（提早保本，覆蓋手續費與證交稅）。</div>
-                    <div>③ <strong>獲利 ≥ +15%～+80%：</strong>改守 <code>max(60MA 季線, 最高收盤 × 0.85)</code>，容忍正常洗盤吃大波段。</div>
-                    <div>④ <strong>獲利 ≥ +80%：</strong>大賺收緊至 <code>max(60MA 季線, 最高收盤 × 0.90)</code>，高點回檔 10% 右肩落袋！</div>
-                  </div>
-                </div>
-
-                <div class="ladder-step">
-                  <div class="ladder-tag down">趨勢獵人（H 軌）長波段抱單紀律</div>
-                  <div class="ladder-body">
-                    <div>① <strong>獲利 &lt; +30%（試單期）：</strong>守 <code>240MA 年線</code> 或 <code>-10%</code> 認錯底線。</div>
-                    <div>② <strong>獲利 ≥ +30%（主升抱單）：</strong>改看 <strong>週線 20 週均線（100MA）或高點回檔 20%</strong>，無視日線短破 20MA/60MA 洗盤（如南亞科中繼洗盤）。</div>
-                    <div>③ <strong>邏輯反轉提早落袋：</strong>美股領頭羊破季線轉空、上游報價反轉下跌、或 PTT 進入 🚨 魚尾洗版狂熱＋利多不漲。</div>
-                  </div>
-                </div>
-
-                <div class="ladder-step">
-                  <div class="ladder-tag warn">Top 5 月換股（TOP5 軌）輪動紀律</div>
-                  <div class="ladder-body">
-                    <div>• <strong>月中不設緊停損：</strong>歷史實測加 -10%/-12% 月中停損會洗掉大量後續大漲股、淨利腰斬。</div>
-                    <div>• <strong>只做兩件事：</strong>每月 11 日跌出「前 8 緩衝帶」汰換賣出；或大盤跌破 60MA 時全數切現金（僅列 -20% 極端災難警訊供人工檢查）。</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="glass-panel" style="margin-top:16px;">
-            <div class="panel-header">
-              <div>
-                <h3>🚨 第三層防守：高檔派發五大紅燈（任中 ≥ 2 項發出強制減碼／出場警示）</h3>
-                <span class="muted">在「持股監控」點擊任一持股的「▾ 詳情」即可展開檢視 5 項逐條診斷</span>
-              </div>
-            </div>
-            <div class="guide-grid-5">
-              <div class="sub-box"><strong>1. 營收失速／見光死</strong><div class="muted" style="margin-top:4px;font-size:0.79rem;">連 2 月月減且 YoY 失速，或營收創 12 月新高當日爆量收黑 K。</div></div>
-              <div class="sub-box"><strong>2. 籌碼高檔鬆動</strong><div class="muted" style="margin-top:4px;font-size:0.79rem;">400 張以上大戶連 3 週減持且 20 張散戶增加，或投信連 3 日賣超。</div></div>
-              <div class="sub-box"><strong>3. 族群過熱／輿情暴增</strong><div class="muted" style="margin-top:4px;font-size:0.79rem;">非電單族群成交比重 &gt; 40%、電腦週邊 &gt; 40%，或近 7 日新聞量達 30 日均值 3 倍。</div></div>
-              <div class="sub-box"><strong>4. 上游報價轉折</strong><div class="muted" style="margin-top:4px;font-size:0.79rem;">於設定頁手動標記之景氣循環報價轉折族群／個股（如 DRAM、運價反轉）。</div></div>
-              <div class="sub-box"><strong>5. 大盤破季／半年線</strong><div class="muted" style="margin-top:4px;font-size:0.79rem;">加權指數跌破 60MA（黃燈）或 120MA（紅燈），系統性風險升溫。</div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 子頁 3：名詞解釋字典 -->
-        <div id="gd-glossary" hidden>
-          <div class="glass-panel" style="margin-bottom:14px;">
-            <div class="search-group">
-              <input id="guideGlossarySearch" class="text-input" type="text" placeholder="搜尋名詞或關鍵字（例如：RS60、PF、緩衝帶、棘輪、二階導數、PTT、MDD...）" oninput="filterGlossary()" />
-              <span class="muted mono" id="guideGlossaryCount">共 14 條名詞</span>
-            </div>
-          </div>
-          <div id="guideGlossaryGrid" class="guide-glossary-grid"></div>
-        </div>
-
-        <!-- 子頁 4：圖表線條與標記說明 -->
-        <div id="gd-charts" hidden>
-          <div class="grid-2">
-            <div class="glass-panel">
-              <div class="panel-header">
-                <h3>📈 走勢圖均線顏色與紅漲綠跌規則</h3>
-              </div>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>元素 / 均線</th>
-                      <th>顯示顏色</th>
-                      <th>實戰意義與用途</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><strong>紅漲／綠跌</strong></td>
-                      <td><span class="up"><strong>紅色上漲</strong></span> ／ <span class="down"><strong>綠色下跌</strong></span></td>
-                      <td>完全符合台灣股市慣例：正報酬／紅 K 顯示紅色，負報酬／黑 K 顯示綠色。</td>
-                    </tr>
-                    <tr>
-                      <td class="mono"><strong>5MA（週線）</strong></td>
-                      <td><span style="color:#38bdf8;font-weight:700;">━━ 淺藍色</span></td>
-                      <td>極短線強勢攻擊線；強勢股沿 5MA 上攻。</td>
-                    </tr>
-                    <tr>
-                      <td class="mono"><strong>10MA（雙週線）</strong></td>
-                      <td><span style="color:#facc15;font-weight:700;">━━ 黃色</span></td>
-                      <td>乙軌移動停利線、甲軌縮量回測買點與 Stage 2 加碼檢核線。</td>
-                    </tr>
-                    <tr>
-                      <td class="mono"><strong>20MA（月線）</strong></td>
-                      <td><span style="color:#c084fc;font-weight:700;">━━ 紫色 / 黃色(回測)</span></td>
-                      <td>波段多空支撐線；多頭排列須滿足 20MA &gt; 60MA &gt; 120MA。</td>
-                    </tr>
-                    <tr>
-                      <td class="mono"><strong>60MA（季線）</strong></td>
-                      <td><span style="color:#a78bfa;font-weight:700;">━━ 紫色 / 橘色(大盤)</span></td>
-                      <td><strong>中長線生命線！</strong>大盤綠燈總開關、Top 5 現金切換線、甲軌寬鬆大波段核心防守線。</td>
-                    </tr>
-                    <tr>
-                      <td class="mono"><strong>120MA（半年線）</strong></td>
-                      <td><span style="color:#94a3b8;font-weight:700;">━━ 灰藍色</span></td>
-                      <td>大盤紅燈防禦分界線，也是中長期多頭排列底線。</td>
-                    </tr>
-                    <tr>
-                      <td class="mono"><strong>240MA（年線）</strong></td>
-                      <td><span style="color:#fb923c;font-weight:700;">━━ 橘色（回測圖）</span></td>
-                      <td><strong>牛熊總分界！</strong>趨勢獵人「冷門甦醒」要求剛站上年線 0%–40% 內起爆。</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <div class="glass-panel">
-              <div class="panel-header">
-                <h3>🔖 回測標記、紅燈圓點與座標軸說明</h3>
-              </div>
-              <div class="table-wrap">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>圖示 / 標記</th>
-                      <th>出現位置</th>
-                      <th>代表含義</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td><span style="color:#22c55e;font-weight:700;">▲ ★甦醒(量比)</span></td>
-                      <td>回測走勢圖</td>
-                      <td><strong>趨勢獵人年線甦醒點火日：</strong>剛站上年線＋破 60 日高點＋5日/60日爆量 ≥ 1.8x＋法人買超（不卡月營收 YoY）。</td>
-                    </tr>
-                    <tr>
-                      <td><span style="color:#38bdf8;font-weight:700;">● 早鳥</span></td>
-                      <td>回測／選股</td>
-                      <td><strong>Stage 0 預備觀察：</strong>基本面已強且量縮逼近 20 日高點，提醒設突破價位觀察（尚未正式買進）。</td>
-                    </tr>
-                    <tr>
-                      <td><span style="color:#f43f5e;font-weight:700;">▲ 甲軌</span></td>
-                      <td>回測／選股</td>
-                      <td>通過甲軌四維條件（營收＋籌碼＋多頭排列＋突破或回測收紅）。</td>
-                    </tr>
-                    <tr>
-                      <td><span style="color:#f59e0b;font-weight:700;">■ 乙軌</span></td>
-                      <td>回測／選股</td>
-                      <td>通過乙軌強勢題材共振或單兵突圍長紅。</td>
-                    </tr>
-                    <tr>
-                      <td><span class="badge warn">⚠ 警示符號</span></td>
-                      <td>回測／選股</td>
-                      <td>代表當日雖達標但屬「高位階風險（距年低 &gt; 150% 或季線乖離 &gt; 45%）」或「高融資注意（40%–55%）」。</td>
-                    </tr>
-                    <tr>
-                      <td>🔴 / 🟢 / ⚪ 五連圓點</td>
-                      <td>持股監控表</td>
-                      <td>依序對應五大派發紅燈：紅＝觸發警訊、綠＝正常安全、灰＝歷史資料不足（N/A 待人工確認）。</td>
-                    </tr>
-                    <tr>
-                      <td><strong>對數 vs 線性座標</strong></td>
-                      <td>回測圖表工具列</td>
-                      <td>當個股區間高低倍數 ≥ 4 倍（如長榮、南亞科、華城）時，自動切換為<strong>對數座標</strong>，讓 20→40 元與 200→400 元的「+100% 漲幅」視覺等高，避免壓扁起漲段。</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
+          <div class="card-body" style="display:grid;gap:14px;">
+            <div><h3>1. 五關真偽檢定（滿分 100 分）</h3><p class="muted">驅動源頭格局（25 分，Gemini 4 ＋ Google Search 聯網查證）＋ 美股領先對標（20 分）＋ 台股族群共振（20 分）＋ 營收二階導數（15 分）＋ 籌碼與 PTT／新聞生命週期溫度（20 分）。</p></div>
+            <div><h3>2. 雙層甦醒雷達與黃金起漲區</h3><p class="muted">自動分級為黃金共振／拐點早鳥；當股價距年線（240MA）≤ 25% 且近 20 日漲幅 ≤ 25% 時標記為「黃金起漲區」，過濾末升段追高風險。</p></div>
+            <div><h3>3. 紅燈抗跌領頭羊備戰池</h3><p class="muted">大盤跌破 60MA（黃燈）或 120MA（紅燈）時，篩選站穩年線與季線、RS60 ≥ +15%、20 日均額 ≥ 1 億、近 20 日法人淨買超且距年線 0–35% 的強勢股（剔除防禦產業），作為轉綠後的優先狙擊清單。</p></div>
+            <div><h3>4. H3 兩日確認防洗盤出場</h3><p class="muted">第 1 日跌破防守線標記「警戒」，連續 2 個交易日收盤確認跌破才出場；若單日重挫 -13% 則立即發出災難保護警示。</p></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== TAB 7: AI 與系統設定 ==================== -->
       <section class="tab-panel" id="tab-settings">
         <div class="grid-2">
           <div class="glass-panel">
@@ -1472,8 +897,8 @@
         <div class="glass-panel">
           <div class="panel-header">
             <div>
-              <h3>乙軌題材族群對照表（`themes.yaml`）</h3>
-              <span class="muted">每行格式：`族群名稱: 2317, 2382, 3231` — 供乙軌族群共振使用</span>
+              <h3>題材族群對照表（`themes.yaml`）</h3>
+              <span class="muted">每行格式：`族群名稱: 2317, 2382, 3231` — 供趨勢獵人與族群共振使用</span>
             </div>
             <button class="uiverse-btn-cyber" onclick="saveThemes()">
               <span class="btn-shine"></span>
@@ -1523,7 +948,7 @@
       </div>
 
       <div class="segmented-control" id="sqmSubTabs" style="margin:12px 0 10px;">
-        <button class="seg-btn active" data-sub="overview">📋 四維體檢與防呆價位</button>
+        <button class="seg-btn active" data-sub="overview">📋 趨勢體檢與 H3 防呆價位</button>
         <button class="seg-btn" data-sub="priceRev">📊 股價與營收圖</button>
         <button class="seg-btn" data-sub="chips">💰 月營收、法人與集保明細</button>
         <button class="seg-btn" data-sub="news">📰 新聞、PTT 與 MOPS 重訊</button>
@@ -1589,7 +1014,6 @@
           <button class="uiverse-btn-ghost" id="sqmWatchBtn">⭐ 加入自選追蹤</button>
         </div>
         <div class="btn-row">
-          <button class="uiverse-btn-ghost" id="sqmBacktestBtn">◷ 歷史回測</button>
           <button class="uiverse-btn-cyber" id="sqmAddPosBtn">
             <span class="btn-shine"></span>
             <span>＋ 加入持股監控</span>
@@ -1621,10 +1045,7 @@
           <label class="field">
             <span>軌道</span>
             <select id="pmTrack" class="text-input">
-              <option value="H">H（趨勢獵人・長波段週線 20MA）</option>
-              <option value="TOP5">TOP5（Top 5 月換股・前 8 緩衝帶）</option>
-              <option value="A">A（甲軌寬鬆大波段・60MA／回檔15%）</option>
-              <option value="B">B（乙軌短波・10MA）</option>
+              <option value="H">H（趨勢獵人・H3 兩日確認防洗盤）</option>
             </select>
           </label>
           <label class="field">
@@ -1700,13 +1121,9 @@
         <label class="field">
           <span>出場觸發層級與規則</span>
           <select id="cmTrigger" class="text-input">
-            <option value="甲軌寬鬆_跌破60MA或回檔15%">甲軌寬鬆：跌破 60MA／高點回檔 15%</option>
-            <option value="甲軌倍數_高點回檔10%鎖利">甲軌倍數：獲利≥80% 高點回檔 10% 鎖利</option>
-            <option value="甲軌寬鬆_提早保本+1.2%">甲軌寬鬆：第二階提早保本 (+1.2%)</option>
-            <option value="Top5月換股_跌出前8或大盤破60MA">Top 5 月換股：跌出前 8 緩衝帶／大盤破 60MA</option>
+            <option value="趨勢獵人_H3連2日跌破防守線">H3 出場：連 2 日收盤確認跌破防守線</option>
+            <option value="趨勢獵人_單日重挫13%強制停損">H3 保命：單日重挫達 -13% 強制出場</option>
             <option value="趨勢獵人_破週線20MA或邏輯反轉">趨勢獵人：跌破週線 20MA／報價美股邏輯反轉</option>
-            <option value="第一層_硬停損出場">第一層：硬停損／盤中保命單出場</option>
-            <option value="第二層_乙軌跌破10MA">乙軌：跌破 10MA 出場</option>
             <option value="第三層_高檔派發紅燈">第三層：高檔派發五大紅燈</option>
             <option value="人工判斷出場">人工判斷出場</option>
           </select>

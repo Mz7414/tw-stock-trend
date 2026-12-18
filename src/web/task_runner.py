@@ -1,4 +1,4 @@
-"""Web UI 背景任務執行器：非同步跑 sync / daily / weekly / monthly / news 並收集即時日誌。"""
+"""Web UI 背景任務執行器：非同步跑 sync / hunter / monitor / news 並收集即時日誌。"""
 
 from __future__ import annotations
 
@@ -14,22 +14,10 @@ from src.data_sources.sync_manager import SyncManager
 from src.notifications.line_notifier import LineNotifier
 from src.portfolio.manager import PortfolioManager
 from src.reporting.monitor_report import write_monitor_report
-from src.reporting.report_builder import (
-    generate_daily_report,
-    generate_monthly_report,
-    generate_weekly_report,
-)
-from src.sentiment.news_analyzer import NewsAnalyzer
 from src.sentiment.news_fetcher import SentimentFetcher
 from src.storage.db import CacheDB
 from src.strategy.market_regime import evaluate_market_regime
-from src.strategy.position_monitor import _check_tdcc_distribution, monitor_portfolio
-from src.strategy.screener import (
-    detect_resonant_themes,
-    get_top_sectors,
-    run_daily_screener,
-    screen_monthly_revenue_pool,
-)
+from src.strategy.position_monitor import monitor_portfolio
 from src.strategy.trend_hunter import run_ai_deep_research
 from src.utils.config_loader import load_config, load_themes, resolve_path
 
@@ -284,178 +272,7 @@ class TaskRunner:
                     report_file = p.name
                     summary = f"大盤 {regime.light_label}｜監控 {len(mon)} 檔持股"
 
-                elif mode == "daily":
-                    effective_no_sync = no_sync
-                    if not no_sync:
-                        fresh = None if force_refresh else self._is_daily_market_fresh(db)
-                        if fresh:
-                            self._append_log(task_id, f"[1/4] ⚡ 智慧快取命中（全市場行情於 {fresh} 已同步），略過重抓")
-                            effective_no_sync = True
-                        else:
-                            self._append_log(task_id, "[1/4] 同步每日全市場行情、法人、融資、類股與重訊...")
-                            mgr.sync_daily_market(include_mops_news=True)
-                            mgr.ensure_taiex_history()
-                            if positions:
-                                mgr.ensure_ticker_history([p["ticker"] for p in positions])
-                    if not skip_news:
-                        news_fresh = None if force_refresh else self._is_within_hours(db, "news_cnyes", 0.5)
-                        if news_fresh:
-                            self._append_log(task_id, f"[2/4] ⚡ 智慧快取命中（新聞／PTT 於 {news_fresh} 已同步），略過重抓")
-                        else:
-                            self._append_log(task_id, "[2/4] 同步鉅亨網新聞與 PTT 股板輿情...")
-                            SentimentFetcher(cfg, db, mgr.http, logger=task_logger).sync_all()
-
-                    self._append_log(task_id, "[3/4] 執行大盤燈號、持股監控與雙軌四維選股...")
-                    regime = evaluate_market_regime(db, cfg)
-                    mon = monitor_portfolio(db, cfg, pm, regime, update_highest=True)
-                    sc = run_daily_screener(
-                        db=db,
-                        cfg=cfg,
-                        themes=themes,
-                        sync_mgr=mgr,
-                        max_pool_size=pool_size,
-                        no_sync=effective_no_sync,
-                        logger=task_logger,
-                    )
-                    self._append_log(task_id, f"[4/4] 產出每日盤後報告（AI：{ai_client.describe()}）...")
-                    buzz = NewsAnalyzer(cfg, db).get_hot_buzz_summary(days=3)
-                    p = generate_daily_report(regime, mon, sc, ai_client, reports_dir=reports_dir, buzz_summary=buzz)
-                    report_file = p.name
-                    summary = (
-                        f"甲軌 {len(sc['track_a'])} 檔｜乙軌 {len(sc['track_b'])} 檔｜"
-                        f"早鳥觀察 {len(sc.get('early_radar') or [])} 檔｜"
-                        f"禁區排除 {len(sc['forbidden'])} 檔｜共掃 {sc.get('pool_size', 0)} 檔"
-                    )
-                    notifier = LineNotifier(cfg, logger=task_logger)
-                    msg, actionable = notifier.build_daily_message(regime, mon, sc, p)
-                    can_send, reason = notifier.should_notify("daily", has_actionable=actionable)
-                    if can_send:
-                        ok_l, l_msg = notifier.push_text(msg)
-                        self._append_log(task_id, f"LINE 推播：{'✅ ' if ok_l else '⚠️ '}{l_msg}")
-                        if ok_l:
-                            notifier.mark_notified("daily", sc.get("trade_date") or regime.trade_date)
-
-                elif mode == "weekly":
-                    if not no_sync:
-                        tdcc_fresh = None if force_refresh else self._is_within_hours(db, "weekly_tdcc", 24.0)
-                        if tdcc_fresh:
-                            self._append_log(task_id, f"[1/4] ⚡ 智慧快取命中（TDCC 集保於 {tdcc_fresh} 已下載），跳過重複下載")
-                        else:
-                            self._append_log(task_id, "[1/4] 正在下載 TDCC 全市場集保 CSV（約 25–40 秒，請稍候）...")
-                            mgr.sync_weekly_tdcc_all()
-
-                        mkt_fresh = None if force_refresh else self._is_daily_market_fresh(db)
-                        if mkt_fresh:
-                            self._append_log(task_id, f"[2/4] ⚡ 智慧快取命中（全市場行情於 {mkt_fresh} 已同步），略過重抓")
-                        else:
-                            self._append_log(task_id, "[2/4] 同步最新上市櫃行情、類股比重與大盤歷史...")
-                            mgr.sync_daily_market(include_mops_news=True)
-                            mgr.ensure_taiex_history()
-                            if positions:
-                                mgr.ensure_ticker_history([p["ticker"] for p in positions])
-                    if not skip_news:
-                        news_fresh = None if force_refresh else self._is_within_hours(db, "news_cnyes", 0.5)
-                        if news_fresh:
-                            self._append_log(task_id, f"[3/4] ⚡ 智慧快取命中（新聞／PTT 於 {news_fresh} 已同步），略過重抓")
-                        else:
-                            self._append_log(task_id, "[3/4] 同步一週鉅亨網新聞與 PTT 股板輿情...")
-                            SentimentFetcher(cfg, db, mgr.http, logger=task_logger).sync_all()
-
-                    self._append_log(task_id, f"[4/4] 彙整週籌碼體檢與產出報告（AI：{ai_client.describe()}）...")
-                    regime = evaluate_market_regime(db, cfg)
-                    mon = monitor_portfolio(db, cfg, pm, regime, update_highest=True)
-                    top_sec = get_top_sectors(db, cfg)
-                    res_themes = detect_resonant_themes(db, themes, cfg)
-                    buzz = NewsAnalyzer(cfg, db).get_hot_buzz_summary(days=7)
-                    tdcc_summary = []
-                    for pos in positions:
-                        hist = db.get_tdcc_history(pos["ticker"], limit=6, ascending=True)
-                        _, note = _check_tdcc_distribution(hist)
-                        latest = hist[-1] if hist else {}
-                        tdcc_summary.append(
-                            {
-                                "ticker": pos["ticker"],
-                                "name": pos.get("name") or "",
-                                "data_date": latest.get("data_date") or "N/A",
-                                "big400_pct": latest.get("big400_pct"),
-                                "retail10_pct": latest.get("retail10_pct"),
-                                "retail20_pct": latest.get("retail20_pct"),
-                                "trend_note": note,
-                            }
-                        )
-                    p = generate_weekly_report(
-                        regime, mon, top_sec, res_themes, tdcc_summary, buzz, pm.load_journal(), ai_client, reports_dir=reports_dir
-                    )
-                    report_file = p.name
-                    summary = f"每週體檢完成（大盤 {regime.light_label}）"
-                    notifier = LineNotifier(cfg, logger=task_logger)
-                    msg, actionable = notifier.build_weekly_message(regime, mon, buzz, p)
-                    can_send, _ = notifier.should_notify("weekly", has_actionable=actionable)
-                    if can_send:
-                        ok_l, l_msg = notifier.push_text(msg)
-                        self._append_log(task_id, f"LINE 推播：{'✅ ' if ok_l else '⚠️ '}{l_msg}")
-                        if ok_l:
-                            iso_y, iso_w, _ = datetime.date.today().isocalendar()
-                            notifier.mark_notified("weekly", f"{iso_y}-W{iso_w:02d}")
-
-                elif mode == "monthly":
-                    effective_no_sync = no_sync
-                    if not no_sync:
-                        rev_fresh = None if force_refresh else self._is_within_hours(db, "monthly_revenue", 24.0, "twse_mops")
-                        mkt_fresh = None if force_refresh else self._is_daily_market_fresh(db)
-                        if rev_fresh and mkt_fresh:
-                            self._append_log(task_id, f"[1/3] ⚡ 智慧快取命中（月營收 {rev_fresh} / 行情 {mkt_fresh}），略過重抓")
-                            effective_no_sync = True
-                        else:
-                            self._append_log(task_id, "[1/3] 同步全體上市櫃 MOPS 最新月營收彙總...")
-                            if not rev_fresh:
-                                mgr.sync_monthly_revenue_all()
-                            if not mkt_fresh:
-                                mgr.sync_daily_market(include_mops_news=False)
-                                mgr.ensure_taiex_history()
-                            if positions:
-                                mgr.ensure_ticker_history([p["ticker"] for p in positions])
-                    self._append_log(task_id, "[2/3] 篩選 Top 5 月換股黃金版與高成長月營收多頭池...")
-                    regime = evaluate_market_regime(db, cfg)
-                    mon = monitor_portfolio(db, cfg, pm, regime, update_highest=False)
-                    mpool = screen_monthly_revenue_pool(
-                        db,
-                        cfg,
-                        sync_mgr=mgr,
-                        max_candidates=max(60, pool_size),
-                        no_sync=effective_no_sync,
-                        current_holdings=positions,
-                    )
-                    rev_chk = []
-                    for res in mon:
-                        revs = db.get_monthly_revenues(res["ticker"], limit=2, ascending=True)
-                        latest = revs[-1] if revs else {}
-                        rl1 = next((rl for rl in (res.get("red_lights") or []) if rl["id"] == 1), None)
-                        rev_chk.append(
-                            {
-                                "ticker": res["ticker"],
-                                "name": res.get("name") or "",
-                                "track": res["track"],
-                                "year_month": latest.get("year_month") or "N/A",
-                                "yoy_pct": latest.get("yoy_pct"),
-                                "mom_pct": latest.get("mom_pct"),
-                                "rev_red_light": rl1["detail"] if rl1 else "N/A",
-                            }
-                        )
-                    self._append_log(task_id, f"[3/3] 產出每月營收換股報告（AI：{ai_client.describe()}）...")
-                    p = generate_monthly_report(regime, mpool, rev_chk, ai_client, reports_dir=reports_dir)
-                    report_file = p.name
-                    summary = f"月營收強勢多頭 {len(mpool['strong_bull'])} 檔｜潛伏觀察 {len(mpool['lurking_watch'])} 檔"
-                    notifier = LineNotifier(cfg, logger=task_logger)
-                    msg, actionable = notifier.build_monthly_message(regime, mpool, rev_chk, p)
-                    can_send, _ = notifier.should_notify("monthly", has_actionable=actionable)
-                    if can_send:
-                        ok_l, l_msg = notifier.push_text(msg)
-                        self._append_log(task_id, f"LINE 推播：{'✅ ' if ok_l else '⚠️ '}{l_msg}")
-                        if ok_l:
-                            notifier.mark_notified("monthly", mpool.get("latest_year_month") or datetime.date.today().strftime("%Y-%m"))
-
-                elif mode == "hunter":
+                elif mode in ("hunter", "daily"):
                     self._append_log(task_id, "[1/4] 檢查本地行情與題材成分股歷史快取...")
                     if not no_sync:
                         mkt_fresh = None if force_refresh else self._is_daily_market_fresh(db)

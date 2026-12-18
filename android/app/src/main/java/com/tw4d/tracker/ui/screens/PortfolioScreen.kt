@@ -339,7 +339,7 @@ private fun AddHoldingDialog(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(value = ticker, onValueChange = { ticker = it }, label = { Text("股票代號（例：3029）") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("H" to "H 趨勢獵人", "A" to "A 波段", "B" to "B 短波").forEach { (code, lbl) ->
+                    listOf("H" to "H 趨勢獵人（H3 兩日確認）").forEach { (code, lbl) ->
                         Box(
                             modifier = Modifier
                                 .weight(1f)

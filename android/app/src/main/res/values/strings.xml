@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">趨勢股挑選</string>
+    <string name="app_name">趨勢股獵人</string>
     <string name="shortcut_daily_short">盤後更新</string>
     <string name="shortcut_daily_long">⚡ 執行全市場盤後更新</string>
     <string name="shortcut_ai_short">AI 查證</string>

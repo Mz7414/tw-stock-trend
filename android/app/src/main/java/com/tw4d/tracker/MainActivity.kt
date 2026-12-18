@@ -44,7 +44,6 @@ import androidx.compose.material.icons.rounded.Dashboard
 import androidx.compose.material.icons.rounded.Radar
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.automirrored.rounded.ShowChart
 import androidx.compose.material.icons.rounded.Workspaces
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -75,7 +74,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.tw4d.tracker.scheduler.NotificationHelper
 import com.tw4d.tracker.ui.screens.DashboardScreen
 import com.tw4d.tracker.ui.screens.PortfolioScreen
-import com.tw4d.tracker.ui.screens.ScreenerBacktestScreen
 import com.tw4d.tracker.ui.screens.SettingsSyncScreen
 import com.tw4d.tracker.ui.screens.StockDetailOverlay
 import com.tw4d.tracker.ui.screens.TrendHunterScreen
@@ -116,7 +114,7 @@ class MainActivity : ComponentActivity() {
 
     private fun handleIntentTab(intent: Intent?) {
         val t = intent?.getIntExtra(NotificationHelper.EXTRA_OPEN_TAB, -1) ?: -1
-        if (t in 0..4) {
+        if (t in 0..3) {
             pendingTab.intValue = t
         }
     }
@@ -150,7 +148,7 @@ private fun TW4DRootApp(
     }
 
     LaunchedEffect(requestedTab) {
-        if (requestedTab in 0..4) {
+        if (requestedTab in 0..3) {
             vm.selectTab(requestedTab)
             onConsumeRequestedTab()
         }
@@ -160,7 +158,6 @@ private fun TW4DRootApp(
         NavTabItem("戰情", Icons.Rounded.Dashboard),
         NavTabItem("獵人", Icons.Rounded.Radar),
         NavTabItem("持股", Icons.Rounded.Workspaces),
-        NavTabItem("選股", Icons.AutoMirrored.Rounded.ShowChart),
         NavTabItem("同步", Icons.Rounded.Settings),
     )
 
@@ -192,13 +189,13 @@ private fun TW4DRootApp(
             ) {
                 Column {
                     Text(
-                        text = "台股四維分析",
+                        text = "台股趨勢獵人",
                         color = TwColors.TextPrimary,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 19.sp
                     )
                     Text(
-                        text = "趨勢股挑選工具｜${state.latestPriceDate}",
+                        text = "趨勢股獵人｜${state.latestPriceDate}",
                         color = TwColors.TextMuted,
                         fontSize = 11.sp
                     )
@@ -286,7 +283,7 @@ private fun TW4DRootApp(
                             state = state,
                             onOpenStock = { vm.openStock(it) },
                             onQuickRefresh = { vm.quickRefreshQuotes() },
-                            onGoSync = { vm.selectTab(4) },
+                            onGoSync = { vm.selectTab(3) },
                             onGoHunter = { vm.selectTab(1) },
                             onOpenSearch = { vm.setSearchOpen(true) },
                         )
@@ -306,13 +303,7 @@ private fun TW4DRootApp(
                             onDeleteHolding = { vm.deleteHolding(it) },
                             onToggleWatchlist = { tk, nm, px -> vm.toggleWatchlist(tk, nm, px) },
                         )
-                        3 -> ScreenerBacktestScreen(
-                            state = state,
-                            onOpenStock = { vm.openStock(it) },
-                            onRefreshScreener = { vm.loadScreener(force = true) },
-                            onRunBacktest = { tk, dt -> vm.runBacktest(tk, dt) },
-                        )
-                        4 -> SettingsSyncScreen(
+                        3 -> SettingsSyncScreen(
                             state = state,
                             onPingDesktop = { vm.pingDesktop(it) },
                             onSyncDesktop = { url, pin, db, fm, adc ->

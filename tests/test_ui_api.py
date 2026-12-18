@@ -60,17 +60,6 @@ def main() -> None:
         assert "stats" in jn and "rows" in jn
         print("[PASS] /api/portfolio 與 /api/journal 正常")
 
-        # 4. Screener & Monthly Pool
-        sc = requests.get(f"{BASE}/api/screener", timeout=15).json()
-        assert "track_a" in sc and "track_b" in sc and "early_radar" in sc and "forbidden" in sc
-        mp = requests.get(f"{BASE}/api/monthly-pool", timeout=15).json()
-        assert "strong_bull" in mp and "lurking_watch" in mp
-        print(
-            f"[PASS] /api/screener 與 /api/monthly-pool 正常："
-            f"掃描 {sc.get('pool_size')} 檔｜甲軌 {len(sc['track_a'])} / 乙軌 {len(sc['track_b'])} / "
-            f"早鳥觀察 {len(sc['early_radar'])} / 禁區 {len(sc['forbidden'])}"
-        )
-
         # 5. Stock Kline + Checkup + Watchlist CRUD + Sentiment
         kl = requests.get(f"{BASE}/api/stock/4576/kline", timeout=10).json()
         assert len(kl["candles"]) >= 50

@@ -30,9 +30,6 @@ data class AppUiState(
     val dashboard: JSONObject? = null,
     val hunter: JSONObject? = null,
     val portfolio: JSONObject? = null,
-    val screener: JSONObject? = null,
-    val backtestResult: JSONObject? = null,
-    val isRunningBacktest: Boolean = false,
 
     // 個股全螢幕詳情彈窗
     val selectedTicker: String? = null,
@@ -112,7 +109,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             loadDashboard()
             loadHunter()
             loadPortfolio()
-            if (_state.value.screener != null) loadScreener()
         }
         lastObservedStamp = cur
     }
@@ -201,8 +197,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
             0 -> if (_state.value.dashboard == null) loadDashboard()
             1 -> if (_state.value.hunter == null) loadHunter()
             2 -> loadPortfolio()
-            3 -> if (_state.value.screener == null) loadScreener()
-            4 -> refreshScheduleStatus()
+            3 -> refreshScheduleStatus()
         }
     }
 
@@ -281,19 +276,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun loadScreener(force: Boolean = false) {
-        viewModelScope.launch {
-            if (force) _state.update { it.copy(busyMessage = "正在掃描 Top 5 月換股與雙軌候選...") }
-            val res = bridge.getScreener()
-            if (res.optBoolean("ok")) {
-                _state.update { it.copy(screener = res.optJSONObject("data"), busyMessage = null) }
-            } else {
-                _state.update { it.copy(busyMessage = null) }
-                showBanner(res.optString("error", "載入選股失敗"), isError = true)
-            }
-        }
-    }
-
     fun quickRefreshQuotes() {
         viewModelScope.launch {
             _state.update { it.copy(busyMessage = "📱 手機獨立全市場更新中（收盤價＋法人＋月營收＋PTT／新聞＋趨勢獵人，約 15–25 秒）...") }
@@ -310,7 +292,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 loadDashboard()
                 loadHunter()
                 loadPortfolio()
-                loadScreener()
                 _state.update { it.copy(busyMessage = null) }
                 showBanner("✅ 手機獨立更新完成（$dt｜甦醒 $awake 檔｜抗跌池 $redCnt 檔）")
             } else {
@@ -340,7 +321,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 _state.update { it.copy(hunter = snap, busyMessage = null) }
                 loadDashboard()
                 loadPortfolio()
-                loadScreener()
                 if (runAi && aiErr.isNotBlank()) {
                     showBanner("最新全市場與雷達已更新，但 AI 查證失敗（已保留舊備忘錄）：$aiErr", isError = true)
                 } else if (runAi) {
@@ -464,19 +444,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun runBacktest(ticker: String, startDate: String) {
-        viewModelScope.launch {
-            _state.update { it.copy(isRunningBacktest = true, backtestResult = null) }
-            val res = bridge.runSingleBacktest(ticker, startDate, "", false)
-            if (res.optBoolean("ok")) {
-                _state.update { it.copy(isRunningBacktest = false, backtestResult = res.optJSONObject("data")) }
-            } else {
-                _state.update { it.copy(isRunningBacktest = false) }
-                showBanner(res.optString("error", "回測失敗"), isError = true)
-            }
-        }
-    }
-
     fun setSearchOpen(open: Boolean) {
         _state.update { it.copy(isSearchOpen = open, searchQuery = if (!open) "" else it.searchQuery) }
     }
@@ -544,7 +511,6 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 loadDashboard()
                 loadHunter()
                 loadPortfolio()
-                loadScreener()
                 showBanner(res.message)
             } else {
                 showBanner(res.message, isError = true)
