@@ -1,55 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="390" viewBox="0 0 1080 390">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="270" viewBox="0 0 1080 270">
 <defs>
 <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070B14"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
 </defs>
-<rect width="1080" height="390" rx="20" fill="url(#bg3)" stroke="#1E293B" stroke-width="1.5"/>
-<text x="36" y="46" fill="#F8FAFC" font-size="21" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">核心量化策略與雙重自動排程全景</text>
-<text x="36" y="70" fill="#94A3B8" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">純分析與紀錄工具｜無下單 API｜無資金配置計算｜桌面 Web 與 Android App 共用單一 Python 核心</text>
-<rect x="36" y="98" width="230" height="255" rx="16" fill="#111A2E" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3"/>
-<rect x="36" y="98" width="230" height="40" rx="16" fill="#38BDF8" fill-opacity="0.16"/>
-<text x="50" y="124" fill="#38BDF8" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">① 資料底座與官方還原</text>
-<text x="50" y="162" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 651 檔活躍普通股年線庫</text>
-<text x="50" y="185" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• TWSE / TPEx 免費整批</text>
-<text x="50" y="208" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  盤後價、法人、月營收</text>
-<text x="50" y="231" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 官方三表永久快取還原：</text>
-<text x="50" y="254" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  拆股 / 除權息 / 減資</text>
-<text x="50" y="277" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  (2327/5536/2603 零跳空)</text>
-<text x="50" y="300" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• PTT / 鉅亨 / MOPS 重訊</text>
-<text x="50" y="323" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• Fed 利率與美股對標池</text>
-<rect x="296" y="98" width="240" height="255" rx="16" fill="#111A2E" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.3"/>
-<rect x="296" y="98" width="240" height="40" rx="16" fill="#A78BFA" fill-opacity="0.16"/>
-<text x="310" y="124" fill="#A78BFA" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">② 趨勢獵人五關檢定</text>
-<text x="310" y="162" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 驅動格局（25 分）</text>
-<text x="310" y="185" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  Gemini 4 + Google 聯網</text>
-<text x="310" y="208" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 美股領先對標（20 分）</text>
-<text x="310" y="231" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 台股族群共振（20 分）</text>
-<text x="310" y="254" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 營收二階導數（15 分）</text>
-<text x="310" y="277" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 籌碼與論壇溫度（20 分）</text>
-<text x="310" y="300" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 雙層防雜訊：黃金共振 /</text>
-<text x="310" y="323" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  拐點早鳥 ＋ 🎯 黃金起漲區</text>
-<rect x="566" y="98" width="230" height="255" rx="16" fill="#111A2E" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.3"/>
-<rect x="566" y="98" width="230" height="40" rx="16" fill="#F59E0B" fill-opacity="0.16"/>
-<text x="580" y="124" fill="#F59E0B" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">③ 紀律防守與備戰池</text>
-<text x="580" y="162" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 大盤燈號（60 / 120MA）</text>
-<text x="580" y="185" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 🛡️ 紅燈抗跌領頭羊池</text>
-<text x="580" y="208" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  站穩年/季線 + RS60≥15%</text>
-<text x="580" y="231" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  + 法人買超（剔除防禦股）</text>
-<text x="580" y="254" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• H3 兩日確認防洗盤：</text>
-<text x="580" y="277" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  Day 1 ⚠️ 警戒觀察</text>
-<text x="580" y="300" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  Day 2 🚨 確認跌破出場</text>
-<text x="580" y="323" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  單日 -13% ☠️ 災難保護</text>
-<rect x="826" y="98" width="218" height="255" rx="16" fill="#111A2E" stroke="#10B981" stroke-opacity="0.55" stroke-width="1.3"/>
-<rect x="826" y="98" width="218" height="40" rx="16" fill="#10B981" fill-opacity="0.16"/>
-<text x="840" y="124" fill="#10B981" font-size="14" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">④ 18:00 雙重排程</text>
-<text x="840" y="162" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 18:00 主觸發：</text>
-<text x="840" y="185" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  三星日常行程捷徑</text>
-<text x="840" y="208" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  （透明啟動不打斷操作）</text>
-<text x="840" y="231" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 18:15 備案補跑：</text>
-<text x="840" y="254" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  精準鬧鐘 + 斷網/開機補跑</text>
-<text x="840" y="277" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 每日防重複鎖（不重跑）</text>
-<text x="840" y="300" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">• 防洗版遲滯通知（可改）：</text>
-<text x="840" y="323" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">  ≥ 85 通知 / &lt; 80 警告</text>
-<polygon points="270,218 290,226 270,234" fill="#64748B"/>
-<polygon points="540,218 560,226 540,234" fill="#64748B"/>
-<polygon points="800,218 820,226 800,234" fill="#64748B"/>
+<rect width="1080" height="270" rx="18" fill="url(#bg3)" stroke="#1E293B" stroke-width="1.5"/>
+<text x="36" y="44" fill="#F8FAFC" font-size="20" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">核心量化策略流程</text>
+<text x="36" y="66" fill="#94A3B8" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">由下而上族群共振 × 由上而下 AI 聯網查證 × 紀律移動停利</text>
+<rect x="36" y="90" width="304" height="146" rx="14" fill="#111A2E" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.3"/>
+<rect x="36" y="90" width="304" height="38" rx="14" fill="#38BDF8" fill-opacity="0.16"/>
+<text x="54" y="115" fill="#38BDF8" font-size="14.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1. 資料彙整與還原</text>
+<circle cx="58" cy="152" r="2.8" fill="#38BDF8"/>
+<text x="70" y="156" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">651 檔活躍普通股年線庫</text>
+<circle cx="58" cy="180" r="2.8" fill="#38BDF8"/>
+<text x="70" y="184" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">價量、法人、月營收與輿情</text>
+<circle cx="58" cy="208" r="2.8" fill="#38BDF8"/>
+<text x="70" y="212" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">自動還原拆股、除權息與減資</text>
+<rect x="388" y="90" width="304" height="146" rx="14" fill="#111A2E" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.3"/>
+<rect x="388" y="90" width="304" height="38" rx="14" fill="#A78BFA" fill-opacity="0.16"/>
+<text x="406" y="115" fill="#A78BFA" font-size="14.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2. 多維選股與查證</text>
+<circle cx="410" cy="152" r="2.8" fill="#A78BFA"/>
+<text x="422" y="156" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">五關 100 分檢定（含 AI 聯網）</text>
+<circle cx="410" cy="180" r="2.8" fill="#A78BFA"/>
+<text x="422" y="184" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">美股對標 × 台股族群共振</text>
+<circle cx="410" cy="208" r="2.8" fill="#A78BFA"/>
+<text x="422" y="212" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">黃金起漲區標記，過濾追高</text>
+<rect x="740" y="90" width="304" height="146" rx="14" fill="#111A2E" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.3"/>
+<rect x="740" y="90" width="304" height="38" rx="14" fill="#F59E0B" fill-opacity="0.16"/>
+<text x="758" y="115" fill="#F59E0B" font-size="14.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">3. 位階判讀與防守</text>
+<circle cx="762" cy="152" r="2.8" fill="#F59E0B"/>
+<text x="774" y="156" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">大盤 60 / 120MA 紅黃綠燈</text>
+<circle cx="762" cy="180" r="2.8" fill="#F59E0B"/>
+<text x="774" y="184" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">紅燈抗跌領頭羊備戰池</text>
+<circle cx="762" cy="208" r="2.8" fill="#F59E0B"/>
+<text x="774" y="212" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">H3 兩日確認（-13% 災難保護）</text>
+<polygon points="350,154 376,163 350,172" fill="#475569"/>
+<polygon points="702,154 728,163 702,172" fill="#475569"/>
 </svg>
