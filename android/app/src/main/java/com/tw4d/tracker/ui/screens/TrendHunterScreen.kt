@@ -60,7 +60,7 @@ fun TrendHunterScreen(
     onRefreshRadar: () -> Unit,
     onRunAiResearch: () -> Unit,
 ) {
-    var subTab by remember { mutableIntStateOf(0) } // 0=12主線, 1=甦醒雷達, 2=紅燈抗跌
+    var subTab by remember { mutableIntStateOf(0) } // 0=12大題材族群, 1=甦醒雷達, 2=紅燈抗跌
     var goldenOnly by remember { mutableStateOf(false) }
     var expandMemo by remember { mutableStateOf(false) }
 
@@ -210,7 +210,7 @@ fun TrendHunterScreen(
                         }
                     }
 
-                    // 12 主線五關檢定卡
+                    // 12 大題材族群五關檢定卡
                     items(themes.length()) { idx ->
                         val card = themes.optJSONObject(idx) ?: return@items
                         ThemeScoreCard(card = card, onOpenStock = onOpenStock)

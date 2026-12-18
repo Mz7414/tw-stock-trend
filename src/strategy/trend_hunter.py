@@ -178,7 +178,7 @@ def _eval_stock_awakening_metrics(
         if len(closes) >= 21 and closes[-21] > 0
         else None
     )
-    # 實證防追高分區：距年線 <= 25% 且近 20 日漲幅 <= 25%（12 主線 PF 最高達 5.68）
+    # 實證防追高分區：距年線 <= 25% 且近 20 日漲幅 <= 25%（12 大題材族群 PF 最高達 5.68）
     is_golden_zone = bool(
         dist_anchor_pct is not None
         and 0.0 <= dist_anchor_pct <= 25.0

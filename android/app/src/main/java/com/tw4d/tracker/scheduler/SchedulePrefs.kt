@@ -111,7 +111,7 @@ class SchedulePrefs(context: Context) {
     }
 
     /**
-     * 依目前設定的 (notifyHighScore, notifyLowScore) 評估本輪 12 主線總分，並更新追蹤名單。
+     * 依目前設定的 (notifyHighScore, notifyLowScore) 評估本輪 12 大題材族群總分，並更新追蹤名單。
      */
     fun evaluateThemeAlerts(themeCards: JSONArray?): ThemeScoreEvalResult {
         val high = notifyHighScore

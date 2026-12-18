@@ -325,7 +325,7 @@ def evaluate_position(
     trailing_ref_price = pullback_15_price
 
     if track_norm == "H":
-        # 趨勢嗅探長波段兩日確認出場（301 檔 7 年實證 PF 2.98 -> 3.67 / 12 主線 3.98 -> 4.80）：
+        # 趨勢嗅探長波段兩日確認出場（301 檔 7 年實證 PF 2.98 -> 3.67 / 12 大題材族群 3.98 -> 4.80）：
         # 連 2 日收盤確認跌破防守線才出場（防主力單日假洗盤），唯初期單日極端重挫 <= -13% 立即災難停損
         prev_close = float(closes[-2]) if len(closes) >= 2 else None
         catastrophe_h_price = round(avg_cost * 0.87, 2)
