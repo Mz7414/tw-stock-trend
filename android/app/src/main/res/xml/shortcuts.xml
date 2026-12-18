@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 供三星「模式與日常行程 → 應用程式 → 開啟應用程式或執行應用程式動作」直接選取 -->
+    <shortcut
+        android:shortcutId="run_weekly_ai"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ai_short"
+        android:shortcutLongLabel="@string/shortcut_ai_long">
+        <intent
+            android:action="com.tw4d.tracker.ACTION_RUN_AI"
+            android:targetPackage="com.tw4d.tracker"
+            android:targetClass="com.tw4d.tracker.scheduler.TriggerActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="run_lan_sync"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_lan_short"
+        android:shortcutLongLabel="@string/shortcut_lan_long">
+        <intent
+            android:action="com.tw4d.tracker.ACTION_RUN_LAN_SYNC"
+            android:targetPackage="com.tw4d.tracker"
+            android:targetClass="com.tw4d.tracker.scheduler.TriggerActivity" />
+    </shortcut>
+</shortcuts>

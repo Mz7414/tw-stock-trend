@@ -1,0 +1,10 @@
+requests>=2.31.0
+PyYAML>=6.0.1
+beautifulsoup4>=4.12.0
+pandas>=2.1.0
+urllib3>=2.0.0
+fastapi>=0.110.0
+uvicorn>=0.29.0
+# 選配：價量備援（無安裝亦不影響主程式）
+# yfinance>=0.2.40
+# 選配：使用 Gemini API 時不強制需裝 SDK，本專案直接走官方 REST API 零額外相依

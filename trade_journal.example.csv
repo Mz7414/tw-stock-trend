@@ -1,0 +1,3 @@
+trade_id,ticker,name,track,entry_date,exit_date,entry_price,exit_price,return_pct,max_favorable_pct,exit_trigger,notes
+T20261120-001,2408,南亞科,B,2026-11-05,2026-11-20,52.5,61.2,16.57,21.90,第二層_乙軌跌破10MA,記憶體題材短波段，嚴守10MA出場保留大部分利潤
+T20261203-001,3029,零壹,A,2026-10-15,2026-12-03,118.0,152.0,28.81,34.75,第三層_高檔派發紅燈(2項),大盤轉弱且投信連3日賣超，依紀律提前獲利了結

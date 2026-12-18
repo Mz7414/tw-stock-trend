@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="420" viewBox="0 0 1080 420">
+<defs>
+<linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070B14"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
+<linearGradient id="barRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F87171"/><stop offset="100%" stop-color="#DC2626"/></linearGradient>
+<linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#0284C7"/></linearGradient>
+</defs>
+<rect width="1080" height="420" rx="20" fill="url(#bg2)" stroke="#1E293B" stroke-width="1.5"/>
+<text x="36" y="46" fill="#F8FAFC" font-size="21" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2020–2026 逐年單筆平均淨報酬對照（H3 兩日確認 × 黃金起漲區）</text>
+<rect x="780" y="24" width="256" height="30" rx="15" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+<text x="908" y="44" text-anchor="middle" fill="#6EE7B7" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">👑 12 主線組：七年零虧損年</text>
+<rect x="36" y="66" width="14" height="14" rx="3" fill="url(#barBlue)"/>
+<text x="56" y="78" fill="#CBD5E1" font-size="12.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">全市場 549 檔 H3 黃金區（918 筆）</text>
+<rect x="295" y="66" width="14" height="14" rx="3" fill="url(#barRed)"/>
+<text x="315" y="78" fill="#FDE68A" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">👑 12 主線 H3 黃金區（219 筆）</text>
+<text x="550" y="78" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">* 2026 進場統計至 2026-10-30（平倉結算至 2026-12-16）｜台股紅漲綠跌</text>
+<line x1="80" y1="350.0" x2="1030" y2="350.0" stroke="#1E293B" stroke-width="1" stroke-dasharray="5,5"/>
+<text x="70" y="354.0" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">-10%</text>
+<line x1="80" y1="318.6" x2="1030" y2="318.6" stroke="#475569" stroke-width="1.5" />
+<text x="70" y="322.6" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+0%</text>
+<line x1="80" y1="271.5" x2="1030" y2="271.5" stroke="#1E293B" stroke-width="1" stroke-dasharray="5,5"/>
+<text x="70" y="275.5" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+15%</text>
+<line x1="80" y1="224.4" x2="1030" y2="224.4" stroke="#1E293B" stroke-width="1" stroke-dasharray="5,5"/>
+<text x="70" y="228.4" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+30%</text>
+<line x1="80" y1="177.2" x2="1030" y2="177.2" stroke="#1E293B" stroke-width="1" stroke-dasharray="5,5"/>
+<text x="70" y="181.2" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+45%</text>
+<line x1="80" y1="130.1" x2="1030" y2="130.1" stroke="#1E293B" stroke-width="1" stroke-dasharray="5,5"/>
+<text x="70" y="134.1" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+60%</text>
+<rect x="105.9" y="255.8" width="38" height="62.8" rx="5" fill="url(#barBlue)"/>
+<text x="124.9" y="249.8" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+20.0%</text>
+<rect x="151.9" y="279.9" width="38" height="38.7" rx="5" fill="url(#barRed)"/>
+<text x="170.9" y="273.9" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+12.3%</text>
+<text x="147.9" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2020</text>
+<rect x="241.6" y="318.6" width="38" height="9.6" rx="5" fill="#10B981"/>
+<text x="260.6" y="342.2" text-anchor="middle" fill="#34D399" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">-3.1%</text>
+<rect x="287.6" y="299.8" width="38" height="18.8" rx="5" fill="url(#barRed)"/>
+<text x="306.6" y="293.8" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+6.0%</text>
+<text x="283.6" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2021</text>
+<rect x="377.3" y="198.9" width="38" height="119.6" rx="5" fill="url(#barBlue)"/>
+<text x="396.3" y="192.9" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+38.1%</text>
+<rect x="423.3" y="134.7" width="38" height="183.9" rx="5" fill="url(#barRed)"/>
+<text x="442.3" y="128.7" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+58.6%</text>
+<text x="419.3" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2022</text>
+<rect x="513.0" y="261.3" width="38" height="57.3" rx="5" fill="url(#barBlue)"/>
+<text x="532.0" y="255.3" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+18.2%</text>
+<rect x="559.0" y="220.6" width="38" height="98.0" rx="5" fill="url(#barRed)"/>
+<text x="578.0" y="214.6" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+31.2%</text>
+<text x="555.0" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2023</text>
+<rect x="648.7" y="316.3" width="38" height="2.3" rx="5" fill="url(#barBlue)"/>
+<text x="667.7" y="310.3" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+0.7%</text>
+<rect x="694.7" y="297.7" width="38" height="20.9" rx="5" fill="url(#barRed)"/>
+<text x="713.7" y="291.7" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+6.7%</text>
+<text x="690.7" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2024</text>
+<rect x="784.4" y="174.6" width="38" height="144.0" rx="5" fill="url(#barBlue)"/>
+<text x="803.4" y="168.6" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+45.8%</text>
+<rect x="830.4" y="130.9" width="38" height="187.7" rx="5" fill="url(#barRed)"/>
+<text x="849.4" y="124.9" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+59.8%</text>
+<text x="826.4" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2025</text>
+<rect x="920.1" y="294.0" width="38" height="24.6" rx="5" fill="url(#barBlue)"/>
+<text x="939.1" y="288.0" text-anchor="middle" fill="#7DD3FC" font-size="11" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+7.8%</text>
+<rect x="966.1" y="279.3" width="38" height="39.3" rx="5" fill="url(#barRed)"/>
+<text x="985.1" y="273.3" text-anchor="middle" fill="#FCA5A5" font-size="11.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+12.5%</text>
+<text x="962.1" y="378.0" text-anchor="middle" fill="#E2E8F0" font-size="13.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2026*</text>
+</svg>

@@ -1,0 +1,66 @@
+# ==================== 敏感設定與個人交易資料（嚴禁上傳） ====================
+config.yaml
+*.secret
+*.key
+*.pem
+*.p12
+*.jks
+*.keystore
+.env
+.env.*
+application_default_credentials.json
+*credentials*.json
+*service_account*.json
+
+portfolio.json
+watchlist.json
+trade_journal.csv
+*.lnk
+
+# ==================== 本地快取資料庫與產出檔 ====================
+/data/
+/logs/
+/reports/
+!/data/.gitkeep
+
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+/build/
+
+# ==================== Android / Gradle ====================
+android/.gradle/
+android/.idea/
+android/local.properties
+android/build/
+android/app/build/
+android/app/release/
+android/app/src/main/assets/default_themes.yaml
+android/captures/
+android/.cxx/
+android/.navigation/
+android/output-metadata.json
+*.apk
+*.aab
+*.ap_
+*.dex
+*.hprof
+*.iml
+
+# ==================== OS / Editor ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

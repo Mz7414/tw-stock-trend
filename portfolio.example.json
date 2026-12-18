@@ -1,0 +1,32 @@
+[
+  {
+    "ticker": "3017",
+    "name": "奇鋐",
+    "track": "A",
+    "sector": "電腦及週邊設備業",
+    "stage": 1,
+    "avg_cost": 2400.0,
+    "entry_date": "2026-12-01",
+    "breakout_low": 2310.0,
+    "highest_close_since_entry": 2535.0,
+    "disposal_level": 0,
+    "cloud_order_expiry": "2026-12-16",
+    "ex_dividend_date": "",
+    "entry_reason": "AI水冷散熱主流領頭羊，月營收年增逾38%，帶量突破整理平台"
+  },
+  {
+    "ticker": "8299",
+    "name": "群聯",
+    "track": "B",
+    "sector": "半導體業",
+    "stage": 2,
+    "avg_cost": 1450.0,
+    "entry_date": "2026-11-25",
+    "breakout_low": 1390.0,
+    "highest_close_since_entry": 1680.0,
+    "disposal_level": 0,
+    "cloud_order_expiry": "2026-12-25",
+    "ex_dividend_date": "2026-12-18",
+    "entry_reason": "記憶體族群共振，月營收年增逾300%，法人轉買突破均線糾結"
+  }
+]

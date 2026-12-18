@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- K-line bars -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M28,62h8v14h-8z" />
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M43,52h8v24h-8z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M58,40h8v36h-8z" />
+    <path
+        android:fillColor="#EF4444"
+        android:pathData="M73,28h8v48h-8z" />
+    <!-- Upward trend lightning line -->
+    <path
+        android:strokeColor="#FDE68A"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M26,56 L46,44 L61,34 L77,22" />
+    <path
+        android:fillColor="#FDE68A"
+        android:pathData="M71,21 L81,19 L79,29 Z" />
+</vector>
