@@ -1,86 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520">
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="600" viewBox="0 0 1100 600">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#070B14"/><stop offset="100%" stop-color="#0F172A"/></linearGradient>
 <linearGradient id="champ" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#EF4444"/></linearGradient>
+<linearGradient id="ours" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#D97706"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient>
 </defs>
-<rect width="1080" height="520" rx="20" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
-<text x="36" y="48" fill="#F8FAFC" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">549 檔官方還原價 × 7 年終極回測績效演進（2020–2026）</text>
-<text x="36" y="74" fill="#94A3B8" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">無未來視角（月營收次月 11 日生效）｜T+1 開盤成交｜內扣 0.78% 雙邊成本與滑價｜已套用官方拆股／除權息／減資還原</text>
-<rect x="36" y="94" width="240" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
-<text x="52" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">冠軍盈虧比 PF</text>
+<rect width="1100" height="600" rx="20" fill="url(#bg)" stroke="#1E293B" stroke-width="1.5"/>
+<text x="36" y="48" fill="#F8FAFC" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">本專案策略 vs 7 大經典量化策略（549 檔・2020–2026）</text>
+<text x="36" y="74" fill="#94A3B8" font-size="13" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">完全相同之 549 檔官方還原價台股池｜T+1 開盤成交｜同股不重複持倉｜內扣 0.78% 雙邊成本與滑價</text>
+<rect x="36" y="94" width="244" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+<text x="52" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">盈虧比 PF（vs 最強經典）</text>
 <text x="52" y="145" fill="#F87171" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">5.90</text>
-<text x="52" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">較裸雷達 +158%</text>
-<rect x="292" y="94" width="240" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
-<text x="308" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">單筆平均淨報酬</text>
-<text x="308" y="145" fill="#FBBF24" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+30.18%</text>
-<text x="308" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">均賺 +80.4% / 均賠 -11.2%</text>
-<rect x="548" y="94" width="240" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
-<text x="564" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">勝率 / 7年筆數</text>
-<text x="564" y="145" fill="#38BDF8" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">45.2% / 219</text>
-<text x="564" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">約 32 筆 / 年（不頻繁交易）</text>
-<rect x="804" y="94" width="240" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
-<text x="820" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">七年虧損年數</text>
-<text x="820" y="145" fill="#34D399" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">0 年</text>
-<text x="820" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2020–2026 每年皆正報酬</text>
-<text x="36" y="205" fill="#CBD5E1" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">策略版本（由舊到新演進）</text>
-<text x="315" y="205" fill="#38BDF8" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">盈虧比 Profit Factor（滿尺 6.0）</text>
-<text x="675" y="205" fill="#F87171" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">單筆平均淨報酬 %（滿尺 32%）</text>
-<text x="975" y="205" fill="#94A3B8" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">勝率</text>
-<text x="36" y="239" fill="#E2E8F0" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">L1 全市場裸雷達（H0 對照）</text>
-<rect x="315" y="226" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="226" width="106.9" height="18" rx="6" fill="#475569"/>
-<text x="429.9" y="239" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2.29</text>
-<rect x="675" y="226" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="226" width="55.5" height="18" rx="6" fill="#475569" opacity="0.9"/>
-<text x="738.5" y="239" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+8.08%</text>
-<text x="975" y="239" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">29.9%</text>
-<text x="36" y="279" fill="#E2E8F0" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">全市場雙層精選（舊版 H0）</text>
-<rect x="315" y="266" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="266" width="118.5" height="18" rx="6" fill="#64748B"/>
-<text x="441.5" y="279" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2.54</text>
-<rect x="675" y="266" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="266" width="75.0" height="18" rx="6" fill="#64748B" opacity="0.9"/>
-<text x="758.0" y="279" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+10.91%</text>
-<text x="975" y="279" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">35.3%</text>
-<text x="36" y="319" fill="#E2E8F0" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">全市場雙層精選（新版 H3）</text>
-<rect x="315" y="306" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="306" width="140.9" height="18" rx="6" fill="#0284C7"/>
-<text x="463.9" y="319" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">3.02</text>
-<rect x="675" y="306" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="306" width="102.7" height="18" rx="6" fill="#0284C7" opacity="0.9"/>
-<text x="785.7" y="319" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+14.94%</text>
-<text x="975" y="319" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">37.8%</text>
-<text x="36" y="359" fill="#E2E8F0" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">全市場雙層＋黃金起漲區（H3）</text>
-<rect x="315" y="346" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="346" width="174.5" height="18" rx="6" fill="#38BDF8"/>
-<text x="497.5" y="359" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">3.74</text>
-<rect x="675" y="346" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="346" width="132.7" height="18" rx="6" fill="#38BDF8" opacity="0.9"/>
-<text x="815.7" y="359" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+19.30%</text>
-<text x="975" y="359" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">38.1%</text>
-<text x="36" y="399" fill="#E2E8F0" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">12 主線雙層精選（舊版 H0）</text>
-<rect x="315" y="386" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="386" width="195.5" height="18" rx="6" fill="#8B5CF6"/>
-<text x="518.5" y="399" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">4.19</text>
-<rect x="675" y="386" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="386" width="138.1" height="18" rx="6" fill="#8B5CF6" opacity="0.9"/>
-<text x="821.1" y="399" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+20.09%</text>
-<text x="975" y="399" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">41.7%</text>
-<text x="36" y="439" fill="#E2E8F0" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">12 主線雙層精選（新版 H3）</text>
-<rect x="315" y="426" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="426" width="230.1" height="18" rx="6" fill="#F59E0B"/>
-<text x="553.1" y="439" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">4.93</text>
-<rect x="675" y="426" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="426" width="177.7" height="18" rx="6" fill="#F59E0B" opacity="0.9"/>
-<text x="860.7" y="439" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+25.85%</text>
-<text x="975" y="439" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">43.9%</text>
-<rect x="24" y="456" width="1032" height="36" rx="10" fill="#1F1215" stroke="#EF4444" stroke-opacity="0.55" stroke-width="1"/>
-<text x="36" y="479" fill="#FEF08A" font-size="13" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">👑 12 主線＋黃金起漲區（H3）</text>
-<rect x="315" y="466" width="280" height="18" rx="6" fill="#0B1120"/>
-<rect x="315" y="466" width="275.3" height="18" rx="6" fill="url(#champ)"/>
-<text x="598.3" y="479" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">5.90</text>
-<rect x="675" y="466" width="220" height="18" rx="6" fill="#0B1120"/>
-<rect x="675" y="466" width="207.5" height="18" rx="6" fill="url(#champ)" opacity="0.9"/>
-<text x="890.5" y="479" fill="#FCA5A5" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+30.18%</text>
-<text x="975" y="479" fill="#34D399" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">45.2%</text>
+<text x="52" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">20/60MA 為 2.43（2.4 倍）</text>
+<rect x="296" y="94" width="244" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+<text x="312" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">單筆平均淨報酬</text>
+<text x="312" y="145" fill="#FBBF24" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+30.18%</text>
+<text x="312" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">20/60MA 為 +8.44%（3.6 倍）</text>
+<rect x="556" y="94" width="244" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+<text x="572" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">翻倍股命中率</text>
+<text x="572" y="145" fill="#38BDF8" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">8.2%</text>
+<text x="572" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">18 / 219 筆（經典最高 3.3%）</text>
+<rect x="816" y="94" width="244" height="78" rx="14" fill="#111A2E" stroke="#1E293B" stroke-width="1"/>
+<text x="832" y="118" fill="#94A3B8" font-size="11.5" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">年均交易頻率</text>
+<text x="832" y="145" fill="#34D399" font-size="22" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">32 筆/年</text>
+<text x="832" y="163" fill="#64748B" font-size="10.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">比黃金交叉減少 97% 雜訊</text>
+<text x="36" y="205" fill="#CBD5E1" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">量化策略</text>
+<text x="305" y="205" fill="#38BDF8" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">盈虧比 Profit Factor（滿尺 6.0）</text>
+<text x="655" y="205" fill="#F87171" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">單筆均報酬 %（滿尺 32%）</text>
+<text x="945" y="205" fill="#94A3B8" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">勝率</text>
+<text x="1010" y="205" fill="#94A3B8" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">年頻率</text>
+<text x="36" y="239" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">RSI 超賣反彈（RSI14<30）</text>
+<rect x="305" y="226" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="226" width="50.0" height="18" rx="6" fill="#475569"/>
+<text x="362.9" y="239" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1.11</text>
+<rect x="655" y="226" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="226" width="5.0" height="18" rx="6" fill="#475569" opacity="0.9"/>
+<text x="668.0" y="239" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+0.49%</text>
+<text x="945" y="239" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">50.2%</text>
+<text x="1010" y="239" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">904/年</text>
+<text x="36" y="279" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">MACD 黃金交叉（12,26,9）</text>
+<rect x="305" y="266" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="266" width="63.9" height="18" rx="6" fill="#475569"/>
+<text x="376.9" y="279" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1.42</text>
+<rect x="655" y="266" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="266" width="8.7" height="18" rx="6" fill="#475569" opacity="0.9"/>
+<text x="671.7" y="279" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+1.33%</text>
+<text x="945" y="279" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">34.3%</text>
+<text x="1010" y="279" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">4,941/年</text>
+<text x="36" y="319" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">布林通道突破（20MA+2σ）</text>
+<rect x="305" y="306" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="306" width="67.5" height="18" rx="6" fill="#64748B"/>
+<text x="380.5" y="319" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1.50</text>
+<rect x="655" y="306" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="306" width="12.4" height="18" rx="6" fill="#64748B" opacity="0.9"/>
+<text x="675.4" y="319" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+1.89%</text>
+<text x="945" y="319" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">33.6%</text>
+<text x="1010" y="319" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2,479/年</text>
+<text x="36" y="359" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">海龜突破系統（20日高/10日低）</text>
+<rect x="305" y="346" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="346" width="72.0" height="18" rx="6" fill="#64748B"/>
+<text x="385.0" y="359" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1.60</text>
+<rect x="655" y="346" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="346" width="14.9" height="18" rx="6" fill="#64748B" opacity="0.9"/>
+<text x="677.9" y="359" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+2.27%</text>
+<text x="945" y="359" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">35.8%</text>
+<text x="1010" y="359" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2,754/年</text>
+<text x="36" y="399" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">海龜長波段（55日高/20日低）</text>
+<rect x="305" y="386" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="386" width="96.3" height="18" rx="6" fill="#0369A1"/>
+<text x="409.3" y="399" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2.14</text>
+<rect x="655" y="386" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="386" width="39.6" height="18" rx="6" fill="#0369A1" opacity="0.9"/>
+<text x="702.6" y="399" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+6.03%</text>
+<text x="945" y="399" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">36.2%</text>
+<text x="1010" y="399" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1,201/年</text>
+<text x="36" y="439" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">年線動能（240MA+60日高）</text>
+<rect x="305" y="426" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="426" width="101.2" height="18" rx="6" fill="#0284C7"/>
+<text x="414.2" y="439" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2.25</text>
+<rect x="655" y="426" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="426" width="47.7" height="18" rx="6" fill="#0284C7" opacity="0.9"/>
+<text x="710.7" y="439" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+7.27%</text>
+<text x="945" y="439" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">33.4%</text>
+<text x="1010" y="439" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">937/年</text>
+<text x="36" y="479" fill="#CBD5E1" font-size="13" font-weight="500" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">均線黃金交叉（20MA/60MA）</text>
+<rect x="305" y="466" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="466" width="109.4" height="18" rx="6" fill="#38BDF8"/>
+<text x="422.4" y="479" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">2.43</text>
+<rect x="655" y="466" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="466" width="55.4" height="18" rx="6" fill="#38BDF8" opacity="0.9"/>
+<text x="718.4" y="479" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+8.44%</text>
+<text x="945" y="479" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">35.9%</text>
+<text x="1010" y="479" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">1,225/年</text>
+<line x1="28" y1="494" x2="1072" y2="494" stroke="#334155" stroke-width="1" stroke-dasharray="5,5"/>
+<rect x="24" y="497" width="1052" height="36" rx="10" fill="#1A160B" stroke="#F59E0B" stroke-opacity="0.4" stroke-width="1"/>
+<text x="36" y="519" fill="#FDE68A" font-size="13" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">本專案：全市場 H3 黃金區</text>
+<rect x="305" y="506" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="506" width="168.3" height="18" rx="6" fill="url(#ours)"/>
+<text x="481.3" y="519" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">3.74</text>
+<rect x="655" y="506" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="506" width="126.7" height="18" rx="6" fill="url(#ours)" opacity="0.9"/>
+<text x="789.7" y="519" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+19.30%</text>
+<text x="945" y="519" fill="#CBD5E1" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">38.1%</text>
+<text x="1010" y="519" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">134/年</text>
+<rect x="24" y="537" width="1052" height="36" rx="10" fill="#1F1215" stroke="#EF4444" stroke-opacity="0.6" stroke-width="1"/>
+<text x="36" y="559" fill="#FEF08A" font-size="13" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">👑 本專案：12 主線 H3 黃金區</text>
+<rect x="305" y="546" width="270" height="18" rx="6" fill="#0B1120"/>
+<rect x="305" y="546" width="265.5" height="18" rx="6" fill="url(#champ)"/>
+<text x="578.5" y="559" fill="#F8FAFC" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">5.90</text>
+<rect x="655" y="546" width="210" height="18" rx="6" fill="#0B1120"/>
+<rect x="655" y="546" width="198.1" height="18" rx="6" fill="url(#champ)" opacity="0.9"/>
+<text x="861.1" y="559" fill="#FCA5A5" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+30.18%</text>
+<text x="945" y="559" fill="#34D399" font-size="12" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">45.2%</text>
+<text x="1010" y="559" fill="#94A3B8" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">32/年</text>
 </svg>
