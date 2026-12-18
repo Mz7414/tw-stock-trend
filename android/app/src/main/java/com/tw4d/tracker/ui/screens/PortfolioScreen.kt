@@ -60,7 +60,7 @@ fun PortfolioScreen(
     onDeleteHolding: (String) -> Unit,
     onToggleWatchlist: (String, String, Double) -> Unit,
 ) {
-    var subTab by remember { mutableIntStateOf(0) } // 0=持股H3, 1=自選, 2=歷史交易
+    var subTab by remember { mutableIntStateOf(0) } // 0=持股監控, 1=自選, 2=歷史交易
     var showAddDialog by remember { mutableStateOf(false) }
     var closingTarget by remember { mutableStateOf<JSONObject?>(null) }
 
@@ -334,12 +334,12 @@ private fun AddHoldingDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = TwColors.CardElevated,
-        title = { Text("新增持股（啟用 H3 監控）", color = TwColors.TextPrimary, fontWeight = FontWeight.Bold) },
+        title = { Text("新增持股（啟用防守監控）", color = TwColors.TextPrimary, fontWeight = FontWeight.Bold) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(value = ticker, onValueChange = { ticker = it }, label = { Text("股票代號（例：3029）") }, singleLine = true)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("H" to "H 趨勢獵人（H3 兩日確認）").forEach { (code, lbl) ->
+                    listOf("H" to "H 趨勢獵人（兩日確認出場）").forEach { (code, lbl) ->
                         Box(
                             modifier = Modifier
                                 .weight(1f)
@@ -393,7 +393,7 @@ private fun CloseHoldingDialog(
     onConfirm: (Double, String, String) -> Unit,
 ) {
     var exitPrice by remember { mutableStateOf(pos.optDouble("current_price", 0.0).takeIf { it > 0 }?.toString() ?: "") }
-    var trigger by remember { mutableStateOf("H3 兩日確認出場") }
+    var trigger by remember { mutableStateOf("兩日確認出場") }
     var notes by remember { mutableStateOf("") }
 
     AlertDialog(

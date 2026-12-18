@@ -197,7 +197,7 @@ fun DashboardScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text("持股 H3 防守總覽", fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = TwColors.TextPrimary)
+                        Text("持股防守總覽", fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = TwColors.TextPrimary)
                         val total = portSum?.optInt("total_positions", 0) ?: 0
                         val alerts = portSum?.optInt("alert_count", 0) ?: 0
                         Text(

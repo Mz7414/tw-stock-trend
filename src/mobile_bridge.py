@@ -3,7 +3,7 @@
 職責：
 1. 設定 TW4D_HOME 指向 Android App 私有儲存空間，並以記憶體環境變數注入 Keystore 加密還原的
    FinMind Token 與 Gemini ADC 憑證（不在手機外部儲存寫入明文機密）。
-2. 將既有 src/ 策略、官方還原引擎、趨勢獵人、持股 H3 監控、個股 K 線×營收體檢與回測包裝為
+2. 將既有 src/ 策略、官方還原引擎、趨勢獵人、持股防守監控、個股 K 線×營收體檢包裝為
    穩定的 JSON 介面，保證絕不讓 Python 例外直接導致 JVM 閃退。
 3. 嚴格遵守純分析邊界：無下單 API、無資金部位計算、缺漏標註 N/A（待人工確認）。
 """
@@ -492,7 +492,7 @@ def run_standalone_daily_sync(
 
 
 def get_portfolio() -> str:
-    """回傳現有持股 H3 監控明細、歷史平倉交易與自選追蹤清單。"""
+    """回傳現有持股防守監控明細、歷史平倉交易與自選追蹤清單。"""
     try:
         cfg, db, pm, _ = _open_ctx()
         try:

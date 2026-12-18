@@ -411,7 +411,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                 .toString()
             val res = bridge.addOrUpdateHolding(payload)
             if (res.optBoolean("ok")) {
-                showBanner("已儲存持股：$ticker（H3 防守監控已啟用）")
+                showBanner("已儲存持股：$ticker（出場防守監控已啟用）")
                 loadPortfolio()
                 loadDashboard()
             } else {

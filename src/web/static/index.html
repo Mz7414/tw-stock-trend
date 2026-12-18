@@ -144,7 +144,7 @@
         <div class="glass-panel checkup-bar">
           <div class="checkup-bar-left">
             <span class="badge cyan">🔍 單股即時體檢</span>
-            <span class="muted">輸入任意台股代號（含報告外個股），秒看 K 線、黃金起漲區與 H3 防守明細、新聞與一鍵加持股／自選</span>
+            <span class="muted">輸入任意台股代號（含報告外個股），秒看 K 線、黃金起漲區與出場防守明細、新聞與一鍵加持股／自選</span>
           </div>
           <div class="checkup-bar-right">
             <input id="quickCheckupInput" class="text-input mono" style="width:170px;" type="text" placeholder="輸入代號（如 2382）" />
@@ -575,7 +575,7 @@
           <div class="card-head">
             <div>
               <h2>📖 趨勢股獵人策略說明</h2>
-              <p class="muted">由下而上族群共振 × 由上而下 AI 聯網查證 × H3 兩日確認移動停利</p>
+              <p class="muted">由下而上族群共振 × 由上而下 AI 聯網查證 × 兩日確認移動停利</p>
             </div>
             <button class="uiverse-btn-mini" onclick="switchTab('hunter')">前往趨勢獵人 →</button>
           </div>
@@ -583,7 +583,7 @@
             <div><h3>1. 五關真偽檢定（滿分 100 分）</h3><p class="muted">驅動源頭格局（25 分，Gemini 4 ＋ Google Search 聯網查證）＋ 美股領先對標（20 分）＋ 台股族群共振（20 分）＋ 營收二階導數（15 分）＋ 籌碼與 PTT／新聞生命週期溫度（20 分）。</p></div>
             <div><h3>2. 雙層甦醒雷達與黃金起漲區</h3><p class="muted">自動分級為黃金共振／拐點早鳥；當股價距年線（240MA）≤ 25% 且近 20 日漲幅 ≤ 25% 時標記為「黃金起漲區」，過濾末升段追高風險。</p></div>
             <div><h3>3. 紅燈抗跌領頭羊備戰池</h3><p class="muted">大盤跌破 60MA（黃燈）或 120MA（紅燈）時，篩選站穩年線與季線、RS60 ≥ +15%、20 日均額 ≥ 1 億、近 20 日法人淨買超且距年線 0–35% 的強勢股（剔除防禦產業），作為轉綠後的優先狙擊清單。</p></div>
-            <div><h3>4. H3 兩日確認防洗盤出場</h3><p class="muted">第 1 日跌破防守線標記「警戒」，連續 2 個交易日收盤確認跌破才出場；若單日重挫 -13% 則立即發出災難保護警示。</p></div>
+            <div><h3>4. 兩日確認防洗盤出場</h3><p class="muted">第 1 日跌破防守線標記「警戒」，連續 2 個交易日收盤確認跌破才出場；若單日重挫 -13% 則立即發出災難保護警示。</p></div>
           </div>
         </div>
       </section>
@@ -948,7 +948,7 @@
       </div>
 
       <div class="segmented-control" id="sqmSubTabs" style="margin:12px 0 10px;">
-        <button class="seg-btn active" data-sub="overview">📋 趨勢體檢與 H3 防呆價位</button>
+        <button class="seg-btn active" data-sub="overview">📋 趨勢體檢與出場防守價位</button>
         <button class="seg-btn" data-sub="priceRev">📊 股價與營收圖</button>
         <button class="seg-btn" data-sub="chips">💰 月營收、法人與集保明細</button>
         <button class="seg-btn" data-sub="news">📰 新聞、PTT 與 MOPS 重訊</button>
@@ -1045,7 +1045,7 @@
           <label class="field">
             <span>軌道</span>
             <select id="pmTrack" class="text-input">
-              <option value="H">H（趨勢獵人・H3 兩日確認防洗盤）</option>
+              <option value="H">H（趨勢獵人・兩日確認防洗盤）</option>
             </select>
           </label>
           <label class="field">
@@ -1121,8 +1121,8 @@
         <label class="field">
           <span>出場觸發層級與規則</span>
           <select id="cmTrigger" class="text-input">
-            <option value="趨勢獵人_H3連2日跌破防守線">H3 出場：連 2 日收盤確認跌破防守線</option>
-            <option value="趨勢獵人_單日重挫13%強制停損">H3 保命：單日重挫達 -13% 強制出場</option>
+            <option value="趨勢獵人_連2日跌破防守線">兩日確認：連 2 日收盤確認跌破防守線</option>
+            <option value="趨勢獵人_單日重挫13%強制停損">災難保護：單日重挫達 -13% 強制出場</option>
             <option value="趨勢獵人_破週線20MA或邏輯反轉">趨勢獵人：跌破週線 20MA／報價美股邏輯反轉</option>
             <option value="第三層_高檔派發紅燈">第三層：高檔派發五大紅燈</option>
             <option value="人工判斷出場">人工判斷出場</option>

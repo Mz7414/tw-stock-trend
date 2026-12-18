@@ -308,7 +308,7 @@ fun StockDetailOverlay(
                                         Text(formatPrice(if (guard.isNull("stop_10pct")) null else guard.optDouble("stop_10pct")), color = TwColors.TwGreenBright, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                     }
                                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                                        Text("H3 單日災難線 (-13%)", color = TwColors.TextSecondary, fontSize = 12.5.sp)
+                                        Text("單日災難保護線 (-13%)", color = TwColors.TextSecondary, fontSize = 12.5.sp)
                                         Text(formatPrice(if (guard.isNull("catastrophe_13pct")) null else guard.optDouble("catastrophe_13pct")), color = TwColors.TwRedBright, fontWeight = FontWeight.Bold, fontSize = 13.sp)
                                     }
                                 }

@@ -34,7 +34,7 @@ import org.json.JSONArray
  * 統一任務調度器（每日只跑 1 支：一條龍 AI 聯網深度查證，含全市場最新資料更新＋AI 查證）：
  * - 每日防重複鎖（今天已成功完成就直接略過）＋ 執行中互斥鎖
  * - 主線總分遲滯通知：新突破 >= highScore（預設 85）發突破通知；跌破 < lowScore（預設 80）發警告通知；其餘靜音不打擾
- * - 同步檢查持股 H3 防守預警（高優先級震動通知）
+ * - 同步檢查持股出場防守預警（高優先級震動通知）
  */
 object SyncOrchestrator {
     const val EXTRA_KIND = "task_kind"
@@ -239,7 +239,7 @@ object SyncOrchestrator {
         if (urgent.isNotEmpty()) {
             NotificationHelper.notifyH3Alert(
                 context,
-                "🚨 持股 H3 防守預警（${urgent.size} 檔）",
+                "🚨 持股防守預警（${urgent.size} 檔）",
                 urgent.joinToString("\n"),
                 notifId = NotificationHelper.ID_H3_ALERT,
                 openTab = 2

@@ -325,14 +325,14 @@ def evaluate_position(
     trailing_ref_price = pullback_15_price
 
     if track_norm == "H":
-        # 趨勢獵人長波段 H3 黃金版（301 檔 7 年實證 PF 2.98 -> 3.67 / 12 主線 3.98 -> 4.80）：
+        # 趨勢獵人長波段兩日確認出場（301 檔 7 年實證 PF 2.98 -> 3.67 / 12 主線 3.98 -> 4.80）：
         # 連 2 日收盤確認跌破防守線才出場（防主力單日假洗盤），唯初期單日極端重挫 <= -13% 立即災難停損
         prev_close = float(closes[-2]) if len(closes) >= 2 else None
         catastrophe_h_price = round(avg_cost * 0.87, 2)
         if max_fav_pct < 30.0:
             anchor_stop = round(ma240, 2) if (ma240 is not None and ma240 < avg_cost * 1.02) else None
             ratchet_stop_price = max(cost_stop, anchor_stop) if anchor_stop else cost_stop
-            ratchet_rule_label = "趨勢獵人 H3 初期（連 2 日收破年線／-10% 出場｜單日 -13% 災難直出）"
+            ratchet_rule_label = "趨勢獵人初期（連 2 日收破年線／-10% 出場｜單日 -13% 災難直出）"
             active_layer = "趨勢獵人・拐點試單期（< +30%，連 2 日收破年線／-10% 認錯｜-13% 災難直出）"
             if close <= catastrophe_h_price:
                 alerts.append(
@@ -354,7 +354,7 @@ def evaluate_position(
                 candidates_h.append(round(ma100, 2))
             ratchet_stop_price = max(candidates_h)
             trailing_ref_price = ratchet_stop_price
-            ratchet_rule_label = "H3 長波段（連 2 日收破週線 20MA／回檔 20% 出場）"
+            ratchet_rule_label = "趨勢獵人長波段（連 2 日收破週線 20MA／回檔 20% 出場）"
             active_layer = "趨勢獵人・長波段抱單期（≥+30%，連 2 日收破週線 20MA／回檔 20% 出場，無視單日洗盤）"
             if close < ratchet_stop_price:
                 prev_below = prev_close is not None and prev_close < ratchet_stop_price

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Windows 本機排程入口：定時執行趨勢獵人更新與 H3 持股監控。"""
+"""Windows 本機排程入口：定時執行趨勢獵人更新與持股防守監控。"""
 
 from __future__ import annotations
 

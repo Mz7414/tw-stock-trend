@@ -1,4 +1,4 @@
-"""趨勢股獵人專版核心測試：H3 兩日確認停損、官方還原引擎、Gemini Grounding 解析與 Web API。"""
+"""趨勢股獵人專版核心測試：兩日確認停損、官方還原引擎、Gemini Grounding 解析與 Web API。"""
 
 from __future__ import annotations
 
@@ -82,7 +82,7 @@ def test_h3_exit_and_price_adjuster() -> None:
         [{"action_date": "2025-08-25", "action_type": "split", "before_price": 546.0, "after_price": 136.5}],
     )
     assert len(applied) == 1 and adj_p[0]["close"] == 136.5 and abs(adj_p[1]["change_pct"] - 4.76) < 0.05
-    print("[PASS] H3 兩日確認停損與官方還原引擎正確")
+    print("[PASS] 兩日確認停損與官方還原引擎正確")
 
 
 def test_ai_grounding_parser() -> None:

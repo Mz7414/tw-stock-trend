@@ -43,7 +43,7 @@ object NotificationHelper {
             }
         )
         nm.createNotificationChannel(
-            NotificationChannel(CH_ALERT, "持股 H3 停損與紅燈警示", NotificationManager.IMPORTANCE_HIGH).apply {
+            NotificationChannel(CH_ALERT, "持股停損與紅燈警示", NotificationManager.IMPORTANCE_HIGH).apply {
                 description = "持股觸發第 1 日警戒、連 2 日確認跌破或 -13% 災難線時高優先級震動提醒"
                 enableVibration(true)
             }

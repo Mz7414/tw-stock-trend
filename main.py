@@ -3,7 +3,7 @@
 
 支援模式：
   - hunter  ：同步全市場最新盤後、月營收、新聞與官方分割，執行趨勢獵人五關檢定與 AI 聯網深度查證
-  - monitor ：檢核大盤燈號與現有持股 H3 兩日確認出場防守
+  - monitor ：檢核大盤燈號與現有持股兩日確認出場防守
   - sync    ：僅同步全市場價量、法人、月營收與輿情至本地 SQLite 快取
   - log     ：查看現有持股或快速新增／平倉紀錄
 """
@@ -67,7 +67,7 @@ def main() -> int:
             regime = evaluate_market_regime(db, cfg)
             mon = monitor_portfolio(db, cfg, pm, regime, update_highest=True)
             out_p = write_monitor_report(regime, mon, reports_dir=reports_dir)
-            print(f"✅ 持股 H3 監控完成（大盤：{regime.light_label}｜持股 {len(mon)} 檔）→ {out_p}")
+            print(f"✅ 持股防守監控完成（大盤：{regime.light_label}｜持股 {len(mon)} 檔）→ {out_p}")
             return 0
 
         if args.mode == "hunter":
