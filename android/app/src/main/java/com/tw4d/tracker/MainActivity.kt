@@ -156,7 +156,7 @@ private fun TW4DRootApp(
 
     val navTabs = listOf(
         NavTabItem("戰情", Icons.Rounded.Dashboard),
-        NavTabItem("獵人", Icons.Rounded.Radar),
+        NavTabItem("嗅探", Icons.Rounded.Radar),
         NavTabItem("持股", Icons.Rounded.Workspaces),
         NavTabItem("同步", Icons.Rounded.Settings),
     )
@@ -189,13 +189,13 @@ private fun TW4DRootApp(
             ) {
                 Column {
                     Text(
-                        text = "台股趨勢獵人",
+                        text = "台股趨勢嗅探",
                         color = TwColors.TextPrimary,
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 19.sp
                     )
                     Text(
-                        text = "趨勢股獵人｜${state.latestPriceDate}",
+                        text = "趨勢嗅探｜${state.latestPriceDate}",
                         color = TwColors.TextMuted,
                         fontSize = 11.sp
                     )

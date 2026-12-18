@@ -286,7 +286,7 @@ def evaluate_position(
     else:
         stage_signal = "🔒 Stage 2 已確認加碼部位"
 
-    # ==================== 3. 第一層＆第二層出場價位計算（支援 A甲軌寬鬆 / H趨勢獵人 / TOP5月換股 / B乙軌） ====================
+    # ==================== 3. 第一層＆第二層出場價位計算（支援 A甲軌寬鬆 / H趨勢嗅探 / TOP5月換股 / B乙軌） ====================
     track_norm = str(track or "A").strip().upper()
     hard_stop_pct = float(
         st_cfg.get("track_b_hard_stop_pct", -6.0)
@@ -325,28 +325,28 @@ def evaluate_position(
     trailing_ref_price = pullback_15_price
 
     if track_norm == "H":
-        # 趨勢獵人長波段兩日確認出場（301 檔 7 年實證 PF 2.98 -> 3.67 / 12 主線 3.98 -> 4.80）：
+        # 趨勢嗅探長波段兩日確認出場（301 檔 7 年實證 PF 2.98 -> 3.67 / 12 主線 3.98 -> 4.80）：
         # 連 2 日收盤確認跌破防守線才出場（防主力單日假洗盤），唯初期單日極端重挫 <= -13% 立即災難停損
         prev_close = float(closes[-2]) if len(closes) >= 2 else None
         catastrophe_h_price = round(avg_cost * 0.87, 2)
         if max_fav_pct < 30.0:
             anchor_stop = round(ma240, 2) if (ma240 is not None and ma240 < avg_cost * 1.02) else None
             ratchet_stop_price = max(cost_stop, anchor_stop) if anchor_stop else cost_stop
-            ratchet_rule_label = "趨勢獵人初期（連 2 日收破年線／-10% 出場｜單日 -13% 災難直出）"
-            active_layer = "趨勢獵人・拐點試單期（< +30%，連 2 日收破年線／-10% 認錯｜-13% 災難直出）"
+            ratchet_rule_label = "趨勢嗅探初期（連 2 日收破年線／-10% 出場｜單日 -13% 災難直出）"
+            active_layer = "趨勢嗅探・拐點試單期（< +30%，連 2 日收破年線／-10% 認錯｜-13% 災難直出）"
             if close <= catastrophe_h_price:
                 alerts.append(
-                    f"🚨 趨勢獵人觸及 -13% 單日災難保護底線！收盤 {close:.2f} <= {catastrophe_h_price:.2f}（建議立即認錯出場）"
+                    f"🚨 趨勢嗅探觸及 -13% 單日災難保護底線！收盤 {close:.2f} <= {catastrophe_h_price:.2f}（建議立即認錯出場）"
                 )
             elif close <= ratchet_stop_price:
                 prev_below = prev_close is not None and prev_close <= ratchet_stop_price
                 if prev_below:
                     alerts.append(
-                        f"🚨 趨勢獵人連 2 日收盤確認跌破認錯底線！連兩日收 {prev_close:.2f} / {close:.2f} <= {ratchet_stop_price:.2f}（建議依紀律出場）"
+                        f"🚨 趨勢嗅探連 2 日收盤確認跌破認錯底線！連兩日收 {prev_close:.2f} / {close:.2f} <= {ratchet_stop_price:.2f}（建議依紀律出場）"
                     )
                 else:
                     alerts.append(
-                        f"⚠️ 趨勢獵人跌破認錯底線第 1 日警戒（收 {close:.2f} <= {ratchet_stop_price:.2f}｜防單日洗盤，明日收盤仍站不回即確認出場）"
+                        f"⚠️ 趨勢嗅探跌破認錯底線第 1 日警戒（收 {close:.2f} <= {ratchet_stop_price:.2f}｜防單日洗盤，明日收盤仍站不回即確認出場）"
                     )
         else:
             candidates_h = [breakeven_price, pullback_20_price]
@@ -354,17 +354,17 @@ def evaluate_position(
                 candidates_h.append(round(ma100, 2))
             ratchet_stop_price = max(candidates_h)
             trailing_ref_price = ratchet_stop_price
-            ratchet_rule_label = "趨勢獵人長波段（連 2 日收破週線 20MA／回檔 20% 出場）"
-            active_layer = "趨勢獵人・長波段抱單期（≥+30%，連 2 日收破週線 20MA／回檔 20% 出場，無視單日洗盤）"
+            ratchet_rule_label = "趨勢嗅探長波段（連 2 日收破週線 20MA／回檔 20% 出場）"
+            active_layer = "趨勢嗅探・長波段抱單期（≥+30%，連 2 日收破週線 20MA／回檔 20% 出場，無視單日洗盤）"
             if close < ratchet_stop_price:
                 prev_below = prev_close is not None and prev_close < ratchet_stop_price
                 if prev_below:
                     alerts.append(
-                        f"🚨 趨勢獵人連 2 日收盤確認跌破長波段防守線 {ratchet_stop_price:.2f}（收 {prev_close:.2f} / {close:.2f}），建議依紀律出場"
+                        f"🚨 趨勢嗅探連 2 日收盤確認跌破長波段防守線 {ratchet_stop_price:.2f}（收 {prev_close:.2f} / {close:.2f}），建議依紀律出場"
                     )
                 else:
                     alerts.append(
-                        f"⚠️ 趨勢獵人跌破長波段防守線第 1 日警戒（收 {close:.2f} < {ratchet_stop_price:.2f}｜若明日收盤站不回即確認停利出場）"
+                        f"⚠️ 趨勢嗅探跌破長波段防守線第 1 日警戒（收 {close:.2f} < {ratchet_stop_price:.2f}｜若明日收盤站不回即確認停利出場）"
                     )
     elif track_norm == "TOP5":
         # Top 5 月換股黃金版：月中不設緊停損洗出，以每月 11 日進 5 出 8 與大盤 60MA 為主

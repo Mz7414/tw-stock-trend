@@ -179,7 +179,7 @@ fun StockDetailOverlay(
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 36.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // 1. 價位與黃金起漲區標頭
+                    // 1. 價位與趨勢嗅探標頭
                     item {
                         val close = if (checkup.isNull("latest_close")) null else checkup.optDouble("latest_close")
                         val chg = if (checkup.isNull("latest_change_pct")) null else checkup.optDouble("latest_change_pct")

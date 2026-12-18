@@ -46,7 +46,7 @@ from src.web.task_runner import TaskRunner
 STATIC_DIR = Path(__file__).resolve().parent / "static"
 CONFIG_PATH = "config.yaml"
 
-app = FastAPI(title="TW Trend Hunter API", version="2.0.0")
+app = FastAPI(title="TW Trend Sniffer API", version="2.0.0")
 app.include_router(mobile_sync_router)
 task_runner = TaskRunner(config_path=CONFIG_PATH)
 fed_client = FedRateClient()
@@ -549,7 +549,7 @@ def api_stock_checkup(
             for t in rt["all_tickers"]:
                 res_map.setdefault(t, []).append(rt["theme_name"])
 
-        # 趨勢獵人位階與均線快速判定（純趨勢獵人專版）
+        # 趨勢嗅探位階與均線快速判定（純趨勢嗅探專版）
         ev: Dict[str, Any] = {}
 
         # 組合逐項白話四維體檢表
@@ -658,9 +658,9 @@ def api_stock_checkup(
         if len(valid) < 60:
             verdict = "⏳ 本地歷史日 K 不足（請點「補抓完整歷史」進行完整體檢）"
         elif is_golden_zone and ma60_v and latest_close and latest_close >= ma60_v:
-            verdict = "🎯 趨勢獵人：站穩均線且位於黃金起漲區"
+            verdict = "🎯 符合趨勢嗅探：站穩均線且未追高"
         elif dist_anchor is not None and dist_anchor > 25.0:
-            verdict = "⚠️ 趨勢獵人：多頭趨勢中，但距年線乖離偏大（慎防追高）"
+            verdict = "⚠️ 趨勢嗅探：多頭趨勢中，但距年線乖離偏大（慎防追高）"
         else:
             verdict = "📋 尚未站穩長期趨勢起漲位階（請參閱下方逐項明細）"
 
@@ -710,7 +710,7 @@ def api_stock_checkup(
                     "alerts": hit.get("alerts") or [],
                 }
 
-        # 趨勢獵人與進階價量指標（RS60、5日/60日量比、距年線、題材歸屬）
+        # 趨勢嗅探與進階價量指標（RS60、5日/60日量比、距年線、題材歸屬）
         taiex_rows_60 = db.get_market_index("TAIEX", limit=70, ascending=True)
         taiex_cl = [float(r["close"]) for r in taiex_rows_60 if r.get("close") is not None and float(r["close"]) > 0]
         taiex_ret60 = ((taiex_cl[-1] / taiex_cl[-61] - 1.0) * 100.0) if len(taiex_cl) >= 61 else 0.0
@@ -895,11 +895,11 @@ def api_watchlist_remove(ticker: str):
         db.close()
 
 
-# ==================== 3. 超級趨勢股獵人（Mega-Trend Hunter） ====================
+# ==================== 3. 趨勢嗅探（TW Trend Sniffer） ====================
 
 @app.get("/api/hunter")
 def api_hunter(force_us: bool = Query(False)):
-    """取得超級趨勢股獵人最新檢定結果：美股領先對標池 ＋ 冷門甦醒雷達 ＋ PTT 溫度計 ＋ 五關檢定卡。"""
+    """取得趨勢嗅探最新檢定結果：美股領先對標池 ＋ 冷門甦醒雷達 ＋ PTT 溫度計 ＋ 五關檢定卡。"""
     cfg, db, _, themes = _open_context()
     try:
         saved = load_hunter_snapshot()
@@ -938,7 +938,7 @@ def api_hunter_ai_research(req: HunterAIReq):
         snap["journal"] = load_theme_journal(limit=12)
         return snap
     except Exception as exc:
-        raise HTTPException(status_code=500, detail=f"趨勢獵人 AI 聯網查證失敗：{exc}")
+        raise HTTPException(status_code=500, detail=f"趨勢嗅探 AI 聯網查證失敗：{exc}")
     finally:
         db.close()
 

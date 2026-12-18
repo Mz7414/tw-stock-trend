@@ -1,4 +1,4 @@
-"""趨勢股獵人專版核心測試：兩日確認停損、官方還原引擎、Gemini Grounding 解析與 Web API。"""
+"""趨勢嗅探專版核心測試：兩日確認停損、官方還原引擎、Gemini Grounding 解析與 Web API。"""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def test_h3_exit_and_price_adjuster() -> None:
         {"ticker": "3450", "name": "聯鈞", "track": "H", "avg_cost": 100.0, "entry_date": "2025-04-01", "highest_close_since_entry": 150.0},
         p_h, [], [], [], None, None, green, cfg,
     )
-    assert "趨勢獵人" in r_h["active_layer"]
+    assert "趨勢嗅探" in r_h["active_layer"]
     assert r_h["exit_levels"]["ratchet_stop_price"] == 120.0
 
     # Day 1 僅警戒
@@ -127,11 +127,11 @@ def test_web_trend_hunter_endpoints() -> None:
     r_d = client.get("/api/dashboard")
     assert r_d.status_code == 200, r_d.text
     assert "market_regime" in r_d.json()
-    print(f"[PASS] 純趨勢獵人 Web API 全過（主線 {len(dh['theme_cards'])} 個 / 甦醒 {dh['awakening_total']} 檔）")
+    print(f"[PASS] 純趨勢嗅探 Web API 全過（主線 {len(dh['theme_cards'])} 個 / 甦醒 {dh['awakening_total']} 檔）")
 
 
 if __name__ == "__main__":
     test_h3_exit_and_price_adjuster()
     test_ai_grounding_parser()
     test_web_trend_hunter_endpoints()
-    print("\n=== ALL TREND HUNTER TESTS PASSED ===")
+    print("\n=== ALL TREND SNIFFER TESTS PASSED ===")

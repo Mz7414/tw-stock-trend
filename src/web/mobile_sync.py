@@ -243,7 +243,7 @@ def sync_state(
     request: Request,
     x_sync_pin: Optional[str] = Header(default=None, alias="X-Sync-Pin"),
 ):
-    """雙向合併持股、自選與交易紀錄，並回傳最新趨勢獵人快照（含 AI 備忘錄）與選配憑證。"""
+    """雙向合併持股、自選與交易紀錄，並回傳最新趨勢嗅探快照（含 AI 備忘錄）與選配憑證。"""
     _verify_lan_and_pin(request, x_sync_pin)
     cfg = load_config(CONFIG_PATH)
     files = cfg.get("files") or {}

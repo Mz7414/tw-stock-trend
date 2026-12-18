@@ -22,7 +22,7 @@
 <circle cx="410" cy="180" r="2.8" fill="#A78BFA"/>
 <text x="422" y="184" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">美股對標 × 台股族群共振</text>
 <circle cx="410" cy="208" r="2.8" fill="#A78BFA"/>
-<text x="422" y="212" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">黃金起漲區標記，過濾追高</text>
+<text x="422" y="212" fill="#E2E8F0" font-size="13.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">趨勢嗅探標記，過濾追高</text>
 <rect x="740" y="90" width="304" height="146" rx="14" fill="#111A2E" stroke="#F59E0B" stroke-opacity="0.55" stroke-width="1.3"/>
 <rect x="740" y="90" width="304" height="38" rx="14" fill="#F59E0B" fill-opacity="0.16"/>
 <text x="758" y="115" fill="#F59E0B" font-size="14.5" font-weight="800" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">3. 位階判讀與防守</text>

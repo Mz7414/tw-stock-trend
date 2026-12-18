@@ -3,7 +3,7 @@
 職責：
 1. 設定 TW4D_HOME 指向 Android App 私有儲存空間，並以記憶體環境變數注入 Keystore 加密還原的
    FinMind Token 與 Gemini ADC 憑證（不在手機外部儲存寫入明文機密）。
-2. 將既有 src/ 策略、官方還原引擎、趨勢獵人、持股防守監控、個股 K 線×營收體檢包裝為
+2. 將既有 src/ 策略、官方還原引擎、趨勢嗅探、持股防守監控、個股 K 線×營收體檢包裝為
    穩定的 JSON 介面，保證絕不讓 Python 例外直接導致 JVM 閃退。
 3. 嚴格遵守純分析邊界：無下單 API、無資金部位計算、缺漏標註 N/A（待人工確認）。
 """
@@ -348,7 +348,7 @@ def get_dashboard() -> str:
 
 
 def get_trend_hunter() -> str:
-    """讀取本地最新趨勢獵人快照（若尚未產出且資料庫有股價則即時組裝）。"""
+    """讀取本地最新趨勢嗅探快照（若尚未產出且資料庫有股價則即時組裝）。"""
     try:
         saved = load_hunter_snapshot()
         if saved and saved.get("theme_cards"):
@@ -361,7 +361,7 @@ def get_trend_hunter() -> str:
         finally:
             db.close()
     except Exception as exc:
-        return _err("載入趨勢獵人失敗", exc)
+        return _err("載入趨勢嗅探失敗", exc)
 
 
 def refresh_trend_hunter(
@@ -370,7 +370,7 @@ def refresh_trend_hunter(
     model: str = "",
     sync_market_first: bool = False,
 ) -> str:
-    """重新掃描趨勢獵人（可先手機獨立抓全市場最新盤後價與法人），並可直接在手機觸發 Gemini 4 聯網深度查證。"""
+    """重新掃描趨勢嗅探（可先手機獨立抓全市場最新盤後價與法人），並可直接在手機觸發 Gemini 4 聯網深度查證。"""
     try:
         cfg, db, _, themes = _open_ctx()
         try:
@@ -424,7 +424,7 @@ def refresh_trend_hunter(
         finally:
             db.close()
     except Exception as exc:
-        return _err("更新趨勢獵人失敗", exc)
+        return _err("更新趨勢嗅探失敗", exc)
 
 
 def run_standalone_daily_sync(
@@ -436,7 +436,7 @@ def run_standalone_daily_sync(
     1. 證交所／櫃買整批日K（1800+檔）、大盤、類股資金流、三大法人、注意處置與 MOPS 重訊
     2. 全市場最新月營收（2次免費請求）＋官方全市場分割表（1次免費請求）
     3. PTT Stock ＋ 鉅亨網 RSS 新聞 ＋ Fed 升息監控
-    4. 重算趨勢獵人（美股對標池＋12主線＋甦醒雷達＋紅燈抗跌備戰池，保留既有 AI 備忘錄）
+    4. 重算趨勢嗅探（美股對標池＋12主線＋甦醒雷達＋紅燈抗跌備戰池，保留既有 AI 備忘錄）
     """
     try:
         cfg, db, _, themes = _open_ctx()
@@ -640,7 +640,7 @@ def toggle_watchlist(ticker: str, name: str = "", price: float = 0.0) -> str:
 
 
 def get_stock_checkup(ticker: str, fetch_if_missing: bool = False) -> str:
-    """回傳單股完整原生詳情：官方還原 K 線（含均線）、24 個月股價×營收雙軸資料、四維體檢、黃金起漲區與新聞。"""
+    """回傳單股完整原生詳情：官方還原 K 線（含均線）、24 個月股價×營收雙軸資料、體檢、趨勢嗅探與新聞。"""
     try:
         cfg, db, pm, themes = _open_ctx()
         try:
@@ -810,7 +810,7 @@ def get_stock_checkup(ticker: str, fetch_if_missing: bool = False) -> str:
                     "dist_anchor_pct": dist_anchor,
                     "ret_20d_pct": ret_20d,
                     "is_golden_zone": is_golden_zone,
-                    "chase_zone_label": "🎯 黃金起漲區" if is_golden_zone else "⚠️ 乖離偏大",
+                    "chase_zone_label": "🎯 趨勢嗅探" if is_golden_zone else "⚠️ 乖離偏大",
                     "ft_20d_lots": ft_20d,
                     "margin_usage_pct": margin_usage,
                     "applied_corporate_actions": applied_ca,

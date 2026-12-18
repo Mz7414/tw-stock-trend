@@ -304,13 +304,13 @@ class TaskRunner:
                         ai_client=ai_client,
                         force_us_refresh=force_refresh,
                     )
-                    self._append_log(task_id, "[4/4] 產出《超級趨勢股獵人》Markdown 週報...")
+                    self._append_log(task_id, "[4/4] 產出《趨勢嗅探》Markdown 週報...")
                     rep_dir = resolve_path(reports_dir)
                     rep_dir.mkdir(parents=True, exist_ok=True)
                     rep_path = rep_dir / f"{datetime.date.today().isoformat()}_hunter.md"
                     ai_r = snap.get("ai_research") or {}
                     md_lines = [
-                        f"# 超級趨勢股獵人週報（{snap.get('trade_date')}）",
+                        f"# 趨勢嗅探週報（{snap.get('trade_date')}）",
                         "",
                         f"- 產出時間：`{snap.get('updated_at')}`",
                         f"- 大盤位階：`{(snap.get('market_regime') or {}).get('light_label')}`",
@@ -337,7 +337,7 @@ class TaskRunner:
                     rep_path.write_text("\n".join(md_lines) + "\n", encoding="utf-8")
                     report_file = rep_path.name
                     core_cnt = sum(1 for c in (snap.get("theme_cards") or []) if c["tier_code"] == "CORE")
-                    summary = f"趨勢獵人完成：核心主線 {core_cnt} 個｜冷門甦醒 {snap.get('awakening_total', 0)} 檔"
+                    summary = f"趨勢嗅探完成：核心主線 {core_cnt} 個｜冷門甦醒 {snap.get('awakening_total', 0)} 檔"
 
                 else:
                     raise ValueError(f"不支援的任務模式：{mode}")

@@ -278,7 +278,7 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun quickRefreshQuotes() {
         viewModelScope.launch {
-            _state.update { it.copy(busyMessage = "📱 手機獨立全市場更新中（收盤價＋法人＋月營收＋PTT／新聞＋趨勢獵人，約 15–25 秒）...") }
+            _state.update { it.copy(busyMessage = "📱 手機獨立全市場更新中（收盤價＋法人＋月營收＋PTT／新聞＋趨勢嗅探，約 15–25 秒）...") }
             val res = bridge.runStandaloneDailySync(
                 includeRevenue = true,
                 includeNews = true,
@@ -335,11 +335,11 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     refreshScheduleStatus()
                     showBanner("✅ 最新全市場＋雷達＋AI 聯網深度查證全部完成！")
                 } else {
-                    showBanner("✅ 全市場盤後、美股對標與趨勢獵人已獨立更新完成")
+                    showBanner("✅ 全市場盤後、美股對標與趨勢嗅探已獨立更新完成")
                 }
             } else {
                 _state.update { it.copy(busyMessage = null) }
-                val err = res.optString("error", "更新趨勢獵人失敗")
+                val err = res.optString("error", "更新趨勢嗅探失敗")
                 val det = res.optString("detail", "")
                 showBanner(if (det.isNotBlank()) "$err：$det" else err, isError = true)
             }

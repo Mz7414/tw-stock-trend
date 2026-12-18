@@ -239,7 +239,7 @@ fun SettingsSyncScreen(
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Text("🔄 電腦 Wi-Fi 雙向同步（選用）", color = TwColors.CyanAccent, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     Text(
-                        "平時手機已可 100% 獨立抓全市場盤後、跑趨勢獵人與呼叫 Gemini 4；僅在需要與電腦合併持股紀錄、或快速搬移 651 檔歷史備份時再使用此處同步。",
+                        "平時手機已可 100% 獨立抓全市場盤後、跑趨勢嗅探與呼叫 Gemini 4；僅在需要與電腦合併持股紀錄、或快速搬移 651 檔歷史備份時再使用此處同步。",
                         color = TwColors.TextSecondary,
                         fontSize = 12.sp,
                         lineHeight = 17.sp

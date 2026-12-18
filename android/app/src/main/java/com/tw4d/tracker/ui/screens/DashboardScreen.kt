@@ -260,7 +260,7 @@ fun DashboardScreen(
             }
         }
 
-        // 6. 趨勢獵人前 5 主線速覽
+        // 6. 趨勢嗅探前 5 主線速覽
         val topThemes = dash?.optJSONArray("top_themes")
         if (topThemes != null && topThemes.length() > 0) {
             item {
@@ -273,7 +273,7 @@ fun DashboardScreen(
                         ) {
                             Text("🔥 主線檢定排行 Top 5", fontWeight = FontWeight.Bold, fontSize = 15.5.sp, color = TwColors.TextPrimary)
                             Text(
-                                "進趨勢獵人 →",
+                                "進趨勢嗅探 →",
                                 color = TwColors.CyanAccent,
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.SemiBold,
@@ -513,7 +513,7 @@ private fun RedLeaderMiniCard(item: JSONObject, onClick: () -> Unit) {
                 Text(ticker, color = TwColors.CyanAccent, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
                 if (isGolden) {
                     Text(
-                        "🎯 黃金區",
+                        "🎯 趨勢嗅探",
                         color = TwColors.GoldBright,
                         fontSize = 10.sp,
                         fontWeight = FontWeight.Bold,

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""TW Trend Hunter（台股趨勢股獵人）CLI 入口。
+"""TW Trend Sniffer（台股趨勢嗅探）CLI 入口。
 
 支援模式：
-  - hunter  ：同步全市場最新盤後、月營收、新聞與官方分割，執行趨勢獵人五關檢定與 AI 聯網深度查證
+  - hunter  ：同步全市場最新盤後、月營收、新聞與官方分割，執行趨勢嗅探五關檢定與 AI 聯網深度查證
   - monitor ：檢核大盤燈號與現有持股兩日確認出場防守
   - sync    ：僅同步全市場價量、法人、月營收與輿情至本地 SQLite 快取
   - log     ：查看現有持股或快速新增／平倉紀錄
@@ -28,7 +28,7 @@ from src.utils.config_loader import load_config, load_themes, resolve_path, setu
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="台股趨勢股獵人（TW Trend Hunter）CLI")
+    parser = argparse.ArgumentParser(description="台股趨勢嗅探（TW Trend Sniffer）CLI")
     parser.add_argument("--mode", choices=["hunter", "monitor", "sync", "log"], default="hunter")
     parser.add_argument("--config", default="config.yaml")
     parser.add_argument("--no-sync", action="store_true", help="跳過外部 API 同步，僅使用本地快取")
@@ -88,7 +88,7 @@ def main() -> int:
                 save_hunter_snapshot(snap)
             top = (snap.get("theme_cards") or [{}])[0]
             print(
-                f"✅ 趨勢獵人完成｜最強主線：{top.get('theme_name', 'N/A')} ({top.get('total_score', 0)} 分)｜"
+                f"✅ 趨勢嗅探完成｜最強主線：{top.get('theme_name', 'N/A')} ({top.get('total_score', 0)} 分)｜"
                 f"甦醒 {len(snap.get('awakening_stocks') or [])} 檔｜"
                 f"紅燈抗跌池 {len(snap.get('red_light_leaders') or [])} 檔"
             )

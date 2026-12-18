@@ -13,7 +13,7 @@
 <rect x="190" y="68" width="14" height="14" rx="3" fill="url(#barBlue)"/>
 <text x="210" y="80" fill="#CBD5E1" font-size="12" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">均線黃金交叉 20/60MA（經典最強）</text>
 <rect x="445" y="68" width="14" height="14" rx="3" fill="url(#barRed)"/>
-<text x="465" y="80" fill="#FDE68A" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">👑 本專案 12 主線黃金起漲區（七年零虧損年）</text>
+<text x="465" y="80" fill="#FDE68A" font-size="12.5" font-weight="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">👑 本專案 12 主線趨勢嗅探（七年零虧損年）</text>
 <line x1="80" y1="328.5" x2="1050" y2="328.5" stroke="#475569" stroke-width="1.5" />
 <text x="70" y="332.5" text-anchor="end" fill="#64748B" font-size="11.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif">+0%</text>
 <line x1="80" y1="279.9" x2="1050" y2="279.9" stroke="#1E293B" stroke-width="1" stroke-dasharray="5,5"/>

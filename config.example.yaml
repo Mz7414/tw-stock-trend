@@ -1,4 +1,4 @@
-# 台股趨勢股獵人（TW Trend Hunter）設定檔範本
+# 台股趨勢嗅探（TW Trend Sniffer）設定檔範本
 # 請複製此檔為 `config.yaml` 並填入您個人的金鑰與偏好參數（`config.yaml` 已被 .gitignore 排除）
 
 api:

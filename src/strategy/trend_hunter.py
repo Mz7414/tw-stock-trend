@@ -1,4 +1,4 @@
-"""超級趨勢股獵人引擎（Mega-Trend Hunter）。
+"""趨勢嗅探引擎（TW Trend Sniffer）。
 
 以「由下而上・冷門甦醒族群共振雷達」×「由上而下・美股領先對標＋AI 聯網深度查證＋PTT 生命週期溫度計」
 進行雙向夾擊，透過「五關真偽檢定卡（0–100 分）」從全市場萃取出一年 2–4 個真正具備倍數潛力的年度主線與真龍頭。
@@ -185,7 +185,7 @@ def _eval_stock_awakening_metrics(
         and (ret_20d_pct is None or ret_20d_pct <= 25.0)
     )
     chase_zone = "FRESH" if is_golden_zone else "EXTENDED"
-    chase_zone_label = "🎯 黃金起漲區" if is_golden_zone else "⚠️ 乖離偏大"
+    chase_zone_label = "🎯 趨勢嗅探" if is_golden_zone else "⚠️ 乖離偏大"
     anti_noise_tech_ok = bool(
         (rs60 is not None and rs60 >= 5.0)
         and near_hi120
@@ -543,7 +543,7 @@ def build_hunter_snapshot(
     force_us_refresh: bool = False,
     ai_overrides: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
-    """組裝完整「趨勢股獵人」快照：美股領先池 ＋ 冷門甦醒雷達 ＋ PTT 溫度計 ＋ 五關真偽檢定卡。"""
+    """組裝完整「趨勢嗅探」快照：美股領先池 ＋ 冷門甦醒雷達 ＋ PTT 溫度計 ＋ 五關真偽檢定卡。"""
     regime = evaluate_market_regime(db, cfg)
     market_is_green = regime.light_code == "GREEN"
     us_client = USPeersClient()
@@ -1024,7 +1024,7 @@ def _select_ai_deep_themes(
 def _build_hunter_ai_prompts(
     db: CacheDB, base: Dict[str, Any]
 ) -> Tuple[str, str, List[Dict[str, Any]]]:
-    """組裝強化版趨勢獵人 AI 聯網深度查證 Prompt（含雙層分級、在地 PTT/新聞/MOPS 重訊、動態 6–8 主線深查）。"""
+    """組裝強化版趨勢嗅探 AI 聯網深度查證 Prompt（含雙層分級、在地 PTT/新聞/MOPS 重訊、動態 6–8 主線深查）。"""
     all_cards = base.get("theme_cards") or []
     deep_candidates, cold_others = _select_ai_deep_themes(all_cards, base_top_n=6, max_total=8)
     awakening_top = (base.get("awakening_stocks") or [])[:14]
@@ -1151,7 +1151,7 @@ def run_ai_deep_research(
     ai_client: AIClient,
     force_us_refresh: bool = False,
 ) -> Dict[str, Any]:
-    """執行「超級趨勢股獵人 AI 聯網深度查證（Gemini Google Search Grounding）」並更新快照與日誌。"""
+    """執行「趨勢嗅探 AI 聯網深度查證（Gemini Google Search Grounding）」並更新快照與日誌。"""
     prev_snap = load_hunter_snapshot()
     prev_ai = (prev_snap or {}).get("ai_research") if isinstance(prev_snap, dict) else None
 

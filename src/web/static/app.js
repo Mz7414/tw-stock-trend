@@ -28,11 +28,11 @@ const state = {
 
 const TAB_TITLES = {
   dashboard: ["大盤趨勢", "加權位階燈號、聯準會利率、類股資金流向與題材共振"],
-  hunter: ["趨勢獵人", "冷門甦醒族群共振 × 美股領先對標 × Gemini 聯網查證 × PTT 生命週期溫度計"],
-  portfolio: ["持股監控", "趨勢獵人兩日確認防洗盤出場與五大高檔紅燈"],
+  hunter: ["趨勢嗅探", "冷門甦醒族群共振 × 美股領先對標 × Gemini 聯網查證 × PTT 生命週期溫度計"],
+  portfolio: ["持股監控", "趨勢嗅探兩日確認防洗盤出場與五大高檔紅燈"],
   sentiment: ["新聞與論壇", "鉅亨網新聞、MOPS 重大訊息與 PTT 股板熱議"],
-  reports: ["歷史報告", "直接瀏覽所有趨勢獵人與盤後監控 Markdown 報告"],
-  guide: ["策略說明", "趨勢股獵人五關檢定、兩日確認出場、名詞解釋與圖表說明"],
+  reports: ["歷史報告", "直接瀏覽所有趨勢嗅探與盤後監控 Markdown 報告"],
+  guide: ["策略說明", "趨勢嗅探五關檢定、兩日確認出場、名詞解釋與圖表說明"],
   settings: ["設定", "自由切換 AI 後端與模型、紅燈手動旗標與題材族群表"],
 };
 
@@ -564,7 +564,7 @@ async function loadPortfolio() {
         const tkUp = String(r.track || "A").toUpperCase();
         const trackBadge =
           tkUp === "H"
-            ? `<span class="badge down">🎯 獵人長波</span>`
+            ? `<span class="badge down">🎯 嗅探長波</span>`
             : tkUp === "TOP5"
               ? `<span class="badge warn">🏆 Top5換股</span>`
               : tkUp === "B"
@@ -3342,7 +3342,7 @@ function renderBacktestChart(data) {
     mainSeries.setData(series.map((d) => ({ time: d.d, value: d.c })));
   }
 
-  // 訊號標記（獵人甦醒 / 早鳥 / 甲軌 / 乙軌）
+  // 訊號標記（趨勢嗅探 / 早鳥 / 甲軌 / 乙軌）
   const showAwake = document.getElementById("btShowAwake")?.checked !== false;
   const showEarly = document.getElementById("btShowEarly")?.checked !== false;
   const showA = document.getElementById("btShowA")?.checked !== false;
@@ -3498,7 +3498,7 @@ function renderBacktestSignalsTable() {
 }
 
 
-// ==================== 8. 超級趨勢股獵人（Mega-Trend Hunter） ====================
+// ==================== 8. 趨勢嗅探（TW Trend Sniffer） ====================
 
 function jumpBacktestFromHunter(ticker) {
   switchTab("backtest");
@@ -3507,7 +3507,7 @@ function jumpBacktestFromHunter(ticker) {
 
 async function loadHunter(forceUs = false) {
   const metaEl = document.getElementById("hunterMetaLine");
-  if (metaEl) metaEl.textContent = forceUs ? "正在更新美股領先對標池與冷門甦醒雷達..." : "載入趨勢獵人資料中...";
+  if (metaEl) metaEl.textContent = forceUs ? "正在更新美股領先對標池與冷門甦醒雷達..." : "載入趨勢嗅探資料中...";
   try {
     const data = await apiFetch(`/api/hunter?force_us=${forceUs ? "true" : "false"}`);
     state.hunter = data;
@@ -3518,7 +3518,7 @@ async function loadHunter(forceUs = false) {
     }
   } catch (err) {
     if (metaEl) metaEl.textContent = `載入失敗：${err.message}`;
-    toast(`載入趨勢獵人失敗：${err.message}`, true);
+    toast(`載入趨勢嗅探失敗：${err.message}`, true);
   }
 }
 
@@ -3561,7 +3561,7 @@ async function runHunterAiResearch() {
       flashTabRefreshed("hunter");
       // 同步刷新大盤與歷史報告清單，確保跨頁資料一致
       loadDashboard();
-      toast("✅ 趨勢獵人 AI 聯網深度查證完成，已自動更新頁面");
+      toast("✅ 趨勢嗅探 AI 聯網深度查證完成，已自動更新頁面");
     }
   } catch (err) {
     if (bar) {
@@ -3643,7 +3643,7 @@ function renderHunter(data) {
                   </div>
                   <div style="display:flex;gap:4px;flex-shrink:0;">
                     <button class="uiverse-btn-mini" onclick="jumpBacktestFromHunter('${esc(l.ticker)}')">◷</button>
-                    <button class="uiverse-btn-mini" onclick="quickAddFromCandidate('${esc(l.ticker)}', ${l.close || 0}, 'H')" title="以趨勢獵人(H軌)加入持股">＋H軌</button>
+                    <button class="uiverse-btn-mini" onclick="quickAddFromCandidate('${esc(l.ticker)}', ${l.close || 0}, 'H')" title="以趨勢嗅探(H軌)加入持股">＋H軌</button>
                   </div>
                 </div>`
                 )
@@ -3958,7 +3958,7 @@ function renderHunterAwakeningList() {
       <table class="data-table">
         <thead>
           <tr>
-            <th>獵人分級</th>
+            <th>嗅探分級</th>
             <th>標的</th>
             <th>所屬題材 / 產業</th>
             <th class="num">收盤（日漲跌）</th>
@@ -3990,7 +3990,7 @@ function renderHunterAwakeningList() {
               <td>
                 <div style="display:flex;gap:4px;">
                   <button class="uiverse-btn-mini" onclick="jumpBacktestFromHunter('${esc(s.ticker)}')">◷ 回測</button>
-                  <button class="uiverse-btn-mini" onclick="quickAddWatchlist('${esc(s.ticker)}', ${s.close}, '獵人年線甦醒')">⭐</button>
+                  <button class="uiverse-btn-mini" onclick="quickAddWatchlist('${esc(s.ticker)}', ${s.close}, '趨勢嗅探年線甦醒')">⭐</button>
                   <button class="uiverse-btn-mini" onclick="quickAddFromCandidate('${esc(s.ticker)}', ${s.close}, 'H')">＋H軌</button>
                 </div>
               </td>
@@ -4032,19 +4032,19 @@ const GUIDE_GLOSSARY = [
   },
   {
     term: "營收二階導數（衰退收斂拐點）",
-    cat: "趨勢獵人",
+    cat: "趨勢嗅探",
     desc: "超級循環股（如記憶體、航運）在起漲前，月營收年增率（YoY）往往還是負的，但「負成長幅度連續 2～3 個月大幅收斂」，代表最壞情況已過、產業拐點浮現。",
     ex: "例：南亞科 2025/01～06 營收 YoY 從 -30.2% → -18.8% → -2.7% → -0.5%，此時股價已站上年線起漲，比 YoY 翻正早 3 個月。",
   },
   {
     term: "冷門甦醒（5日/60日量比 ≥ 1.8x）",
-    cat: "趨勢獵人",
+    cat: "趨勢嗅探",
     desc: "比較「近 5 日平均成交值」與「近 60 日平均成交值」的倍數。許多超級黑馬（陽明、弘塑、萬潤）起漲前非常冷門，20 日均額不到 0.5 億，靠 5 日突襲爆量 ≥ 1.8 倍才能在剛睡醒時第一時間揪出來。",
     ex: "門檻：近 5 日均成交值 ≥ 5,000 萬且放大 ≥ 1.8 倍，同時剛站上 240MA 年線 0%–40% 內。",
   },
   {
     term: "五關真偽檢定卡（0–100 分）",
-    cat: "趨勢獵人",
+    cat: "趨勢嗅探",
     desc: "用來區分「跨年度真大主線」與「三日遊假題材」的五項計分：① 驅動源頭格局（25分）② 美股外部硬指標（20分）③ 台股族群共振度（20分）④ 營收二階拐點（15分）⑤ 法人籌碼與論壇溫度（20分）。總分 ≥ 75 分晉升年度核心主線。",
     ex: "對照：元宇宙炒作時外資倒貨近萬張、無外部報價與產業鏈支撐，在五關檢定會直接被刷掉。",
   },
@@ -4063,7 +4063,7 @@ const GUIDE_GLOSSARY = [
   {
     term: "Google Search Grounding（AI 聯網查證）",
     cat: "AI 研究",
-    desc: "在趨勢獵人中呼叫 Gemini 時直接掛載 Google 即時搜尋工具，讓 AI 主動查證最新一週 DRAM/NAND/SCFI 報價、巨頭法說與台股供應鏈純度，並回傳可點擊的真實網頁出處清單，杜絕 AI 憑空捏造。",
+    desc: "在趨勢嗅探中呼叫 Gemini 時直接掛載 Google 即時搜尋工具，讓 AI 主動查證最新一週 DRAM/NAND/SCFI 報價、巨頭法說與台股供應鏈純度，並回傳可點擊的真實網頁出處清單，杜絕 AI 憑空捏造。",
     ex: "注意：僅 Gemini 後端支援即時聯網；切換本地 Ollama/llama.cpp 時會優雅降級為本地資料推論。",
   },
   {

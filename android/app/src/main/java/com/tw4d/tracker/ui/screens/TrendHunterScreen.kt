@@ -218,14 +218,14 @@ fun TrendHunterScreen(
                 }
 
                 1 -> {
-                    // 甦醒雷達：一鍵過濾「🎯 僅看黃金起漲區」
+                    // 甦醒雷達：一鍵過濾「🎯 僅看趨勢嗅探」
                     item {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             FilterPill("全部 (${awake.length()})", !goldenOnly) { goldenOnly = false }
-                            FilterPill("🎯 僅看黃金起漲區（防追高）", goldenOnly) { goldenOnly = true }
+                            FilterPill("🎯 僅看趨勢嗅探（防追高）", goldenOnly) { goldenOnly = true }
                         }
                     }
                     val filtered = (0 until awake.length()).mapNotNull { awake.optJSONObject(it) }
@@ -437,7 +437,7 @@ private fun RadarStockCard(item: JSONObject, rank: Int? = null, onClick: () -> U
                     Text("$ticker $name", color = TwColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        if (isGolden) "🎯 黃金起漲區" else "⚠️ 乖離偏大",
+                        if (isGolden) "🎯 趨勢嗅探" else "⚠️ 乖離偏大",
                         color = if (isGolden) TwColors.GoldBright else TwColors.TextMuted,
                         fontSize = 10.5.sp,
                         fontWeight = FontWeight.Bold,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>趨勢股挑選工具</title>
+  <title>趨勢嗅探</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -23,11 +23,11 @@
       <div class="brand">
         <div class="brand-logo">
           <span class="logo-ring"></span>
-          <span class="logo-text">TH</span>
+          <span class="logo-text">TS</span>
         </div>
         <div>
-          <div class="brand-title">TW Trend Hunter</div>
-          <div class="brand-sub">台股趨勢股獵人</div>
+          <div class="brand-title">TW Trend Sniffer</div>
+          <div class="brand-sub">台股趨勢嗅探</div>
         </div>
       </div>
 
@@ -38,7 +38,7 @@
         </button>
         <button class="nav-item" data-tab="hunter">
           <span class="nav-icon">🎯</span>
-          <span>趨勢獵人</span>
+          <span>趨勢嗅探</span>
         </button>
         <button class="nav-item" data-tab="portfolio">
           <span class="nav-icon">⛨</span>
@@ -115,9 +115,9 @@
 
           <button class="uiverse-btn-cyber" onclick="runTask('hunter')">
             <span class="btn-shine"></span>
-            <span>⚡ 更新趨勢獵人</span>
+            <span>⚡ 更新趨勢嗅探</span>
           </button>
-          <button class="uiverse-btn-ghost" onclick="switchTab('hunter')">🎯 趨勢獵人</button>
+          <button class="uiverse-btn-ghost" onclick="switchTab('hunter')">🎯 趨勢嗅探</button>
           <button class="uiverse-btn-ghost" onclick="runTask('sync')">同步全市場</button>
         </div>
       </header>
@@ -144,7 +144,7 @@
         <div class="glass-panel checkup-bar">
           <div class="checkup-bar-left">
             <span class="badge cyan">🔍 單股即時體檢</span>
-            <span class="muted">輸入任意台股代號（含報告外個股），秒看 K 線、黃金起漲區與出場防守明細、新聞與一鍵加持股／自選</span>
+            <span class="muted">輸入任意台股代號（含報告外個股），秒看 K 線、趨勢嗅探與出場防守明細、新聞與一鍵加持股／自選</span>
           </div>
           <div class="checkup-bar-right">
             <input id="quickCheckupInput" class="text-input mono" style="width:170px;" type="text" placeholder="輸入代號（如 2382）" />
@@ -246,7 +246,7 @@
                 <h3>強勢題材族群共振</h3>
                 <span class="muted">同族群 >= 3 檔漲幅 >= 5% 且佔比 >= 15%</span>
               </div>
-              <button class="uiverse-btn-mini" onclick="switchTab('hunter')">看趨勢獵人 →</button>
+              <button class="uiverse-btn-mini" onclick="switchTab('hunter')">看趨勢嗅探 →</button>
             </div>
             <div id="dashResonantList" class="theme-cards"></div>
           </div>
@@ -259,7 +259,7 @@
               <h3>🛡️ 紅燈防禦・抗跌領頭羊備戰池（只追蹤不急追，轉綠首日優先切入）</h3>
               <span class="muted">條件：守年線 240MA ＋ 守季線 60MA ＋ RS60 ≥ +15% ＋ 均額 ≥ 1 億 ＋ 20 日法人買超 ＋ 距年線 ≤ 35%（實證轉綠切入抓出奇鋐+299%、弘塑+186%、廣達+142%）</span>
             </div>
-            <button class="uiverse-btn-mini" onclick="switchTab('hunter')">看完整獵人 →</button>
+            <button class="uiverse-btn-mini" onclick="switchTab('hunter')">看完整嗅探 →</button>
           </div>
           <div id="dashRedLeadersBody"></div>
         </div>
@@ -301,12 +301,12 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 1.5: 超級趨勢股獵人（Mega-Trend Hunter） ==================== -->
+      <!-- ==================== TAB 1.5: 趨勢嗅探（TW Trend Sniffer） ==================== -->
       <section class="tab-panel" id="tab-hunter">
         <div class="glass-panel hunter-hero">
           <div class="hunter-hero-left">
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span class="badge cyan">🎯 超級趨勢股獵人</span>
+              <span class="badge cyan">🎯 趨勢嗅探</span>
               <span class="muted mono" id="hunterMetaLine">載入中...</span>
             </div>
             <div class="muted" style="font-size:0.83rem;margin-top:6px;">
@@ -337,7 +337,7 @@
 
         <div id="ht-themes">
           <div id="hunterThemeCards" class="hunter-theme-grid">
-            <div class="empty-state">載入超級趨勢股獵人主線檢定卡中...</div>
+            <div class="empty-state">載入趨勢嗅探主線檢定卡中...</div>
           </div>
         </div>
 
@@ -574,14 +574,14 @@
         <div class="card">
           <div class="card-head">
             <div>
-              <h2>📖 趨勢股獵人策略說明</h2>
+              <h2>📖 趨勢嗅探策略說明</h2>
               <p class="muted">由下而上族群共振 × 由上而下 AI 聯網查證 × 兩日確認移動停利</p>
             </div>
-            <button class="uiverse-btn-mini" onclick="switchTab('hunter')">前往趨勢獵人 →</button>
+            <button class="uiverse-btn-mini" onclick="switchTab('hunter')">前往趨勢嗅探 →</button>
           </div>
           <div class="card-body" style="display:grid;gap:14px;">
             <div><h3>1. 五關真偽檢定（滿分 100 分）</h3><p class="muted">驅動源頭格局（25 分，Gemini 4 ＋ Google Search 聯網查證）＋ 美股領先對標（20 分）＋ 台股族群共振（20 分）＋ 營收二階導數（15 分）＋ 籌碼與 PTT／新聞生命週期溫度（20 分）。</p></div>
-            <div><h3>2. 雙層甦醒雷達與黃金起漲區</h3><p class="muted">自動分級為黃金共振／拐點早鳥；當股價距年線（240MA）≤ 25% 且近 20 日漲幅 ≤ 25% 時標記為「黃金起漲區」，過濾末升段追高風險。</p></div>
+            <div><h3>2. 雙層甦醒雷達與趨勢嗅探</h3><p class="muted">自動分級為黃金共振／拐點早鳥；當股價距年線（240MA）≤ 25% 且近 20 日漲幅 ≤ 25% 時標記為「趨勢嗅探」，過濾末升段追高風險。</p></div>
             <div><h3>3. 紅燈抗跌領頭羊備戰池</h3><p class="muted">大盤跌破 60MA（黃燈）或 120MA（紅燈）時，篩選站穩年線與季線、RS60 ≥ +15%、20 日均額 ≥ 1 億、近 20 日法人淨買超且距年線 0–35% 的強勢股（剔除防禦產業），作為轉綠後的優先狙擊清單。</p></div>
             <div><h3>4. 兩日確認防洗盤出場</h3><p class="muted">第 1 日跌破防守線標記「警戒」，連續 2 個交易日收盤確認跌破才出場；若單日重挫 -13% 則立即發出災難保護警示。</p></div>
           </div>
@@ -898,7 +898,7 @@
           <div class="panel-header">
             <div>
               <h3>題材族群對照表（`themes.yaml`）</h3>
-              <span class="muted">每行格式：`族群名稱: 2317, 2382, 3231` — 供趨勢獵人與族群共振使用</span>
+              <span class="muted">每行格式：`族群名稱: 2317, 2382, 3231` — 供趨勢嗅探與族群共振使用</span>
             </div>
             <button class="uiverse-btn-cyber" onclick="saveThemes()">
               <span class="btn-shine"></span>
@@ -1045,7 +1045,7 @@
           <label class="field">
             <span>軌道</span>
             <select id="pmTrack" class="text-input">
-              <option value="H">H（趨勢獵人・兩日確認防洗盤）</option>
+              <option value="H">H（趨勢嗅探・兩日確認防洗盤）</option>
             </select>
           </label>
           <label class="field">
@@ -1121,9 +1121,9 @@
         <label class="field">
           <span>出場觸發層級與規則</span>
           <select id="cmTrigger" class="text-input">
-            <option value="趨勢獵人_連2日跌破防守線">兩日確認：連 2 日收盤確認跌破防守線</option>
-            <option value="趨勢獵人_單日重挫13%強制停損">災難保護：單日重挫達 -13% 強制出場</option>
-            <option value="趨勢獵人_破週線20MA或邏輯反轉">趨勢獵人：跌破週線 20MA／報價美股邏輯反轉</option>
+            <option value="趨勢嗅探_連2日跌破防守線">兩日確認：連 2 日收盤確認跌破防守線</option>
+            <option value="趨勢嗅探_單日重挫13%強制停損">災難保護：單日重挫達 -13% 強制出場</option>
+            <option value="趨勢嗅探_破週線20MA或邏輯反轉">趨勢嗅探：跌破週線 20MA／報價美股邏輯反轉</option>
             <option value="第三層_高檔派發紅燈">第三層：高檔派發五大紅燈</option>
             <option value="人工判斷出場">人工判斷出場</option>
           </select>
