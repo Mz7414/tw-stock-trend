@@ -278,16 +278,27 @@ fun TrendHunterScreen(
 private fun ThemeScoreCard(card: JSONObject, onOpenStock: (String) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     val score = card.optInt("total_score", 0)
+    val rawScore = card.optInt("raw_total_score", score)
+    val tierCode = card.optString("tier_code", "")
+    val isVeto = card.optBoolean("ai_false_catalyst_veto", false) || tierCode == "VETO"
+    val isDowngraded = card.optBoolean("ai_downgraded", false)
+    val gateNote = card.optString("ai_gate_note", "")
     val scores = card.optJSONObject("scores")
     val leaders = card.optJSONArray("leaders") ?: JSONArray()
     val scoreColor = when {
+        isVeto -> TwColors.TwRedBright
         score >= 75 -> TwColors.TwRedBright
         score >= 55 -> TwColors.GoldBright
         else -> TwColors.TextSecondary
     }
 
     GlassCard(
-        borderColor = if (score >= 75) TwColors.TwRed.copy(alpha = 0.45f) else TwColors.CardBorder,
+        borderColor = when {
+            isVeto -> TwColors.TwRedBright.copy(alpha = 0.65f)
+            score >= 75 -> TwColors.TwRed.copy(alpha = 0.45f)
+            isDowngraded -> TwColors.GoldBright.copy(alpha = 0.40f)
+            else -> TwColors.CardBorder
+        },
         onClick = { expanded = !expanded }
     ) {
         Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -300,20 +311,52 @@ private fun ThemeScoreCard(card: JSONObject, onOpenStock: (String) -> Unit) {
                     Text(card.optString("theme_name"), color = TwColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                     Text(
                         "${card.optString("tier_label")}｜${card.optString("driver_source")}",
-                        color = TwColors.TextMuted,
+                        color = if (isVeto) TwColors.TwRedBright else TwColors.TextMuted,
                         fontSize = 11.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                Box(
+                Column(
                     modifier = Modifier
                         .clip(RoundedCornerShape(12.dp))
                         .background(scoreColor.copy(alpha = 0.16f))
-                        .padding(horizontal = 11.dp, vertical = 6.dp)
+                        .padding(horizontal = 11.dp, vertical = 6.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Text("$score", color = scoreColor, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+                    Text(
+                        if (isVeto) "🚫$score" else "$score",
+                        color = scoreColor,
+                        fontWeight = FontWeight.ExtraBold,
+                        fontSize = 18.sp
+                    )
+                    if (isDowngraded && rawScore > score) {
+                        Text(
+                            "原$rawScore→降",
+                            color = if (isVeto) TwColors.TwRedBright else TwColors.GoldBright,
+                            fontSize = 9.5.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
+            }
+
+            if (gateNote.isNotBlank() && (isVeto || isDowngraded)) {
+                Text(
+                    if (isVeto) "🚫 $gateNote" else "⬇️ $gateNote",
+                    color = if (isVeto) TwColors.TwRedBright else TwColors.GoldBright,
+                    fontSize = 11.5.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    lineHeight = 16.sp,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(
+                            if (isVeto) TwColors.TwRed.copy(alpha = 0.14f)
+                            else TwColors.GoldBright.copy(alpha = 0.12f)
+                        )
+                        .padding(horizontal = 9.dp, vertical = 6.dp)
+                )
             }
 
             // 五關精簡進度條

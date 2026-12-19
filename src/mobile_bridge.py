@@ -282,7 +282,13 @@ def get_dashboard() -> str:
                 {
                     "theme_name": c.get("theme_name"),
                     "total_score": c.get("total_score"),
+                    "raw_total_score": c.get("raw_total_score", c.get("total_score")),
+                    "tier_code": c.get("tier_code"),
                     "tier_label": c.get("tier_label"),
+                    "ai_driver_tier": c.get("ai_driver_tier", 0),
+                    "ai_driver_tier_label": c.get("ai_driver_tier_label", ""),
+                    "ai_false_catalyst_veto": bool(c.get("ai_false_catalyst_veto", False)),
+                    "ai_downgraded": bool(c.get("ai_downgraded", False)),
                     "awake_count": c.get("awake_count"),
                     "driver_source": c.get("driver_source"),
                 }

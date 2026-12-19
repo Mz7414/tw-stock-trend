@@ -3614,9 +3614,38 @@ function renderHunter(data) {
           const sc = c.scores || {};
           const us = c.us_peers || {};
           const ft = c.forum_temp || {};
-          const tierCls = c.tier_code === "CORE" ? "tier-core" : c.tier_code === "WATCH" ? "tier-watch" : "";
-          const ringCls = c.tier_code === "CORE" ? "core" : c.tier_code === "WATCH" ? "watch" : "";
-          const tierBadgeCls = c.tier_code === "CORE" ? "warn" : c.tier_code === "WATCH" ? "cyan" : "";
+          const isVeto = Boolean(c.ai_false_catalyst_veto || c.tier_code === "VETO");
+          const isDowngraded = Boolean(c.ai_downgraded);
+          const dTier = Number(c.ai_driver_tier || 0);
+          const tierCls = isVeto
+            ? "tier-veto"
+            : c.tier_code === "CORE"
+              ? "tier-core"
+              : c.tier_code === "WATCH"
+                ? "tier-watch"
+                : "";
+          const ringCls = isVeto
+            ? "veto"
+            : c.tier_code === "CORE"
+              ? "core"
+              : c.tier_code === "WATCH"
+                ? "watch"
+                : "";
+          const tierBadgeCls = isVeto
+            ? "up"
+            : c.tier_code === "CORE"
+              ? "warn"
+              : c.tier_code === "WATCH"
+                ? "cyan"
+                : "";
+          const driverTierBadge =
+            dTier === 1
+              ? `<span class="badge down">一級結構</span>`
+              : dTier === 2
+                ? `<span class="badge cyan">二級轉型</span>`
+                : dTier === 3 && !isVeto
+                  ? `<span class="badge warn">三級純題材</span>`
+                  : "";
           const forumCls = ft.stage_code === "OVERHEAT" ? "up" : ft.stage_code === "SEED" ? "down" : "cyan";
 
           const gateBox = (lbl, val, max) => `
@@ -3650,14 +3679,24 @@ function renderHunter(data) {
                 .join("")
             : `<div class="muted" style="font-size:0.78rem;">該題材成分股尚未補齊 60 日歷史（點「完整同步＋產出週報」可自動補齊）</div>`;
 
+          const gateAlertHtml = c.ai_gate_note
+            ? `<div class="hunter-gate-alert ${isVeto ? "veto" : "downgrade"}">${isVeto ? "🚫 " : "⬇️ "}${esc(c.ai_gate_note)}</div>`
+            : "";
+
           const aiNoteBlock =
-            c.ai_quote_check || c.ai_purity_note || c.driver_note
+            c.ai_quote_check || c.ai_purity_note || c.driver_note || c.ai_gate_note
               ? `<div class="hunter-ai-note">
+                  ${gateAlertHtml}
                   <div><strong>驅動來源（${esc(c.driver_source)}）：</strong>${esc(c.driver_note || "-")}</div>
                   ${c.ai_quote_check ? `<div style="margin-top:3px;"><strong>報價／CapEx 查核：</strong>${esc(c.ai_quote_check)}</div>` : ""}
                   ${c.ai_purity_note ? `<div style="margin-top:3px;"><strong>真龍頭純度：</strong>${esc(c.ai_purity_note)}</div>` : ""}
                   ${c.ai_risk_note ? `<div class="warn" style="margin-top:3px;"><strong>風險警訊：</strong>${esc(c.ai_risk_note)}</div>` : ""}
                  </div>`
+              : "";
+
+          const rawSub =
+            isDowngraded && c.raw_total_score != null && Number(c.raw_total_score) > Number(c.total_score)
+              ? `<div style="font-size:0.64rem;color:#fca5a5;margin-top:1px;">原${c.raw_total_score}→降</div>`
               : "";
 
           return `
@@ -3667,6 +3706,7 @@ function renderHunter(data) {
                   <div style="font-size:1.1rem;font-weight:700;">${esc(c.theme_name)}</div>
                   <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:5px;">
                     <span class="badge ${tierBadgeCls}">${esc(c.tier_label)}</span>
+                    ${driverTierBadge}
                     <span class="badge">${esc(us.status || "美股 N/A")}</span>
                     <span class="badge ${forumCls}">${esc(ft.stage_label || "🧊 冷清")}</span>
                   </div>
@@ -3674,6 +3714,7 @@ function renderHunter(data) {
                 <div class="hunter-score-ring ${ringCls}">
                   <div class="hunter-score-num mono">${c.total_score}</div>
                   <div style="font-size:0.68rem;">/ 100分</div>
+                  ${rawSub}
                 </div>
               </div>
 

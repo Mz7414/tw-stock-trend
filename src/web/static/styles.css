@@ -1707,6 +1707,10 @@ body {
 .hunter-card.tier-watch {
   border-color: rgba(56, 189, 248, 0.32);
 }
+.hunter-card.tier-veto {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(45, 16, 24, 0.62);
+}
 .hunter-card-head {
   display: flex;
   justify-content: space-between;
@@ -1730,6 +1734,28 @@ body {
   background: rgba(56, 189, 248, 0.14);
   border-color: rgba(56, 189, 248, 0.45);
   color: #38bdf8;
+}
+.hunter-score-ring.veto {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.55);
+  color: #f87171;
+}
+.hunter-gate-alert {
+  padding: 6px 9px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.hunter-gate-alert.veto {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+.hunter-gate-alert.downgrade {
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.42);
+  color: #fde68a;
 }
 .hunter-score-num {
   font-size: 1.35rem;

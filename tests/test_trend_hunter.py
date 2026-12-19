@@ -130,8 +130,46 @@ def test_web_trend_hunter_endpoints() -> None:
     print(f"[PASS] 純趨勢嗅探 Web API 全過（主線 {len(dh['theme_cards'])} 個 / 甦醒 {dh['awakening_total']} 檔）")
 
 
+def test_ai_veto_and_driver_tier_gate() -> None:
+    from src.strategy.trend_hunter import evaluate_ai_driver_gate
+
+    g_veto = evaluate_ai_driver_gate(
+        {"driver_score_25": 22, "driver_tier": 1, "false_catalyst_veto": True, "veto_reason": "重訊澄清無訂單"},
+        other_four_score=66,
+        has_tw_momentum=True,
+        base_driver_score=14,
+    )
+    assert g_veto["driver_score"] == 0 and g_veto["total_score"] <= 49 and g_veto["tier_code"] == "VETO"
+
+    g_t3 = evaluate_ai_driver_gate(
+        {"driver_score_25": 15, "driver_tier": 3, "false_catalyst_veto": False},
+        other_four_score=65,
+        has_tw_momentum=True,
+        base_driver_score=14,
+    )
+    assert g_t3["driver_score"] == 12 and g_t3["total_score"] == 54 and g_t3["tier_code"] == "COLD" and g_t3["ai_downgraded"]
+
+    g_t2 = evaluate_ai_driver_gate(
+        {"driver_score_25": 21, "driver_tier": 2, "false_catalyst_veto": False},
+        other_four_score=64,
+        has_tw_momentum=True,
+        base_driver_score=14,
+    )
+    assert g_t2["driver_score"] == 18 and g_t2["total_score"] == 74 and g_t2["tier_code"] == "WATCH" and g_t2["ai_downgraded"]
+
+    g_t1 = evaluate_ai_driver_gate(
+        {"driver_score_25": 23, "driver_tier": 1, "false_catalyst_veto": False},
+        other_four_score=64,
+        has_tw_momentum=True,
+        base_driver_score=14,
+    )
+    assert g_t1["driver_score"] == 23 and g_t1["total_score"] == 87 and g_t1["tier_code"] == "CORE" and not g_t1["ai_downgraded"]
+    print("[PASS] 假催化一票否決與驅動 1/2/3 級強制降等規則正確")
+
+
 if __name__ == "__main__":
     test_h3_exit_and_price_adjuster()
     test_ai_grounding_parser()
     test_web_trend_hunter_endpoints()
+    test_ai_veto_and_driver_tier_gate()
     print("\n=== ALL TREND SNIFFER TESTS PASSED ===")

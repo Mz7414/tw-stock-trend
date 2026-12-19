@@ -283,7 +283,11 @@ fun DashboardScreen(
                         for (i in 0 until topThemes.length()) {
                             val t = topThemes.optJSONObject(i) ?: continue
                             val score = t.optInt("total_score", 0)
+                            val rawScore = t.optInt("raw_total_score", score)
+                            val isVeto = t.optBoolean("ai_false_catalyst_veto", false) || t.optString("tier_code") == "VETO"
+                            val isDowngraded = t.optBoolean("ai_downgraded", false)
                             val scoreColor = when {
+                                isVeto -> TwColors.TwRedBright
                                 score >= 75 -> TwColors.TwRedBright
                                 score >= 55 -> TwColors.GoldBright
                                 else -> TwColors.TextSecondary
@@ -307,16 +311,25 @@ fun DashboardScreen(
                                     )
                                     Text(
                                         "${t.optString("tier_label")}｜甦醒 ${t.optInt("awake_count", 0)} 檔",
-                                        color = TwColors.TextMuted,
+                                        color = if (isVeto) TwColors.TwRedBright else TwColors.TextMuted,
                                         fontSize = 11.sp
                                     )
                                 }
-                                Text(
-                                    "$score 分",
-                                    color = scoreColor,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    fontSize = 16.sp
-                                )
+                                Column(horizontalAlignment = Alignment.End) {
+                                    Text(
+                                        if (isVeto) "🚫 $score 分" else "$score 分",
+                                        color = scoreColor,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        fontSize = 16.sp
+                                    )
+                                    if (isDowngraded && rawScore > score) {
+                                        Text(
+                                            "原$rawScore→降",
+                                            color = TwColors.GoldBright,
+                                            fontSize = 9.5.sp
+                                        )
+                                    }
+                                }
                             }
                         }
                     }
