@@ -433,6 +433,72 @@ def refresh_trend_hunter(
         return _err("更新趨勢嗅探失敗", exc)
 
 
+def run_hunter_step(step: str, model: str = "") -> str:
+    """提供手機端分階段執行趨勢嗅探流程，讓頂部狀態列即時顯示當前執行步驟。"""
+    step_name = str(step or "").strip().lower()
+    try:
+        cfg, db, _, themes = _open_ctx()
+        try:
+            if step_name == "market":
+                try:
+                    mgr = SyncManager(cfg, db)
+                    mgr.sync_daily_market(include_mops_news=True)
+                    mgr.sync_monthly_revenue_all()
+                except Exception:
+                    pass
+                try:
+                    splits = FinMindClient(cfg).fetch_all_splits()
+                    if splits:
+                        db.upsert_corporate_actions(splits)
+                except Exception:
+                    pass
+                return _ok({"step": "market"})
+
+            if step_name == "sentiment":
+                try:
+                    SentimentFetcher(cfg, db).sync_all()
+                except Exception:
+                    pass
+                try:
+                    FedRateClient().get_fed_rate_monitor(force_refresh=True)
+                except Exception:
+                    pass
+                return _ok({"step": "sentiment"})
+
+            if step_name == "radar":
+                prev = load_hunter_snapshot() or {}
+                prev_ai = prev.get("ai_research")
+                base_snap = build_hunter_snapshot(
+                    db, themes, cfg, force_us_refresh=True, ai_overrides=prev_ai
+                )
+                save_hunter_snapshot(base_snap)
+                return _ok(base_snap)
+
+            if step_name == "ai":
+                ai_client = AIClient(
+                    cfg,
+                    provider_override="gemini",
+                    model_override=str(model).strip() or None,
+                )
+                final_snap = run_ai_deep_research(
+                    cfg=cfg,
+                    db=db,
+                    themes=themes,
+                    ai_client=ai_client,
+                    force_us_refresh=False,
+                )
+                ai_info = final_snap.get("ai_research") or {}
+                if ai_info.get("last_error"):
+                    final_snap["ai_last_error"] = str(ai_info.get("last_error"))
+                return _ok(final_snap)
+
+            return _err(f"不支援的步驟：{step_name}")
+        finally:
+            db.close()
+    except Exception as exc:
+        return _err(f"執行步驟失敗（{step_name}）", exc)
+
+
 def run_standalone_daily_sync(
     include_revenue: bool = True,
     include_news: bool = True,

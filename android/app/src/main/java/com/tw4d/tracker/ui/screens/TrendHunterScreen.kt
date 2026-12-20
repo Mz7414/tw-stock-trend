@@ -20,8 +20,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -67,7 +65,6 @@ fun TrendHunterScreen(
 ) {
     var subTab by remember { mutableIntStateOf(0) } // 0=12大題材族群, 1=甦醒雷達, 2=紅燈抗跌, 3=AI備忘錄
     var goldenOnly by remember { mutableStateOf(false) }
-    var expandMemo by remember { mutableStateOf(false) }
 
     val hunter = state.hunter
     val themes = hunter?.optJSONArray("theme_cards") ?: JSONArray()
@@ -83,6 +80,12 @@ fun TrendHunterScreen(
     val aiUpdatedAt = aiResearch?.optString("updated_at", "") ?: ""
     val aiStatus = aiResearch?.optString("status", "") ?: ""
     val aiLastError = aiResearch?.optString("last_error", "") ?: ""
+    val lastUpdatedShort = remember(hunter, aiUpdatedAt) {
+        val hTime = hunter?.optString("updated_at", "")?.trim().orEmpty()
+        val aTime = aiUpdatedAt.trim()
+        val latest = if (aTime.length >= 16 && aTime >= hTime) aTime else hTime
+        if (latest.length >= 16) latest.substring(0, 16) else latest
+    }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -91,45 +94,55 @@ fun TrendHunterScreen(
     ) {
         // 操作按鈕列：重抓雷達 ＋ 漸層發光 AI 聯網查證
         item {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                GlassCard(
-                    modifier = Modifier.weight(1f),
-                    shape = RoundedCornerShape(14.dp),
-                    borderColor = TwColors.CyanAccent.copy(alpha = 0.45f),
-                    onClick = onRefreshRadar
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 10.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically
+                    GlassCard(
+                        modifier = Modifier.weight(1f),
+                        shape = RoundedCornerShape(14.dp),
+                        borderColor = TwColors.CyanAccent.copy(alpha = 0.45f),
+                        onClick = onRefreshRadar
                     ) {
-                        Icon(Icons.Rounded.Refresh, null, tint = TwColors.CyanAccent, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("獨立全市場＋雷達", color = TwColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp, horizontal = 10.dp),
+                            horizontalArrangement = Arrangement.Center,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Rounded.Refresh, null, tint = TwColors.CyanAccent, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("獨立全市場＋雷達", color = TwColors.TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                        }
+                    }
+
+                    Box(
+                        modifier = Modifier
+                            .weight(1.15f)
+                            .clip(RoundedCornerShape(14.dp))
+                            .background(
+                                Brush.horizontalGradient(
+                                    listOf(Color(0xFF2563EB), Color(0xFF7C3AED))
+                                )
+                            )
+                            .springBounceClickable(onClick = onRunAiResearch)
+                            .padding(vertical = 12.dp, horizontal = 10.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Rounded.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(16.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text("AI 聯網深度查證", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
+                        }
                     }
                 }
-
-                Box(
-                    modifier = Modifier
-                        .weight(1.15f)
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            Brush.horizontalGradient(
-                                listOf(Color(0xFF2563EB), Color(0xFF7C3AED))
-                            )
-                        )
-                        .springBounceClickable(onClick = onRunAiResearch)
-                        .padding(vertical = 12.dp, horizontal = 10.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.AutoAwesome, null, tint = Color.White, modifier = Modifier.size(16.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text("AI 聯網深度查證", color = Color.White, fontSize = 12.5.sp, fontWeight = FontWeight.Bold)
-                    }
+                if (lastUpdatedShort.isNotBlank()) {
+                    Text(
+                        text = "最近更新: $lastUpdatedShort",
+                        color = TwColors.TextMuted,
+                        fontSize = 11.5.sp,
+                        modifier = Modifier.padding(horizontal = 4.dp)
+                    )
                 }
             }
         }
@@ -183,65 +196,6 @@ fun TrendHunterScreen(
         } else {
             when (subTab) {
                 0 -> {
-                    // AI 聯網研究備忘錄摘要入口卡（可原地展開或一鍵進入全頁閱讀）
-                    if (memoText.isNotBlank()) {
-                        item {
-                            GlassCard(
-                                borderColor = TwColors.VioletAccent.copy(alpha = 0.5f),
-                                containerColor = Color(0xFF131329),
-                                onClick = { expandMemo = !expandMemo }
-                            ) {
-                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
-                                    ) {
-                                        Column(Modifier.weight(1f)) {
-                                            Text("🤖 AI 聯網深度研究備忘錄", color = TwColors.VioletAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                                            Text(
-                                                listOf(aiUpdatedAt, aiStatus).filter { it.isNotBlank() }.joinToString("｜"),
-                                                color = TwColors.TextMuted,
-                                                fontSize = 10.5.sp,
-                                                maxLines = 1,
-                                                overflow = TextOverflow.Ellipsis
-                                            )
-                                        }
-                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                            Box(
-                                                modifier = Modifier
-                                                    .clip(RoundedCornerShape(8.dp))
-                                                    .background(TwColors.VioletAccent.copy(alpha = 0.2f))
-                                                    .springBounceClickable { subTab = 3 }
-                                                    .padding(horizontal = 8.dp, vertical = 4.dp)
-                                            ) {
-                                                Text("全頁看 →", color = TwColors.VioletAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                            }
-                                            Icon(
-                                                if (expandMemo) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                                                contentDescription = null,
-                                                tint = TwColors.VioletAccent,
-                                                modifier = Modifier.size(18.dp)
-                                            )
-                                        }
-                                    }
-                                    if (expandMemo) {
-                                        AiMemoMarkdownBody(memoText)
-                                    } else {
-                                        Text(
-                                            text = stripMarkdownSymbols(memoText),
-                                            color = TwColors.TextSecondary,
-                                            fontSize = 12.sp,
-                                            lineHeight = 18.sp,
-                                            maxLines = 3,
-                                            overflow = TextOverflow.Ellipsis
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-
                     // 12 大題材族群五關檢定卡
                     items(themes.length()) { idx ->
                         val card = themes.optJSONObject(idx) ?: return@items
@@ -602,17 +556,6 @@ private fun parseInlineBold(text: String): AnnotatedString = buildAnnotatedStrin
         i = end + 2
     }
 }
-
-private fun stripMarkdownSymbols(md: String): String =
-    md.replace("\r\n", "\n")
-        .lineSequence()
-        .map { it.trim() }
-        .filter { it.isNotEmpty() && it != "---" && it != "***" }
-        .joinToString("\n") { line ->
-            line.replace(Regex("^#{1,6}\\s+"), "")
-                .replace("**", "")
-                .replace("`", "")
-        }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

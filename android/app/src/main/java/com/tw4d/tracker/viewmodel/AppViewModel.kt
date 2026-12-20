@@ -303,18 +303,25 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshTrendHunter(forceUs: Boolean = true, runAi: Boolean = false) {
         viewModelScope.launch {
-            val msg = if (runAi) {
-                "📱 一條龍更新中：先抓全市場最新盤後、新聞與美股雷達 → 再交給 ${vault.geminiModel} 聯網深度查證（約 60–110 秒）..."
-            } else {
-                "📱 正在獨立抓取全市場最新盤後、美股對標與甦醒雷達（約 15–25 秒）..."
+            _state.update { it.copy(busyMessage = "同步全市場盤後行情與月營收...") }
+            bridge.runHunterStep("market")
+
+            _state.update { it.copy(busyMessage = "更新新聞、PTT 與 Fed 利率...") }
+            bridge.runHunterStep("sentiment")
+
+            _state.update { it.copy(busyMessage = "更新美股對標與甦醒雷達...") }
+            val radarRes = bridge.runHunterStep("radar")
+            if (radarRes.optBoolean("ok")) {
+                _state.update { it.copy(hunter = radarRes.optJSONObject("data")) }
             }
-            _state.update { it.copy(busyMessage = msg) }
-            val res = bridge.refreshTrendHunter(
-                forceUs = true,
-                runAi = runAi,
-                model = vault.geminiModel,
-                syncMarketFirst = true
-            )
+
+            val res = if (runAi) {
+                _state.update { it.copy(busyMessage = "執行 ${vault.geminiModel} 聯網深度查證...") }
+                bridge.runHunterStep("ai", vault.geminiModel)
+            } else {
+                radarRes
+            }
+
             if (res.optBoolean("ok")) {
                 val snap = res.optJSONObject("data")
                 val aiErr = snap?.optString("ai_last_error", "") ?: ""
@@ -333,9 +340,9 @@ class AppViewModel(application: Application) : AndroidViewModel(application) {
                     }
                     schedulePrefs.markAiSuccess("手動執行", note)
                     refreshScheduleStatus()
-                    showBanner("✅ 最新全市場＋雷達＋AI 聯網深度查證全部完成！")
+                    showBanner("✅ AI 聯網深度查證完成！")
                 } else {
-                    showBanner("✅ 全市場盤後、美股對標與趨勢嗅探已獨立更新完成")
+                    showBanner("✅ 全市場盤後與雷達更新完成")
                 }
             } else {
                 _state.update { it.copy(busyMessage = null) }

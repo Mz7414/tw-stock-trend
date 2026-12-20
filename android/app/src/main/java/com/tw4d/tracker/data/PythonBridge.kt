@@ -83,6 +83,9 @@ class PythonBridge(
         syncMarketFirst: Boolean = false,
     ): JSONObject = callJson("refresh_trend_hunter", forceUs, runAi, model, syncMarketFirst)
 
+    suspend fun runHunterStep(step: String, model: String = ""): JSONObject =
+        callJson("run_hunter_step", step, model)
+
     suspend fun runStandaloneDailySync(
         includeRevenue: Boolean = true,
         includeNews: Boolean = true,
