@@ -147,7 +147,15 @@ def test_ai_veto_and_driver_tier_gate() -> None:
         has_tw_momentum=True,
         base_driver_score=14,
     )
-    assert g_t3["driver_score"] == 12 and g_t3["total_score"] == 54 and g_t3["tier_code"] == "COLD" and g_t3["ai_downgraded"]
+    assert g_t3["driver_score"] == 11 and g_t3["total_score"] == 54 and g_t3["tier_code"] == "COLD" and g_t3["ai_downgraded"]
+
+    g_fade = evaluate_ai_driver_gate(
+        {"driver_score_25": 20, "driver_tier": 1, "cycle_fade_warning": True, "risk_warning": "NAND 現貨回落 20%"},
+        other_four_score=64,
+        has_tw_momentum=True,
+        base_driver_score=14,
+    )
+    assert g_fade["driver_score"] == 15 and g_fade["total_score"] == 74 and g_fade["tier_code"] == "WATCH" and g_fade["ai_cycle_fade"]
 
     g_t2 = evaluate_ai_driver_gate(
         {"driver_score_25": 21, "driver_tier": 2, "false_catalyst_veto": False},
@@ -155,7 +163,7 @@ def test_ai_veto_and_driver_tier_gate() -> None:
         has_tw_momentum=True,
         base_driver_score=14,
     )
-    assert g_t2["driver_score"] == 18 and g_t2["total_score"] == 74 and g_t2["tier_code"] == "WATCH" and g_t2["ai_downgraded"]
+    assert g_t2["driver_score"] == 17 and g_t2["total_score"] == 74 and g_t2["tier_code"] == "WATCH" and g_t2["ai_downgraded"]
 
     g_t1 = evaluate_ai_driver_gate(
         {"driver_score_25": 23, "driver_tier": 1, "false_catalyst_veto": False},

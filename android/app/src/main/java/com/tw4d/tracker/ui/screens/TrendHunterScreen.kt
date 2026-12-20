@@ -37,8 +37,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.tw4d.tracker.ui.theme.GlassCard
@@ -60,7 +65,7 @@ fun TrendHunterScreen(
     onRefreshRadar: () -> Unit,
     onRunAiResearch: () -> Unit,
 ) {
-    var subTab by remember { mutableIntStateOf(0) } // 0=12大題材族群, 1=甦醒雷達, 2=紅燈抗跌
+    var subTab by remember { mutableIntStateOf(0) } // 0=12大題材族群, 1=甦醒雷達, 2=紅燈抗跌, 3=AI備忘錄
     var goldenOnly by remember { mutableStateOf(false) }
     var expandMemo by remember { mutableStateOf(false) }
 
@@ -69,6 +74,15 @@ fun TrendHunterScreen(
     val awake = hunter?.optJSONArray("awakening_stocks") ?: JSONArray()
     val redLeaders = hunter?.optJSONArray("red_light_leaders") ?: JSONArray()
     val aiResearch = hunter?.optJSONObject("ai_research")
+    val memoText = aiResearch?.optString("markdown", "")
+        ?.ifBlank { aiResearch.optString("raw_memo", "") }
+        ?.ifBlank { aiResearch.optString("memo", "") }
+        ?.ifBlank { aiResearch.optString("summary", "") } ?: ""
+    val emergingThemes = aiResearch?.optJSONArray("emerging_themes") ?: JSONArray()
+    val aiSources = aiResearch?.optJSONArray("sources") ?: JSONArray()
+    val aiUpdatedAt = aiResearch?.optString("updated_at", "") ?: ""
+    val aiStatus = aiResearch?.optString("status", "") ?: ""
+    val aiLastError = aiResearch?.optString("last_error", "") ?: ""
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
@@ -120,7 +134,7 @@ fun TrendHunterScreen(
             }
         }
 
-        // 三段式膠囊切換
+        // 四段式膠囊切換（含 AI 聯網深度研究備忘錄專頁）
         item {
             Row(
                 modifier = Modifier
@@ -128,12 +142,13 @@ fun TrendHunterScreen(
                     .clip(RoundedCornerShape(14.dp))
                     .background(Color(0xFF0E1629))
                     .padding(4.dp),
-                horizontalArrangement = Arrangement.spacedBy(4.dp)
+                horizontalArrangement = Arrangement.spacedBy(3.dp)
             ) {
                 val tabs = listOf(
-                    "🏆 主線 (${themes.length()})",
-                    "⚡ 甦醒 (${awake.length()})",
-                    "🛡️ 抗跌 (${redLeaders.length()})"
+                    "🏆 族群(${themes.length()})",
+                    "⚡ 甦醒(${awake.length()})",
+                    "🛡️ 抗跌(${redLeaders.length()})",
+                    "🤖 備忘錄"
                 )
                 tabs.forEachIndexed { idx, title ->
                     val sel = subTab == idx
@@ -141,17 +156,21 @@ fun TrendHunterScreen(
                         modifier = Modifier
                             .weight(1f)
                             .clip(RoundedCornerShape(10.dp))
-                            .background(if (sel) TwColors.CyanAccent.copy(alpha = 0.22f) else Color.Transparent)
+                            .background(
+                                if (sel) (if (idx == 3) TwColors.VioletAccent.copy(alpha = 0.26f) else TwColors.CyanAccent.copy(alpha = 0.22f))
+                                else Color.Transparent
+                            )
                             .springBounceClickable { subTab = idx }
-                            .padding(vertical = 9.dp),
+                            .padding(vertical = 9.dp, horizontal = 2.dp),
                         contentAlignment = Alignment.Center
                     ) {
                         Text(
                             text = title,
-                            color = if (sel) TwColors.CyanAccent else TwColors.TextSecondary,
-                            fontSize = 12.sp,
+                            color = if (sel) (if (idx == 3) TwColors.VioletAccent else TwColors.CyanAccent) else TwColors.TextSecondary,
+                            fontSize = 11.2.sp,
                             fontWeight = if (sel) FontWeight.Bold else FontWeight.Medium,
-                            maxLines = 1
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -164,10 +183,7 @@ fun TrendHunterScreen(
         } else {
             when (subTab) {
                 0 -> {
-                    // AI 聯網研究備忘錄卡片（可收合展開）
-                    val memoText = aiResearch?.optString("raw_memo", "")
-                        ?.ifBlank { aiResearch.optString("memo", "") }
-                        ?.ifBlank { aiResearch.optString("summary", "") } ?: ""
+                    // AI 聯網研究備忘錄摘要入口卡（可原地展開或一鍵進入全頁閱讀）
                     if (memoText.isNotBlank()) {
                         item {
                             GlassCard(
@@ -175,36 +191,52 @@ fun TrendHunterScreen(
                                 containerColor = Color(0xFF131329),
                                 onClick = { expandMemo = !expandMemo }
                             ) {
-                                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
                                         verticalAlignment = Alignment.CenterVertically
                                     ) {
                                         Column(Modifier.weight(1f)) {
-                                            Text("🤖 AI 聯網深度研究備忘錄", color = TwColors.VioletAccent, fontWeight = FontWeight.Bold, fontSize = 14.5.sp)
+                                            Text("🤖 AI 聯網深度研究備忘錄", color = TwColors.VioletAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                                             Text(
-                                                aiResearch?.optString("status", "") ?: "",
+                                                listOf(aiUpdatedAt, aiStatus).filter { it.isNotBlank() }.joinToString("｜"),
                                                 color = TwColors.TextMuted,
-                                                fontSize = 11.sp,
+                                                fontSize = 10.5.sp,
                                                 maxLines = 1,
                                                 overflow = TextOverflow.Ellipsis
                                             )
                                         }
-                                        Icon(
-                                            if (expandMemo) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                                            contentDescription = null,
-                                            tint = TwColors.VioletAccent
+                                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(TwColors.VioletAccent.copy(alpha = 0.2f))
+                                                    .springBounceClickable { subTab = 3 }
+                                                    .padding(horizontal = 8.dp, vertical = 4.dp)
+                                            ) {
+                                                Text("全頁看 →", color = TwColors.VioletAccent, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                            Icon(
+                                                if (expandMemo) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                                                contentDescription = null,
+                                                tint = TwColors.VioletAccent,
+                                                modifier = Modifier.size(18.dp)
+                                            )
+                                        }
+                                    }
+                                    if (expandMemo) {
+                                        AiMemoMarkdownBody(memoText)
+                                    } else {
+                                        Text(
+                                            text = stripMarkdownSymbols(memoText),
+                                            color = TwColors.TextSecondary,
+                                            fontSize = 12.sp,
+                                            lineHeight = 18.sp,
+                                            maxLines = 3,
+                                            overflow = TextOverflow.Ellipsis
                                         )
                                     }
-                                    Text(
-                                        text = memoText,
-                                        color = TwColors.TextPrimary,
-                                        fontSize = 12.5.sp,
-                                        lineHeight = 19.sp,
-                                        maxLines = if (expandMemo) 200 else 4,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
                                 }
                             }
                         }
@@ -268,10 +300,319 @@ fun TrendHunterScreen(
                         RadarStockCard(item = item, rank = idx + 1, onClick = { onOpenStock(item.optString("ticker")) })
                     }
                 }
+
+                3 -> {
+                    // 專屬 AI 聯網深度研究備忘錄閱讀頁
+                    item {
+                        AiResearchMemoTabContent(
+                            memoText = memoText,
+                            updatedAt = aiUpdatedAt,
+                            status = aiStatus,
+                            lastError = aiLastError,
+                            emergingThemes = emergingThemes,
+                            sources = aiSources,
+                            onOpenStock = onOpenStock,
+                            onRunAiResearch = onRunAiResearch,
+                        )
+                    }
+                }
             }
         }
     }
 }
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AiResearchMemoTabContent(
+    memoText: String,
+    updatedAt: String,
+    status: String,
+    lastError: String,
+    emergingThemes: JSONArray,
+    sources: JSONArray,
+    onOpenStock: (String) -> Unit,
+    onRunAiResearch: () -> Unit,
+) {
+    val uriHandler = LocalUriHandler.current
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        // 標頭資訊卡
+        GlassCard(
+            borderColor = TwColors.VioletAccent.copy(alpha = 0.55f),
+            containerColor = Color(0xFF131329),
+        ) {
+            Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    "🤖 AI 聯網深度研究備忘錄",
+                    color = TwColors.VioletAccent,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 16.sp
+                )
+                if (updatedAt.isNotBlank() || status.isNotBlank()) {
+                    Text(
+                        listOf(
+                            if (updatedAt.isNotBlank()) "產出時間：$updatedAt" else "",
+                            status
+                        ).filter { it.isNotBlank() }.joinToString("｜"),
+                        color = TwColors.TextSecondary,
+                        fontSize = 11.5.sp,
+                        lineHeight = 16.sp
+                    )
+                }
+                if (lastError.isNotBlank()) {
+                    Text(
+                        "⚠️ 最近一次查證異常：$lastError",
+                        color = TwColors.TwRedBright,
+                        fontSize = 11.5.sp
+                    )
+                }
+            }
+        }
+
+        if (memoText.isBlank()) {
+            GlassCard {
+                Column(
+                    Modifier.fillMaxWidth().padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        "尚未有 AI 聯網深度研究備忘錄",
+                        color = TwColors.TextPrimary,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.5.sp
+                    )
+                    Text(
+                        "點擊下方按鈕即可自動更新最新市場資料，並呼叫 Gemini 聯網查證報價、法說與龍頭純度。",
+                        color = TwColors.TextSecondary,
+                        fontSize = 12.5.sp,
+                        lineHeight = 18.sp
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Brush.horizontalGradient(listOf(Color(0xFF2563EB), Color(0xFF7C3AED))))
+                            .springBounceClickable(onClick = onRunAiResearch)
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                    ) {
+                        Text("✨ 立即執行 AI 聯網深度查證", color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        } else {
+            // 備忘錄全文（原生 Markdown 排版）
+            GlassCard(
+                borderColor = TwColors.CardBorder,
+                containerColor = Color(0xFF0E1526),
+            ) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    AiMemoMarkdownBody(memoText)
+                }
+            }
+        }
+
+        // 表外新興潛力主題（可點擊股號直接看 K 線與營收）
+        if (emergingThemes.length() > 0) {
+            GlassCard(
+                borderColor = TwColors.CyanAccent.copy(alpha = 0.45f),
+                containerColor = Color(0xFF0C1829),
+            ) {
+                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        "🔭 表外新興潛力主題（${emergingThemes.length()} 項）",
+                        color = TwColors.CyanAccent,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.5.sp
+                    )
+                    for (i in 0 until emergingThemes.length()) {
+                        val em = emergingThemes.optJSONObject(i) ?: continue
+                        val emName = em.optString("name", "")
+                        val emReason = em.optString("reason", "")
+                        val tks = em.optJSONArray("tickers") ?: JSONArray()
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color(0xFF0A1120))
+                                .padding(11.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(emName, color = TwColors.TextPrimary, fontWeight = FontWeight.Bold, fontSize = 13.5.sp)
+                            if (emReason.isNotBlank()) {
+                                Text(emReason, color = TwColors.TextSecondary, fontSize = 12.sp, lineHeight = 17.sp)
+                            }
+                            if (tks.length() > 0) {
+                                FlowRow(
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                                ) {
+                                    for (j in 0 until tks.length()) {
+                                        val tk = tks.optString(j, "").trim()
+                                        if (tk.isNotBlank()) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .clip(RoundedCornerShape(8.dp))
+                                                    .background(TwColors.CyanAccent.copy(alpha = 0.16f))
+                                                    .springBounceClickable { onOpenStock(tk) }
+                                                    .padding(horizontal = 9.dp, vertical = 4.dp)
+                                            ) {
+                                                Text(tk, color = TwColors.CyanAccent, fontSize = 11.5.sp, fontWeight = FontWeight.Bold)
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        // Google 聯網檢索來源出處（可點擊開啟原文）
+        if (sources.length() > 0) {
+            GlassCard(
+                borderColor = TwColors.CardBorder,
+                containerColor = Color(0xFF0B1220),
+            ) {
+                Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(
+                        "🔗 Google 聯網檢索出處（${sources.length()} 筆・點擊開啟）",
+                        color = TwColors.GoldBright,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.5.sp
+                    )
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        for (i in 0 until sources.length()) {
+                            val s = sources.optJSONObject(i) ?: continue
+                            val title = s.optString("title", "").ifBlank { "來源 ${i + 1}" }
+                            val uri = s.optString("uri", "").ifBlank { s.optString("url", "") }
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(Color(0xFF152038))
+                                    .springBounceClickable {
+                                        if (uri.startsWith("http://") || uri.startsWith("https://")) {
+                                            runCatching { uriHandler.openUri(uri) }
+                                        }
+                                    }
+                                    .padding(horizontal = 9.dp, vertical = 5.dp)
+                            ) {
+                                Text(
+                                    "↗ $title",
+                                    color = TwColors.CyanAccent,
+                                    fontSize = 11.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun AiMemoMarkdownBody(markdown: String) {
+    val lines = remember(markdown) { markdown.replace("\r\n", "\n").split("\n") }
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        lines.forEach { rawLine ->
+            val trimmed = rawLine.trim()
+            when {
+                trimmed.isEmpty() -> Spacer(Modifier.height(2.dp))
+                trimmed == "---" || trimmed == "***" -> {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 4.dp)
+                            .height(1.dp)
+                            .background(TwColors.CardBorder)
+                    )
+                }
+                trimmed.startsWith("#### ") -> {
+                    Text(
+                        text = parseInlineBold(trimmed.removePrefix("#### ").trim()),
+                        color = TwColors.CyanAccent,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        lineHeight = 20.sp,
+                        modifier = Modifier.padding(top = 6.dp)
+                    )
+                }
+                trimmed.startsWith("### ") || trimmed.startsWith("## ") -> {
+                    val cleanH = trimmed.removePrefix("### ").removePrefix("## ").trim()
+                    Text(
+                        text = parseInlineBold(cleanH),
+                        color = TwColors.GoldBright,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        lineHeight = 21.sp,
+                        modifier = Modifier.padding(top = 6.dp)
+                    )
+                }
+                trimmed.startsWith("- ") || trimmed.startsWith("* ") -> {
+                    val body = trimmed.substring(2).trim()
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        Text("•", color = TwColors.VioletAccent, fontSize = 13.5.sp, fontWeight = FontWeight.Bold)
+                        Text(
+                            text = parseInlineBold(body),
+                            color = TwColors.TextPrimary,
+                            fontSize = 13.sp,
+                            lineHeight = 20.sp,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+                else -> {
+                    Text(
+                        text = parseInlineBold(trimmed),
+                        color = TwColors.TextPrimary,
+                        fontSize = 13.sp,
+                        lineHeight = 20.sp
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun parseInlineBold(text: String): AnnotatedString = buildAnnotatedString {
+    val clean = text.replace("`", "")
+    var i = 0
+    while (i < clean.length) {
+        val start = clean.indexOf("**", i)
+        if (start == -1) {
+            append(clean.substring(i))
+            break
+        }
+        if (start > i) {
+            append(clean.substring(i, start))
+        }
+        val end = clean.indexOf("**", start + 2)
+        if (end == -1) {
+            append(clean.substring(start))
+            break
+        }
+        withStyle(SpanStyle(fontWeight = FontWeight.Bold, color = Color(0xFFF8FAFC))) {
+            append(clean.substring(start + 2, end))
+        }
+        i = end + 2
+    }
+}
+
+private fun stripMarkdownSymbols(md: String): String =
+    md.replace("\r\n", "\n")
+        .lineSequence()
+        .map { it.trim() }
+        .filter { it.isNotEmpty() && it != "---" && it != "***" }
+        .joinToString("\n") { line ->
+            line.replace(Regex("^#{1,6}\\s+"), "")
+                .replace("**", "")
+                .replace("`", "")
+        }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

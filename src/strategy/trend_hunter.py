@@ -713,6 +713,7 @@ def build_hunter_snapshot(
                 "ai_driver_tier": gate["ai_driver_tier"],
                 "ai_driver_tier_label": gate["ai_driver_tier_label"],
                 "ai_false_catalyst_veto": gate["ai_false_catalyst_veto"],
+                "ai_cycle_fade": gate["ai_cycle_fade"],
                 "ai_veto_reason": gate["ai_veto_reason"],
                 "ai_downgraded": gate["ai_downgraded"],
                 "ai_gate_note": gate["ai_gate_note"],
@@ -950,9 +951,9 @@ def _parse_driver_tier(raw_tier: Any, raw_driver_score: int) -> int:
             return 2
         if "三" in s or "炒作" in s or "情緒" in s:
             return 3
-    if raw_driver_score <= 12:
+    if raw_driver_score <= 11:
         return 3
-    if raw_driver_score <= 18:
+    if raw_driver_score <= 17:
         return 2
     return 1
 
@@ -963,12 +964,13 @@ def evaluate_ai_driver_gate(
     has_tw_momentum: bool,
     base_driver_score: int,
 ) -> Dict[str, Any]:
-    """機器強制閘門：假催化一票否決 ＋ 驅動 1/2/3 級強制降等。
+    """機器強制閘門：假催化一票否決 ＋ 景氣魚尾鈍化降等 ＋ 驅動 1/2/3 級強制降等。
 
     - 假催化一票否決（false_catalyst_veto=true）：驅動分強制歸 0、總分封頂 <= 49、等級鎖定 VETO。
-    - 三級（純情緒炒作／查無硬數字）：驅動分 <= 12、總分封頂 <= 54、強制降等為 COLD 觀望。
-    - 二級（個別公司轉型／非全產業循環）：驅動分 <= 18、總分封頂 <= 74、最高僅列 WATCH 觀察。
-    - 一級（全產業結構供需／巨頭 CapEx 上修）：完整放行，達 75+ 且具動能即列核心主線。
+    - 三級（純情緒炒作／季節性短反彈／查無硬數字）：驅動分 <= 11、總分封頂 <= 54、強制降等為 COLD 觀望。
+    - 景氣高檔鈍化（cycle_fade_warning=true）：不得列為一級，驅動分 <= 15、總分封頂 <= 74、降等為魚尾警戒觀察。
+    - 二級（個別公司轉型／遠期量產／開標前預期）：驅動分 <= 17、總分封頂 <= 74、最高僅列 WATCH 觀察。
+    - 一級（當下報價／訂單／CapEx 邊際加速且已落地）：完整放行（需驅動分 >= 18），達 75+ 且具動能即列核心主線。
     """
     if not (ai_theme and ai_theme.get("driver_score_25") is not None):
         raw_total = base_driver_score + other_four_score
@@ -987,6 +989,7 @@ def evaluate_ai_driver_gate(
             "ai_driver_tier": 0,
             "ai_driver_tier_label": "待 AI 分級查證",
             "ai_false_catalyst_veto": False,
+            "ai_cycle_fade": False,
             "ai_veto_reason": "",
             "ai_downgraded": False,
             "ai_gate_note": "",
@@ -994,8 +997,13 @@ def evaluate_ai_driver_gate(
 
     raw_drv = int(max(0, min(25, int(ai_theme["driver_score_25"]))))
     veto = _parse_bool_flag(ai_theme.get("false_catalyst_veto"))
+    cycle_fade = _parse_bool_flag(ai_theme.get("cycle_fade_warning"))
     veto_reason = str(ai_theme.get("veto_reason") or "").strip()
     d_tier = _parse_driver_tier(ai_theme.get("driver_tier"), raw_drv)
+    if d_tier == 1 and raw_drv <= 17:
+        d_tier = 2 if raw_drv >= 12 else 3
+    if cycle_fade and d_tier == 1:
+        d_tier = 2
     raw_total = raw_drv + other_four_score
 
     if veto:
@@ -1015,19 +1023,20 @@ def evaluate_ai_driver_gate(
             "ai_driver_tier": 3,
             "ai_driver_tier_label": "🚫 假催化一票否決",
             "ai_false_catalyst_veto": True,
+            "ai_cycle_fade": cycle_fade,
             "ai_veto_reason": reason_txt,
             "ai_downgraded": True,
             "ai_gate_note": f"假催化一票否決（原 {raw_total} 分 → 鎖定 {final_total} 分）：{reason_txt}",
         }
 
     if d_tier == 3:
-        final_drv = min(12, raw_drv)
+        final_drv = min(11, raw_drv)
         final_total = min(54, final_drv + other_four_score)
         downgraded = (final_total < raw_total) or (raw_total >= 55)
         note = (
-            f"三級純題材強制降等（原 {raw_total} 分 → 封頂 {final_total} 分，不得列為觀察／核心）"
+            f"三級短線／純題材強制降等（原 {raw_total} 分 → 封頂 {final_total} 分，不得列為觀察／核心）"
             if downgraded
-            else "三級純題材（查無報價或訂單硬數字，維持觀望）"
+            else "三級短線／純題材（屬季節反彈或查無硬數字，維持觀望）"
         )
         return {
             "driver_score": final_drv,
@@ -1036,25 +1045,49 @@ def evaluate_ai_driver_gate(
             "tier_code": "COLD",
             "tier_label": "⬇️ 三級降等・純題材觀望",
             "ai_driver_tier": 3,
-            "ai_driver_tier_label": "三級・純情緒炒作",
+            "ai_driver_tier_label": "三級・短線／純炒作",
             "ai_false_catalyst_veto": False,
+            "ai_cycle_fade": cycle_fade,
+            "ai_veto_reason": "",
+            "ai_downgraded": downgraded,
+            "ai_gate_note": note,
+        }
+
+    if cycle_fade:
+        final_drv = min(15, raw_drv)
+        final_total = min(74, final_drv + other_four_score)
+        downgraded = True
+        tier_code = "WATCH" if final_total >= 55 else "COLD"
+        tier_label = "⚠️ 魚尾鈍化降等・嚴防追高"
+        fade_hint = str(ai_theme.get("risk_warning") or "上游報價回落或龍頭財報增速放緩").strip()
+        note = f"景氣高檔鈍化強制降等（原 {raw_total} 分 → {final_total} 分）：{fade_hint}"
+        return {
+            "driver_score": final_drv,
+            "raw_total_score": raw_total,
+            "total_score": final_total,
+            "tier_code": tier_code,
+            "tier_label": tier_label,
+            "ai_driver_tier": 2,
+            "ai_driver_tier_label": "二級・景氣鈍化魚尾",
+            "ai_false_catalyst_veto": False,
+            "ai_cycle_fade": True,
             "ai_veto_reason": "",
             "ai_downgraded": downgraded,
             "ai_gate_note": note,
         }
 
     if d_tier == 2:
-        final_drv = min(18, raw_drv)
+        final_drv = min(17, raw_drv)
         final_total = min(74, final_drv + other_four_score)
         downgraded = (final_total < raw_total) or (raw_total >= 75)
         if final_total >= 55:
             tier_code = "WATCH"
-            tier_label = "⬇️ 二級降等・個別轉型觀察" if downgraded else "🔭 二級觀察・個別轉型"
+            tier_label = "⬇️ 二級降等・個別轉型觀察" if downgraded else "🔭 二級觀察・個別／預期"
         else:
             tier_code = "COLD"
-            tier_label = "⏸️ 尚未成熟／觀望"
+            tier_label = "⏸️ 二級觀望・尚未成熟"
         note = (
-            f"二級個別轉型封頂降等（原 {raw_total} 分 → {final_total} 分，僅一級結構驅動可列核心）"
+            f"二級個別轉型／遠期預期封頂（原 {raw_total} 分 → {final_total} 分，僅一級加速主線可列核心）"
             if downgraded
             else ""
         )
@@ -1065,8 +1098,9 @@ def evaluate_ai_driver_gate(
             "tier_code": tier_code,
             "tier_label": tier_label,
             "ai_driver_tier": 2,
-            "ai_driver_tier_label": "二級・個別公司轉型",
+            "ai_driver_tier_label": "二級・個別轉型／預期",
             "ai_false_catalyst_veto": False,
+            "ai_cycle_fade": False,
             "ai_veto_reason": "",
             "ai_downgraded": downgraded,
             "ai_gate_note": note,
@@ -1087,8 +1121,9 @@ def evaluate_ai_driver_gate(
         "tier_code": tier_code,
         "tier_label": tier_label,
         "ai_driver_tier": 1,
-        "ai_driver_tier_label": "一級・結構供需／CapEx",
+        "ai_driver_tier_label": "一級・結構加速落地",
         "ai_false_catalyst_veto": False,
+        "ai_cycle_fade": False,
         "ai_veto_reason": "",
         "ai_downgraded": False,
         "ai_gate_note": "",
@@ -1233,14 +1268,20 @@ def _build_hunter_ai_prompts(
         "2. 嚴禁捏造未查證的報價、訂單或營收數字；查不到就誠實寫「尚無公開實證數據」。\n"
         "3. 請先利用 Google 搜尋查證最新一週的：上游報價（DRAM/NAND、SCFI運價、銅/CCL等）、"
         "美股巨頭法說與資本支出（NVDA/MU/AVGO/COHR/GEV/TSM）、以及下列候選台股主線龍頭的真實業務純度。\n"
-        "4. 反偏誤排雷與硬性分級原則（系統將依你回傳的欄位執行強制降等或一票否決）：\n"
-        "   - 假催化一票否決（false_catalyst_veto=true）：若該族群或領頭羊近期上漲主因是「一次性業外（賣地／處分利益）、減資／借殼／董監改選、未證實市場謠言、或 MOPS 重訊已澄清無相關訂單／受惠有限」，務必設 `false_catalyst_veto: true` 並填寫 `veto_reason`，系統將強制否決降分。\n"
-        "   - 驅動源頭強制分級（driver_tier = 1 / 2 / 3）：\n"
-        "     * `1`（一級・結構供需／巨頭 CapEx，建議 19–25 分）：具跨年度全產業供需反轉、上游報價連漲（SCFI/DRAM/CCL等）、美系巨頭 CapEx 上修、或國家級多年剛需標案實證。\n"
-        "     * `2`（二級・個別公司轉型放量，上限 18 分）：僅部分龍頭取得認證／新客戶放量，尚未形成全產業缺貨循環（系統封頂 74 分、僅列觀察）。\n"
-        "     * `3`（三級・純情緒炒作，上限 12 分）：查無報價、訂單或法說硬數字支撐之短線題材（系統強制降等觀望、封頂 54 分）。\n"
-        "   - 早鳥防誤殺：標註為「🌱 拐點早鳥」的景氣循環股在起漲初期月營收 YoY 常仍為負且媒體偏空，請優先查證「上游報價與庫存去化是否已見底反轉」，切勿僅因落後月營收為負就亂給一票否決或三級。\n"
-        "   - 輿情交叉驗證：結合下方提供的台股本地 PTT／鉅亨新聞標題與 MOPS 重訊（含澄清公告），檢核是否已有假消息或散戶洗版過熱跡象。\n"
+        "4. 嚴格反通膨打分與強制分級原則（嚴禁給同情分、嚴禁 8 條全給 18–23 分！）：\n"
+        "   - 【12 分基準加減制】每條主線一律從「基準 12 分」起算，目標讓 8 條主線分數清楚拉開在 6–23 分之間，並在 `driver_reason` 開頭寫明精簡算式（例：`基12+8(PQC剛需)+2(美台共振)=22` 或 `基12+6(HBM缺)-6(美光降速/NAND跌)=12`）：\n"
+        "     * 加分項（須具最新實證）：上游報價仍在「邊際加速」漲價或實質缺貨（+4～+6）、美系巨頭 CapEx 上修或已落地多年剛需（+3～+5）、台股龍頭業績已大幅兌現（+2～+3）。\n"
+        "     * 強制扣分項（不得手軟）：\n"
+        "       (1) 景氣高檔鈍化／魚尾轉折（上游現貨價回落、龍頭財報指引降速或利多出盡重挫）：強制扣 5～8 分，且必設 `cycle_fade_warning: true`、最高僅准 `driver_tier: 2`（禁止給一級！）。\n"
+        "       (2) 遠期想像／開標前預期（真正大量商轉仍需 2 年以上、或政策標案尚未開標入帳）：強制扣 3～5 分、最高僅准 `driver_tier: 2`。\n"
+        "       (3) 美股對標 60 日明顯重挫背離（< -10%）：強制扣 2～4 分。\n"
+        "   - 【驅動 1/2/3 級稀缺標準】\n"
+        "     * `1`（一級・結構加速落地，18–25 分，**嚴格稀缺：本輪原則僅限最強 1–3 條**）：須同時滿足「當下報價／訂單仍在邊際加速（非高檔鈍化）」且「核心龍頭已實質出貨認列（非 2 年後遠期故事或開標前預期）」。\n"
+        "     * `2`（二級・個別轉型／遠期預期／魚尾鈍化，12–17 分）：僅個別廠商放量、開標前政策預期、2 年後才量產之遠期題材、或已見高檔鈍化訊號（系統封頂 74 分、僅列觀察）。\n"
+        "     * `3`（三級・季節短彈／純情緒炒作，0–11 分）：季節性拉貨反彈（如年前搶運且供給過剩壓抑）、純口號題材或查無硬數字（系統強制降等觀望、封頂 54 分）。\n"
+        "   - 【假催化一票否決（false_catalyst_veto=true）】若上漲主因屬一次性業外（賣地／處分利益）、減資借殼、未證實謠言、或 MOPS 澄清公告否認相關訂單，務必設 `false_catalyst_veto: true` 並填寫 `veto_reason`。\n"
+        "   - 【早鳥防誤殺】標註「🌱 拐點早鳥」的景氣谷底反轉股，若查證「上游報價與庫存確已見底翻揚」，勿因落後月營收為負就誤殺為三級或一票否決。\n"
+        "   - 【輿情交叉驗證】結合下方 PTT／鉅亨新聞與 MOPS 重訊（含澄清公告），檢核假消息或過熱跡象。\n"
         "5. 回覆格式必須包含兩個區塊：\n"
         "   第一區塊：一段合法的 ```json ... ``` 結構化評分（供系統自動寫入五關檢定卡）；\n"
         "   第二區塊：清楚精煉的《本週超級主線深度研究備忘錄》Markdown（包含：核心主線排序、報價與美股查證、真龍頭純度剖析、應避開的假題材或魚尾過熱區、以及 1–2 個表外新興潛力主線）。"
@@ -1324,9 +1365,10 @@ def _build_hunter_ai_prompts(
         '      "theme_name": "主題名稱",\n'
         '      "driver_tier": 1,\n'
         '      "false_catalyst_veto": false,\n'
+        '      "cycle_fade_warning": false,\n'
         '      "veto_reason": "",\n'
         '      "driver_score_25": 22,\n'
-        '      "driver_reason": "一句話點出核心結構驅動（45字內）",\n'
+        '      "driver_reason": "基12+8(核心剛需)+2(美台共振)=22；一句話點出驅動（55字內）",\n'
         '      "quote_or_capex_check": "聯網查到的最新報價／巨頭 CapEx／法說實證（50字內）",\n'
         '      "leader_purity_note": "1-2 檔純度最高龍頭與應避開的假概念股（50字內）",\n'
         '      "risk_warning": "主要反轉觀察指標或過熱警訊（40字內）"\n'
